@@ -60,7 +60,7 @@ const TOKENS = [
 export default function Kit() {
   if (process.env.NODE_ENV === "production") notFound();
   return (
-    <main className="mx-auto flex max-w-[1240px] flex-col gap-6 p-6">
+    <main className="mx-auto flex max-w-310 flex-col gap-6 p-6">
       <h1 className="font-bold text-2xl tracking-[-0.01em]">Kit · tokens</h1>
       <p>Tổng quan · Kho lưu trữ · Hoạt động · Người dùng</p>
       <p className="font-bold font-numbers text-[28px] tabular-nums tracking-[-0.02em]">
