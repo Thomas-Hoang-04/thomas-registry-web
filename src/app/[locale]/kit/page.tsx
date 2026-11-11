@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 const TOKENS = [
   "background",
@@ -58,6 +59,7 @@ const TOKENS = [
 ];
 
 export default function Kit() {
+  const t = useTranslations();
   if (process.env.NODE_ENV === "production") notFound();
   return (
     <main className="mx-auto flex max-w-310 flex-col gap-6 p-6">
@@ -67,6 +69,15 @@ export default function Kit() {
         48.3 GB
       </p>
       <p className="font-code text-[13px]">sha256:3f2a…9c1e · đẩy lên</p>
+      <p>
+        {t("nav.overview")} · {t("nav.repositories")} · {t("nav.activity")} ·{" "}
+        {t("nav.users")} · {t("nav.settings")}
+      </p>
+      <p>
+        {t("repo.deleteImage.confirm", { count: 1 })} ·{" "}
+        {t("repo.deleteImage.confirm", { count: 3 })}
+      </p>
+      <p>{t("users.password.once", { username: "minh" })}</p>
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3">
         {TOKENS.map((token) => (
           <li key={token} className="flex items-center gap-3 text-[13px]">

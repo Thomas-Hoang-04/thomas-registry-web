@@ -1,1 +1,479 @@
-{}
+{
+  "nav": {
+    "overview": "Overview",
+    "repositories": "Repositories",
+    "activity": "Activity",
+    "users": "Users",
+    "settings": "Settings",
+    "signOut": "Sign out",
+    "menu": "Menu"
+  },
+  "topbar": {
+    "online": "Online · last updated {time}",
+    "offline": "Offline"
+  },
+  "role": {
+    "admin": "Admin",
+    "member": "Member",
+    "system": "System"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "language": "Language",
+  "common": {
+    "copy": "Copy",
+    "copied": "Copied",
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "continue": "Continue",
+    "close": "Close",
+    "done": "Done",
+    "retry": "Try again",
+    "refresh": "Refresh",
+    "showMore": "Show more",
+    "copyDockerLogin": "Copy docker login command"
+  },
+  "time": {
+    "justNow": "just now",
+    "seconds": "{count} s",
+    "minutes": "{count} min"
+  },
+  "auth": {
+    "title": "Sign in",
+    "username": "Username",
+    "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "submit": "Sign in",
+    "or": "or",
+    "passkey": "Sign in with a passkey",
+    "passkeyHint": "Use your fingerprint, face or screen lock",
+    "wrong": "Wrong username or password",
+    "tooMany": "Too many tries. Wait a minute and try again.",
+    "passkeyFailed": "Couldn't sign in with your passkey",
+    "blocked": "Too many wrong passwords from your network. Try again in an hour."
+  },
+  "overview": {
+    "title": "Overview",
+    "repositories": "Repositories",
+    "tags": "Tags",
+    "images": "Images",
+    "used": "Space used",
+    "free": "Free of {total}",
+    "byRepo": "Space by repository",
+    "cleanup": {
+      "label": "Storage cleanup",
+      "last": "Last run",
+      "next": "Next run",
+      "done": "Done",
+      "failed": "Failed",
+      "result": "{count, plural, one {Removed # unused file} other {Removed # unused files}}",
+      "dryRun": "{count, plural, one {Would remove # unused file (dry run)} other {Would remove # unused files (dry run)}}"
+    },
+    "attention": {
+      "label": "Needs attention",
+      "text": "{count, plural, one {# image has serious security issues} other {# images have serious security issues}}"
+    },
+    "recent": {
+      "label": "Recently pushed",
+      "all": "See all activity",
+      "image": "Image",
+      "by": "By",
+      "when": "When"
+    },
+    "totals": "Totals",
+    "diskUsed": "{percent} percent of the disk used"
+  },
+  "repos": {
+    "title": "Repositories",
+    "search": "Search repositories",
+    "sort": {
+      "name": "Name",
+      "recent": "Recently pushed",
+      "size": "Size",
+      "pulls": "Most pulled",
+      "label": "Sort by"
+    },
+    "col": {
+      "name": "Name",
+      "tags": "Tags",
+      "size": "Size",
+      "pulls": "Pulls",
+      "lastPush": "Last push"
+    },
+    "by": "by {user}",
+    "howToPush": "How to push",
+    "push": {
+      "title": "Push an image",
+      "hint": "Build it on your computer, then run:"
+    },
+    "noMatch": "No repositories match \"{query}\"",
+    "empty": "Nothing here yet. Push an image to get started."
+  },
+  "repo": {
+    "summary": "{tags, plural, one {# tag} other {# tags}} · {size} · {pulls, plural, one {# pull} other {# pulls}}",
+    "copyPull": "Copy pull command",
+    "tab": {
+      "tags": "Tags",
+      "activity": "Activity",
+      "cleanup": {
+        "label": "Tag cleanup",
+        "short": "Cleanup"
+      }
+    },
+    "filter": "Filter tags",
+    "sort": {
+      "newest": "Newest",
+      "name": "Name"
+    },
+    "col": {
+      "tag": "Tag",
+      "id": "ID",
+      "platforms": "Runs on",
+      "size": "Size",
+      "pulls": "Pulls",
+      "security": "Security",
+      "pushed": "Pushed"
+    },
+    "sameAs": "same as {tag}",
+    "artifact": "Artifact",
+    "removeTag": {
+      "label": "Remove tag",
+      "title": "Remove {tag}?",
+      "body": "The image stays if another tag uses it."
+    },
+    "deleteImage": {
+      "label": "Delete image",
+      "title": "Delete this image?",
+      "body": "These tags will be removed too:",
+      "confirm": "{count, plural, one {Delete image and # tag} other {Delete image and # tags}}"
+    },
+    "removed": "Removed {tag}",
+    "deleted": "Image deleted",
+    "noTags": "No tags match",
+    "sections": "Repository sections",
+    "sortTags": "Sort tags",
+    "copyPullFor": "Copy pull command for {tag}",
+    "deleteOptions": "Delete options for {tag}",
+    "securityLabel": "Security: {badges}"
+  },
+  "security": {
+    "critical": "{count} critical",
+    "high": "{count} high",
+    "ok": "No known issues",
+    "notChecked": "Not checked yet",
+    "intro": "New images are checked after each push, and every image is checked again each night.",
+    "scanner": "Scanner",
+    "running": "Running",
+    "down": "Not running",
+    "data": "Security data",
+    "updated": "Updated {time}",
+    "coverage": {
+      "label": "Checked",
+      "value": "{checked} of {total, plural, one {# image} other {# images}}"
+    },
+    "queue": {
+      "label": "Queue",
+      "empty": "Nothing waiting"
+    },
+    "col": {
+      "image": "Image",
+      "reason": "Reason",
+      "status": "Status",
+      "result": "Result",
+      "took": "Took",
+      "finished": "Finished"
+    },
+    "reason": {
+      "push": "New push",
+      "nightly": "Nightly check",
+      "manual": "Asked by {user}"
+    },
+    "checking": "Checking…",
+    "waiting": "Waiting",
+    "recent": "Recent checks",
+    "failed": "Failed",
+    "tooLong": "Took too long",
+    "scannerDown": "Scanner wasn't running",
+    "pullFailed": "Couldn't read the image",
+    "checkFailed": "Check stopped with an error",
+    "queued": "Added to the queue",
+    "coverageLabel": "{checked} of {total, plural, one {# image} other {# images}} checked"
+  },
+  "image": {
+    "alsoTagged": "also tagged",
+    "attestations": "{count, plural, one {# attestation} other {# attestations}}",
+    "meta": "Pushed {time} by {user} · {pulls, plural, one {# pull} other {# pulls}}",
+    "copyPull": "Copy pull command",
+    "platform": "Platform",
+    "details": "Details",
+    "startCommand": "Start command",
+    "runsAs": "Runs as",
+    "folder": "Working folder",
+    "ports": "Ports",
+    "env": "Environment",
+    "labels": "Labels",
+    "size": "Size",
+    "created": "Created",
+    "steps": "Build steps",
+    "step": "Step",
+    "compression": "Compression",
+    "security": "Security issues",
+    "checked": "Checked {time}",
+    "checkNow": "Check now",
+    "checkingSoon": "Checking soon",
+    "col": {
+      "issue": "Issue",
+      "level": "Level",
+      "package": "Package",
+      "yourVersion": "Your version",
+      "fixedIn": "Fixed in",
+      "description": "Description"
+    },
+    "noFix": "No fix yet",
+    "pickLevel": "Pick a level to see issues",
+    "layers": "Layers",
+    "vulnerabilities": "Vulnerabilities"
+  },
+  "severity": {
+    "critical": "Critical",
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low"
+  },
+  "activity": {
+    "title": "Activity",
+    "filter": {
+      "all": "All",
+      "push": "Pushes",
+      "pull": "Pulls",
+      "delete": "Deletes",
+      "cleanup": "Cleanup"
+    },
+    "show": "Show",
+    "searchRepo": "Filter by repository",
+    "col": {
+      "time": "Time",
+      "action": "Action",
+      "image": "Image",
+      "by": "By",
+      "tool": "Tool"
+    },
+    "tool": {
+      "hub": "Thomas' Hub",
+      "general": "General rule",
+      "custom": "Custom rule"
+    },
+    "pushed": "Pushed",
+    "pulled": "Pulled",
+    "deleted": "Deleted",
+    "cleaned": "Cleaned up",
+    "hidden": "Hidden",
+    "hiddenTip": "Only admins can see who pulled",
+    "unexpected": {
+      "label": "Unexpected",
+      "address": "Came from outside the hub",
+      "client": "Made by a tool the hub doesn't use",
+      "request": "A request the hub never makes",
+      "timing": "No security check was running"
+    },
+    "auto": "Automatic",
+    "empty": "No activity yet",
+    "noMatch": "Nothing matches these filters",
+    "showActions": "Show actions"
+  },
+  "users": {
+    "title": "Users",
+    "add": {
+      "label": "Add user",
+      "nameHint": "Lowercase letters, numbers, - and _",
+      "note": "A password will be created for them.",
+      "submit": "Add"
+    },
+    "col": {
+      "name": "Username",
+      "role": "Role",
+      "passkeys": "Passkeys",
+      "images": "Images",
+      "lastSignIn": "Last sign-in"
+    },
+    "you": "You",
+    "never": "Never",
+    "resetPassword": "Reset password for {username}",
+    "remove": {
+      "label": "Remove {username}",
+      "title": "Remove {username}?",
+      "body": "They lose access right away. Their images stay.",
+      "submit": "Remove"
+    },
+    "tip": {
+      "self": "Change your own password in Settings",
+      "admin": "Admins can't be removed",
+      "system": "Used by the hub itself"
+    },
+    "nameTaken": "That username is taken",
+    "nameInvalid": "Use 3–32 lowercase letters, numbers, - or _",
+    "password": {
+      "title": "{username}'s password",
+      "once": "You won't see this again. Copy it and send it to {username} privately.",
+      "docker": "Sign in to Docker",
+      "copied": "I've copied the password",
+      "copy": "Copy password"
+    },
+    "reset": {
+      "title": "Reset {username}'s password?",
+      "body": "{username} will be signed out, and the old password will stop working.",
+      "passkeys": "Also remove their passkeys",
+      "submit": "Reset"
+    },
+    "added": "Added {username}",
+    "passwordReset": "Password reset",
+    "removed": "Removed {username}"
+  },
+  "settings": {
+    "title": "Settings",
+    "account": "Account",
+    "cleanup": {
+      "label": "Tag cleanup",
+      "short": "Cleanup"
+    },
+    "security": {
+      "label": "Security checks",
+      "short": "Security"
+    },
+    "sections": "Settings sections"
+  },
+  "account": {
+    "canDeleteAll": "You can delete any image",
+    "canDeleteOwn": "You can delete images you pushed",
+    "docker": "Sign in to Docker"
+  },
+  "password": {
+    "title": "Change password",
+    "hint": "Other devices will be signed out. Use the new password with Docker too.",
+    "current": "Current password",
+    "new": "New password",
+    "confirm": "Confirm new password",
+    "rule": "12–72 characters, no accents",
+    "mismatch": "Passwords don't match",
+    "wrong": "Current password is wrong",
+    "changed": "Password changed"
+  },
+  "passkeys": {
+    "title": "Passkeys",
+    "hint": "Sign in with your fingerprint, face or screen lock.",
+    "add": "Add passkey",
+    "synced": "Synced",
+    "meta": "Added {date} · last used {time}",
+    "unused": "Added {date} · never used",
+    "empty": "No passkeys yet",
+    "confirm": {
+      "title": "Enter your password",
+      "body": "Confirm it's you before adding a passkey."
+    },
+    "name": {
+      "title": "Name this passkey"
+    },
+    "remove": {
+      "title": "Remove this passkey?",
+      "body": "You won't be able to sign in with it anymore.",
+      "label": "Remove passkey {name}"
+    },
+    "added": "Passkey added",
+    "removed": "Passkey removed",
+    "cancelled": "Passkey wasn't added"
+  },
+  "cleanup": {
+    "intro": "Old tags are removed every night at 02:30.",
+    "general": "Rule for all repositories",
+    "mode": {
+      "preview": "Preview only",
+      "on": "On"
+    },
+    "keep": {
+      "label": "Always keep the newest",
+      "unit": "tags"
+    },
+    "older": {
+      "label": "Remove the rest after",
+      "unit": "days"
+    },
+    "protect": {
+      "label": "Never remove",
+      "add": "Add a name, e.g. release-*",
+      "hint": "Use * to match anything",
+      "remove": "Remove {pattern}"
+    },
+    "unsaved": "Unsaved changes",
+    "discard": "Discard",
+    "preview": {
+      "label": "Removed tonight",
+      "count": "{count, plural, one {# tag} other {# tags}}",
+      "none": "Nothing to remove tonight"
+    },
+    "col": {
+      "repo": "Repository",
+      "pushed": "Pushed",
+      "rule": "Rule",
+      "keep": "Keep",
+      "after": "Remove after",
+      "mode": "Mode"
+    },
+    "rule": {
+      "general": "General",
+      "custom": "Custom"
+    },
+    "approx": "Approximate time",
+    "custom": {
+      "label": "Custom rules",
+      "add": "Add custom rule",
+      "reset": {
+        "label": "Use general rule",
+        "title": "Use the general rule for {repo}?",
+        "body": "Its custom rule will be deleted."
+      },
+      "empty": "No custom rules",
+      "editTitle": "Rule for {repo}"
+    },
+    "turnOn": {
+      "title": "Turn on tag cleanup?",
+      "body": "{count, plural, one {Tonight's run will remove # tag.} other {Tonight's run will remove # tags.}}",
+      "later": "Not now",
+      "confirm": "Turn on"
+    },
+    "saved": "Saved",
+    "isOn": "Tag cleanup is on",
+    "isPreview": "Back to preview only",
+    "repo": {
+      "title": "Rule for this repository",
+      "usesGeneral": "Uses the rule for all repositories.",
+      "editGeneral": "Edit the general rule"
+    }
+  },
+  "a11y": {
+    "mainNav": "Main",
+    "breadcrumb": "Breadcrumb",
+    "actions": "Actions"
+  },
+  "error": {
+    "network": "Can't connect. Check your internet and try again.",
+    "generic": "Something went wrong. Try again.",
+    "notAllowed": "You don't have permission to do this",
+    "notYours": "You can only delete images you pushed",
+    "changed": "The list just changed. Check it again.",
+    "busy": "The registry is busy. Try again in a moment.",
+    "tooMany": "Too many requests. Wait a minute.",
+    "signedOut": "You've been signed out. Sign in again."
+  },
+  "state": {
+    "outdated": "Showing data from {time}",
+    "adminsOnly": "Only admins can see this page",
+    "notFound": "Page not found",
+    "home": "Go to Overview"
+  }
+}

@@ -1,1 +1,479 @@
-{}
+{
+  "nav": {
+    "overview": "Tổng quan",
+    "repositories": "Kho lưu trữ",
+    "activity": "Hoạt động",
+    "users": "Người dùng",
+    "settings": "Cài đặt",
+    "signOut": "Đăng xuất",
+    "menu": "Menu"
+  },
+  "topbar": {
+    "online": "Đang hoạt động · cập nhật lần cuối {time}",
+    "offline": "Mất kết nối"
+  },
+  "role": {
+    "admin": "Quản trị viên",
+    "member": "Thành viên",
+    "system": "Hệ thống"
+  },
+  "theme": {
+    "label": "Giao diện",
+    "light": "Sáng",
+    "dark": "Tối",
+    "system": "Theo hệ thống"
+  },
+  "language": "Ngôn ngữ",
+  "common": {
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "cancel": "Hủy",
+    "save": "Lưu",
+    "edit": "Sửa",
+    "continue": "Tiếp tục",
+    "close": "Đóng",
+    "done": "Xong",
+    "retry": "Thử lại",
+    "refresh": "Làm mới",
+    "showMore": "Xem thêm",
+    "copyDockerLogin": "Sao chép lệnh docker login"
+  },
+  "time": {
+    "justNow": "vừa xong",
+    "seconds": "{count} giây",
+    "minutes": "{count} phút"
+  },
+  "auth": {
+    "title": "Đăng nhập",
+    "username": "Tên đăng nhập",
+    "password": "Mật khẩu",
+    "showPassword": "Hiện mật khẩu",
+    "hidePassword": "Ẩn mật khẩu",
+    "submit": "Đăng nhập",
+    "or": "hoặc",
+    "passkey": "Đăng nhập bằng khóa truy cập",
+    "passkeyHint": "Dùng vân tay, khuôn mặt hoặc khóa màn hình",
+    "wrong": "Sai tên đăng nhập hoặc mật khẩu",
+    "tooMany": "Thử quá nhiều lần. Hãy đợi một phút rồi thử lại.",
+    "passkeyFailed": "Không đăng nhập được bằng khóa truy cập",
+    "blocked": "Có quá nhiều lần nhập sai mật khẩu từ mạng của bạn. Hãy thử lại sau một giờ."
+  },
+  "overview": {
+    "title": "Tổng quan",
+    "repositories": "Kho lưu trữ",
+    "tags": "Tag",
+    "images": "Image",
+    "used": "Đã dùng",
+    "free": "Còn trống · tổng {total}",
+    "byRepo": "Dung lượng theo kho",
+    "cleanup": {
+      "label": "Dọn dẹp lưu trữ",
+      "last": "Lần trước",
+      "next": "Lần tới",
+      "done": "Hoàn tất",
+      "failed": "Thất bại",
+      "result": "Đã xóa {count} tệp không còn dùng",
+      "dryRun": "Sẽ xóa {count} tệp không còn dùng (chạy thử)"
+    },
+    "attention": {
+      "label": "Cần chú ý",
+      "text": "{count} image có lỗ hổng bảo mật nghiêm trọng"
+    },
+    "recent": {
+      "label": "Mới đẩy lên",
+      "all": "Xem tất cả hoạt động",
+      "image": "Image",
+      "by": "Người đẩy",
+      "when": "Thời gian"
+    },
+    "totals": "Tổng số",
+    "diskUsed": "Đã dùng {percent}% dung lượng đĩa"
+  },
+  "repos": {
+    "title": "Kho lưu trữ",
+    "search": "Tìm kho",
+    "sort": {
+      "name": "Tên",
+      "recent": "Mới đẩy lên",
+      "size": "Dung lượng",
+      "pulls": "Tải nhiều nhất",
+      "label": "Sắp xếp theo"
+    },
+    "col": {
+      "name": "Tên",
+      "tags": "Tag",
+      "size": "Dung lượng",
+      "pulls": "Lượt tải",
+      "lastPush": "Lần đẩy gần nhất"
+    },
+    "by": "bởi {user}",
+    "howToPush": "Cách đẩy image",
+    "push": {
+      "title": "Đẩy image lên",
+      "hint": "Build image trên máy của bạn, rồi chạy:"
+    },
+    "noMatch": "Không tìm thấy kho nào khớp \"{query}\"",
+    "empty": "Chưa có kho nào. Hãy đẩy một image lên để bắt đầu."
+  },
+  "repo": {
+    "summary": "{tags} tag · {size} · {pulls} lượt tải",
+    "copyPull": "Sao chép lệnh tải",
+    "tab": {
+      "tags": "Tag",
+      "activity": "Hoạt động",
+      "cleanup": {
+        "label": "Dọn tag cũ",
+        "short": "Dọn tag"
+      }
+    },
+    "filter": "Lọc tag",
+    "sort": {
+      "newest": "Mới nhất",
+      "name": "Tên"
+    },
+    "col": {
+      "tag": "Tag",
+      "id": "Mã",
+      "platforms": "Nền tảng",
+      "size": "Dung lượng",
+      "pulls": "Lượt tải",
+      "security": "Bảo mật",
+      "pushed": "Đẩy lên"
+    },
+    "sameAs": "trùng {tag}",
+    "artifact": "Artifact",
+    "removeTag": {
+      "label": "Gỡ tag",
+      "title": "Gỡ tag {tag}?",
+      "body": "Image vẫn được giữ nếu còn tag khác dùng."
+    },
+    "deleteImage": {
+      "label": "Xóa image",
+      "title": "Xóa image này?",
+      "body": "Các tag sau cũng sẽ bị gỡ:",
+      "confirm": "Xóa image và {count} tag"
+    },
+    "removed": "Đã gỡ tag {tag}",
+    "deleted": "Đã xóa image",
+    "noTags": "Không có tag nào khớp",
+    "sections": "Các mục của kho",
+    "sortTags": "Sắp xếp tag",
+    "copyPullFor": "Sao chép lệnh tải {tag}",
+    "deleteOptions": "Tùy chọn xóa {tag}",
+    "securityLabel": "Bảo mật: {badges}"
+  },
+  "security": {
+    "critical": "{count} nghiêm trọng",
+    "high": "{count} cao",
+    "ok": "Chưa phát hiện lỗ hổng",
+    "notChecked": "Chưa kiểm tra",
+    "intro": "Image mới được kiểm tra sau mỗi lần đẩy lên, và toàn bộ image được kiểm tra lại mỗi đêm.",
+    "scanner": "Trình quét",
+    "running": "Đang chạy",
+    "down": "Không hoạt động",
+    "data": "Dữ liệu bảo mật",
+    "updated": "Cập nhật {time}",
+    "coverage": {
+      "label": "Đã kiểm tra",
+      "value": "{checked}/{total} image"
+    },
+    "queue": {
+      "label": "Hàng đợi",
+      "empty": "Không có gì đang chờ"
+    },
+    "col": {
+      "image": "Image",
+      "reason": "Lý do",
+      "status": "Trạng thái",
+      "result": "Kết quả",
+      "took": "Thời gian",
+      "finished": "Xong lúc"
+    },
+    "reason": {
+      "push": "Mới đẩy lên",
+      "nightly": "Kiểm tra hằng đêm",
+      "manual": "{user} yêu cầu"
+    },
+    "checking": "Đang kiểm tra…",
+    "waiting": "Đang chờ",
+    "recent": "Lần kiểm tra gần đây",
+    "failed": "Thất bại",
+    "tooLong": "Quá thời gian",
+    "scannerDown": "Trình quét không hoạt động",
+    "pullFailed": "Không đọc được image",
+    "checkFailed": "Lần kiểm tra bị dừng do lỗi",
+    "queued": "Đã thêm vào hàng đợi",
+    "coverageLabel": "Đã kiểm tra {checked}/{total} image"
+  },
+  "image": {
+    "alsoTagged": "còn có tag",
+    "attestations": "{count} attestation",
+    "meta": "Đẩy lên {time} bởi {user} · {pulls} lượt tải",
+    "copyPull": "Sao chép lệnh tải",
+    "platform": "Nền tảng",
+    "details": "Chi tiết",
+    "startCommand": "Lệnh khởi chạy",
+    "runsAs": "Chạy dưới quyền",
+    "folder": "Thư mục làm việc",
+    "ports": "Cổng",
+    "env": "Biến môi trường",
+    "labels": "Nhãn",
+    "size": "Dung lượng",
+    "created": "Ngày tạo",
+    "steps": "Các bước build",
+    "step": "Bước",
+    "compression": "Nén",
+    "security": "Lỗ hổng bảo mật",
+    "checked": "Kiểm tra {time}",
+    "checkNow": "Kiểm tra ngay",
+    "checkingSoon": "Sắp kiểm tra",
+    "col": {
+      "issue": "Lỗ hổng",
+      "level": "Mức độ",
+      "package": "Gói",
+      "yourVersion": "Bản đang dùng",
+      "fixedIn": "Bản đã sửa",
+      "description": "Mô tả"
+    },
+    "noFix": "Chưa có bản sửa",
+    "pickLevel": "Chọn mức độ để xem lỗ hổng",
+    "layers": "Lớp",
+    "vulnerabilities": "Lỗ hổng bảo mật"
+  },
+  "severity": {
+    "critical": "Nghiêm trọng",
+    "high": "Cao",
+    "medium": "Trung bình",
+    "low": "Thấp"
+  },
+  "activity": {
+    "title": "Hoạt động",
+    "filter": {
+      "all": "Tất cả",
+      "push": "Đẩy lên",
+      "pull": "Tải về",
+      "delete": "Xóa",
+      "cleanup": "Dọn tag"
+    },
+    "show": "Hiển thị",
+    "searchRepo": "Lọc theo kho",
+    "col": {
+      "time": "Thời gian",
+      "action": "Thao tác",
+      "image": "Image",
+      "by": "Người thực hiện",
+      "tool": "Công cụ"
+    },
+    "tool": {
+      "hub": "Thomas' Hub",
+      "general": "Quy tắc chung",
+      "custom": "Quy tắc riêng"
+    },
+    "pushed": "Đẩy lên",
+    "pulled": "Tải về",
+    "deleted": "Đã xóa",
+    "cleaned": "Dọn tự động",
+    "hidden": "Ẩn",
+    "hiddenTip": "Chỉ quản trị viên xem được ai đã tải về",
+    "unexpected": {
+      "label": "Bất thường",
+      "address": "Đến từ bên ngoài hub",
+      "client": "Do một công cụ mà hub không dùng",
+      "request": "Yêu cầu mà hub không bao giờ gửi",
+      "timing": "Không có lượt kiểm tra bảo mật nào đang chạy"
+    },
+    "auto": "Tự động",
+    "empty": "Chưa có hoạt động nào",
+    "noMatch": "Không có hoạt động nào khớp bộ lọc",
+    "showActions": "Hiển thị thao tác"
+  },
+  "users": {
+    "title": "Người dùng",
+    "add": {
+      "label": "Thêm người dùng",
+      "nameHint": "Chữ thường, số, - và _",
+      "note": "Mật khẩu sẽ được tạo tự động.",
+      "submit": "Thêm"
+    },
+    "col": {
+      "name": "Tên đăng nhập",
+      "role": "Vai trò",
+      "passkeys": "Khóa truy cập",
+      "images": "Image",
+      "lastSignIn": "Đăng nhập gần nhất"
+    },
+    "you": "Bạn",
+    "never": "Chưa đăng nhập",
+    "resetPassword": "Đặt lại mật khẩu cho {username}",
+    "remove": {
+      "label": "Xóa {username}",
+      "title": "Xóa {username}?",
+      "body": "{username} sẽ mất quyền truy cập ngay. Image của {username} vẫn được giữ.",
+      "submit": "Xóa"
+    },
+    "tip": {
+      "self": "Đổi mật khẩu của bạn trong Cài đặt",
+      "admin": "Không thể xóa quản trị viên",
+      "system": "Tài khoản hệ thống của Hub"
+    },
+    "nameTaken": "Tên đăng nhập này đã có người dùng",
+    "nameInvalid": "Chỉ dùng 3–32 ký tự: chữ thường, số, - hoặc _",
+    "password": {
+      "title": "Mật khẩu của {username}",
+      "once": "Mật khẩu chỉ hiện một lần. Hãy sao chép và gửi riêng cho {username}.",
+      "docker": "Đăng nhập Docker",
+      "copied": "Tôi đã sao chép mật khẩu",
+      "copy": "Sao chép mật khẩu"
+    },
+    "reset": {
+      "title": "Đặt lại mật khẩu của {username}?",
+      "body": "{username} sẽ bị đăng xuất và mật khẩu cũ sẽ không dùng được nữa.",
+      "passkeys": "Xóa luôn khóa truy cập của {username}",
+      "submit": "Đặt lại"
+    },
+    "added": "Đã thêm {username}",
+    "passwordReset": "Đã đặt lại mật khẩu",
+    "removed": "Đã xóa {username}"
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "account": "Tài khoản",
+    "cleanup": {
+      "label": "Dọn tag cũ",
+      "short": "Dọn tag"
+    },
+    "security": {
+      "label": "Kiểm tra bảo mật",
+      "short": "Bảo mật"
+    },
+    "sections": "Các mục cài đặt"
+  },
+  "account": {
+    "canDeleteAll": "Bạn có thể xóa mọi image",
+    "canDeleteOwn": "Bạn có thể xóa image do mình đẩy lên",
+    "docker": "Đăng nhập Docker"
+  },
+  "password": {
+    "title": "Đổi mật khẩu",
+    "hint": "Các thiết bị khác sẽ bị đăng xuất. Hãy dùng mật khẩu mới khi đăng nhập Docker.",
+    "current": "Mật khẩu hiện tại",
+    "new": "Mật khẩu mới",
+    "confirm": "Nhập lại mật khẩu mới",
+    "rule": "12–72 ký tự, không dấu",
+    "mismatch": "Mật khẩu không khớp",
+    "wrong": "Mật khẩu hiện tại không đúng",
+    "changed": "Đã đổi mật khẩu"
+  },
+  "passkeys": {
+    "title": "Khóa truy cập",
+    "hint": "Đăng nhập bằng vân tay, khuôn mặt hoặc khóa màn hình.",
+    "add": "Thêm khóa truy cập",
+    "synced": "Đã đồng bộ",
+    "meta": "Thêm ngày {date} · dùng lần cuối {time}",
+    "unused": "Thêm ngày {date} · chưa dùng",
+    "empty": "Chưa có khóa truy cập nào",
+    "confirm": {
+      "title": "Nhập mật khẩu",
+      "body": "Xác nhận danh tính trước khi thêm khóa truy cập."
+    },
+    "name": {
+      "title": "Đặt tên cho khóa truy cập"
+    },
+    "remove": {
+      "title": "Xóa khóa truy cập này?",
+      "body": "Bạn sẽ không thể đăng nhập bằng khóa này nữa.",
+      "label": "Xóa khóa truy cập {name}"
+    },
+    "added": "Đã thêm khóa truy cập",
+    "removed": "Đã xóa khóa truy cập",
+    "cancelled": "Chưa thêm được khóa truy cập"
+  },
+  "cleanup": {
+    "intro": "Tag cũ được gỡ lúc 02:30 mỗi đêm.",
+    "general": "Quy tắc chung",
+    "mode": {
+      "preview": "Chỉ xem trước",
+      "on": "Kích hoạt"
+    },
+    "keep": {
+      "label": "Luôn giữ",
+      "unit": "tag mới nhất"
+    },
+    "older": {
+      "label": "Gỡ các tag còn lại sau",
+      "unit": "ngày"
+    },
+    "protect": {
+      "label": "Không bao giờ gỡ",
+      "add": "Thêm tên, VD: release-*",
+      "hint": "Dùng * để khớp mọi ký tự",
+      "remove": "Gỡ {pattern}"
+    },
+    "unsaved": "Chưa lưu thay đổi",
+    "discard": "Bỏ thay đổi",
+    "preview": {
+      "label": "Sẽ gỡ đêm nay",
+      "count": "{count} tag",
+      "none": "Đêm nay không có tag nào bị gỡ"
+    },
+    "col": {
+      "repo": "Kho",
+      "pushed": "Đẩy lên",
+      "rule": "Quy tắc",
+      "keep": "Giữ",
+      "after": "Gỡ sau",
+      "mode": "Chế độ"
+    },
+    "rule": {
+      "general": "Chung",
+      "custom": "Riêng"
+    },
+    "approx": "Thời gian ước tính",
+    "custom": {
+      "label": "Quy tắc riêng",
+      "add": "Thêm quy tắc riêng",
+      "reset": {
+        "label": "Dùng quy tắc chung",
+        "title": "Dùng quy tắc chung cho {repo}?",
+        "body": "Quy tắc riêng của kho này sẽ bị xóa."
+      },
+      "empty": "Chưa có quy tắc riêng nào",
+      "editTitle": "Quy tắc cho {repo}"
+    },
+    "turnOn": {
+      "title": "Kích hoạt dọn tag cũ?",
+      "body": "Lần chạy đêm nay sẽ gỡ {count} tag.",
+      "later": "Để sau",
+      "confirm": "Kích hoạt"
+    },
+    "saved": "Đã lưu",
+    "isOn": "Đã kích hoạt dọn tag cũ",
+    "isPreview": "Đã chuyển về chế độ chỉ xem trước",
+    "repo": {
+      "title": "Quy tắc cho kho này",
+      "usesGeneral": "Đang dùng quy tắc chung cho mọi kho.",
+      "editGeneral": "Sửa quy tắc chung"
+    }
+  },
+  "a11y": {
+    "mainNav": "Menu chính",
+    "breadcrumb": "Đường dẫn trang",
+    "actions": "Thao tác"
+  },
+  "error": {
+    "network": "Không kết nối được. Hãy kiểm tra mạng rồi thử lại.",
+    "generic": "Đã có lỗi. Hãy thử lại.",
+    "notAllowed": "Bạn không có quyền làm việc này",
+    "notYours": "Bạn chỉ xóa được image do mình đẩy lên",
+    "changed": "Danh sách vừa thay đổi. Hãy kiểm tra lại.",
+    "busy": "Hệ thống đang bận. Hãy thử lại sau ít phút.",
+    "tooMany": "Quá nhiều yêu cầu. Hãy đợi một phút.",
+    "signedOut": "Bạn đã bị đăng xuất. Hãy đăng nhập lại."
+  },
+  "state": {
+    "outdated": "Đang hiển thị dữ liệu lúc {time}",
+    "adminsOnly": "Chỉ quản trị viên xem được trang này",
+    "notFound": "Không tìm thấy trang",
+    "home": "Về Tổng quan"
+  }
+}
