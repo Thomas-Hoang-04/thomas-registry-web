@@ -1,0 +1,91 @@
+import { createFormatter, type Locale } from "next-intl";
+
+export const TIME_ZONE = "Asia/Ho_Chi_Minh";
+
+const INTL_LOCALE = { en: "en-GB", vi: "vi" };
+const MINUTE = 60_000;
+const HOUR = 60 * MINUTE;
+const DAY = 24 * HOUR;
+const WEEK = 7 * DAY;
+const FINISHED_RELATIVE = 3 * HOUR;
+const SIZE_UNITS = ["kilobyte", "megabyte", "gigabyte", "terabyte"];
+const DATE = { day: "numeric", month: "short", year: "numeric" } as const;
+const TIME = { hour: "2-digit", minute: "2-digit", hourCycle: "h23" } as const;
+const SCHEDULE = { weekday: "short", day: "numeric", month: "short" } as const;
+const CALENDAR_DAY = new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE });
+
+type TimeWords = (
+  key: "justNow" | "seconds" | "minutes",
+  values?: { count: number },
+) => string;
+
+function dayNumber(date: Date) {
+  return Date.parse(CALENDAR_DAY.format(date)) / DAY;
+}
+
+export function shortDigest(digest: string) {
+  const hex = digest.slice(digest.indexOf(":") + 1);
+  return `sha256:${hex.slice(0, 4)}…${hex.slice(-4)}`;
+}
+
+export function createFormat(locale: Locale, t: TimeWords, now: Date) {
+  const intl = INTL_LOCALE[locale] as Locale;
+  const format = createFormatter({ locale: intl, timeZone: TIME_ZONE, now });
+  const days = new Intl.RelativeTimeFormat(intl, { numeric: "auto" });
+
+  function daysBefore(date: Date) {
+    return dayNumber(now) - dayNumber(date);
+  }
+
+  function daysAgo(date: Date) {
+    return days.format(-daysBefore(date), "day").toLowerCase();
+  }
+
+  function relative(date: Date) {
+    const age = now.getTime() - date.getTime();
+    if (age < MINUTE) return t("justNow");
+    if (age < DAY || age >= WEEK) return format.relativeTime(date);
+    return daysAgo(date);
+  }
+
+  function dateTime(date: Date) {
+    return format.dateTime(date, { ...DATE, ...TIME });
+  }
+
+  function added(date: Date) {
+    return daysBefore(date) === 0 ? daysAgo(date) : format.dateTime(date, DATE);
+  }
+
+  function finished(date: Date) {
+    if (now.getTime() - date.getTime() < FINISHED_RELATIVE)
+      return relative(date);
+    if (daysBefore(date) > 1) return dateTime(date);
+    return `${format.dateTime(date, TIME)} ${daysAgo(date)}`;
+  }
+
+  function schedule(date: Date) {
+    return format.dateTime(date, { ...SCHEDULE, ...TIME });
+  }
+
+  function took(ms: number) {
+    return ms < MINUTE
+      ? t("seconds", { count: Math.round(ms / 1000) })
+      : t("minutes", { count: Math.round(ms / MINUTE) });
+  }
+
+  function size(bytes: number) {
+    let value = bytes / 1000;
+    let unit = 0;
+    while (Math.round(value) >= 1000 && unit < SIZE_UNITS.length - 1) {
+      value /= 1000;
+      unit++;
+    }
+    return format.number(value, {
+      style: "unit",
+      unit: SIZE_UNITS[unit],
+      maximumFractionDigits: value < 10 ? 1 : 0,
+    });
+  }
+
+  return { relative, daysAgo, added, finished, dateTime, schedule, took, size };
+}

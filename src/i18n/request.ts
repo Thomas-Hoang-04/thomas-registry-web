@@ -2,9 +2,8 @@ import { notFound } from "next/navigation";
 import * as rootParams from "next/root-params";
 import { hasLocale } from "next-intl";
 import { getRequestConfig } from "next-intl/server";
+import { TIME_ZONE } from "@/lib/format";
 import { routing } from "./routing";
-
-const TIME_ZONE = "Asia/Ho_Chi_Minh";
 
 export default getRequestConfig(async () => {
   const locale = await rootParams.locale();

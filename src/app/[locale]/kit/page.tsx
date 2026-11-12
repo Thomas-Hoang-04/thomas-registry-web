@@ -1,5 +1,11 @@
 import { notFound } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useNow, useTranslations } from "next-intl";
+import { useFormat } from "@/hooks/use-format";
+import { shortDigest } from "@/lib/format";
+
+const HOUR = 3_600_000;
+const DIGEST =
+  "sha256:3f2a9c1e5b7d4f608192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d69c1e";
 
 const TOKENS = [
   "background",
@@ -60,6 +66,8 @@ const TOKENS = [
 
 export default function Kit() {
   const t = useTranslations();
+  const format = useFormat();
+  const now = useNow().getTime();
   if (process.env.NODE_ENV === "production") notFound();
   return (
     <main className="mx-auto flex max-w-310 flex-col gap-6 p-6">
@@ -78,6 +86,17 @@ export default function Kit() {
         {t("repo.deleteImage.confirm", { count: 3 })}
       </p>
       <p>{t("users.password.once", { username: "minh" })}</p>
+      <p>
+        {format.relative(new Date(now))} ·{" "}
+        {format.relative(new Date(now - 3 * HOUR))} ·{" "}
+        {format.dateTime(new Date("2026-10-25T15:12:00+07:00"))} ·{" "}
+        {format.schedule(new Date("2026-10-04T03:00:00+07:00"))} ·{" "}
+        {format.took(48_000)} · {format.took(600_000)}
+      </p>
+      <p className="font-numbers tabular-nums">
+        {format.size(3_408_729)} · {format.size(48_300_000_000)}
+      </p>
+      <p className="font-code text-[13px]">{shortDigest(DIGEST)}</p>
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3">
         {TOKENS.map((token) => (
           <li key={token} className="flex items-center gap-3 text-[13px]">
