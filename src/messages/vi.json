@@ -320,7 +320,7 @@
     "nameInvalid": "Chỉ dùng 3–32 ký tự: chữ thường, số, - hoặc _",
     "password": {
       "title": "Mật khẩu của {username}",
-      "once": "Mật khẩu chỉ hiện một lần. Hãy sao chép và gửi riêng cho {username}.",
+      "once": "Mật khẩu này chỉ hiện một lần. Hãy lưu lại và gửi cho {username} để đăng nhập.",
       "docker": "Đăng nhập Docker",
       "copied": "Tôi đã sao chép mật khẩu",
       "copy": "Sao chép mật khẩu"
