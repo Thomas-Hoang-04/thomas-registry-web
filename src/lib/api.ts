@@ -1,0 +1,38 @@
+const JSON_TYPE = "application/json";
+const CODE_WITHOUT_BODY: Record<number, string> = { 429: "rate_limited" };
+
+type Options = { method?: string; body?: unknown };
+
+export class ApiError extends Error {
+  // noinspection JSUnusedGlobalSymbols
+  constructor(
+    readonly status: number,
+    readonly code: string,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+
+export class NetworkError extends Error {}
+
+export async function api<T = void>(
+  path: string,
+  { method = "GET", body }: Options = {},
+): Promise<T> {
+  const response = await fetch(path, {
+    method,
+    headers: body === undefined ? undefined : { "Content-Type": JSON_TYPE },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  }).catch(() => {
+    throw new NetworkError();
+  });
+  const isJson = response.headers.get("Content-Type")?.startsWith(JSON_TYPE);
+  const data = isJson ? await response.json() : undefined;
+  if (response.ok) return data;
+  throw new ApiError(
+    response.status,
+    data?.code ?? CODE_WITHOUT_BODY[response.status] ?? "",
+    data?.message ?? "",
+  );
+}

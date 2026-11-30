@@ -1,11 +1,21 @@
 import { notFound } from "next/navigation";
 import { useNow, useTranslations } from "next-intl";
 import { useFormat } from "@/hooks/use-format";
+import { ApiError, NetworkError } from "@/lib/api";
+import { errorKey } from "@/lib/errors";
 import { shortDigest } from "@/lib/format";
 
 const HOUR = 3_600_000;
 const DIGEST =
   "sha256:3f2a9c1e5b7d4f608192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d69c1e";
+
+const ERRORS = [
+  new NetworkError(),
+  new ApiError(503, "registry_unavailable", ""),
+  new ApiError(429, "rate_limited", ""),
+  new ApiError(403, "not_owner", ""),
+  new ApiError(500, "internal", ""),
+];
 
 const TOKENS = [
   "background",
@@ -97,6 +107,11 @@ export default function Kit() {
         {format.size(3_408_729)} · {format.size(48_300_000_000)}
       </p>
       <p className="font-code text-[13px]">{shortDigest(DIGEST)}</p>
+      <ul>
+        {ERRORS.map((error) => (
+          <li key={errorKey(error)}>{t(`error.${errorKey(error)}`)}</li>
+        ))}
+      </ul>
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3">
         {TOKENS.map((token) => (
           <li key={token} className="flex items-center gap-3 text-[13px]">

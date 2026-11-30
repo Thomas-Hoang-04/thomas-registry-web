@@ -1,0 +1,20 @@
+import { ApiError, NetworkError } from "./api";
+
+const KEY_BY_CODE = {
+  not_admin: "notAllowed",
+  protected_account: "notAllowed",
+  not_owner: "notYours",
+  tags_changed: "changed",
+  registry_unavailable: "busy",
+  rate_limited: "tooMany",
+  not_signed_in: "signedOut",
+} as const;
+
+type Code = keyof typeof KEY_BY_CODE;
+
+export function errorKey(error: unknown) {
+  if (error instanceof NetworkError) return "network";
+  if (error instanceof ApiError && error.code in KEY_BY_CODE)
+    return KEY_BY_CODE[error.code as Code];
+  return "generic";
+}
