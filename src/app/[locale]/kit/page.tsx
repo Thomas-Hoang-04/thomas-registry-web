@@ -4,6 +4,7 @@ import { useFormat } from "@/hooks/use-format";
 import { ApiError, NetworkError } from "@/lib/api";
 import { errorKey } from "@/lib/errors";
 import { shortDigest } from "@/lib/format";
+import { Samples } from "./samples";
 
 const HOUR = 3_600_000;
 const DIGEST =
@@ -112,6 +113,14 @@ export default function Kit() {
           <li key={errorKey(error)}>{t(`error.${errorKey(error)}`)}</li>
         ))}
       </ul>
+      <div className="grid gap-6 md:grid-cols-2">
+        <section className="rounded-xl bg-background p-6 text-foreground">
+          <Samples />
+        </section>
+        <section className="dark rounded-xl bg-background p-6 text-foreground">
+          <Samples />
+        </section>
+      </div>
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3">
         {TOKENS.map((token) => (
           <li key={token} className="flex items-center gap-3 text-[13px]">
