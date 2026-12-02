@@ -1,23 +1,45 @@
+"use client";
+
 import {
+  Activity,
   CircleAlert,
   Copy,
   LogOut,
+  RotateCcwClock,
+  Tag,
   Terminal,
   TriangleAlert,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CodePill } from "@/components/ui/code-pill";
+import { CommandBox } from "@/components/ui/command-box";
 import { KeyValue } from "@/components/ui/key-value";
+import { LevelPills, type Severity } from "@/components/ui/level-pills";
 import { Meter } from "@/components/ui/meter";
 import { Panel } from "@/components/ui/panel";
+import { ResponsiveOptions } from "@/components/ui/responsive-options";
+import { SearchField } from "@/components/ui/search-field";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Spinner } from "@/components/ui/spinner";
+import { ToggleGroup } from "@/components/ui/toggle-group";
+import { Tooltip } from "@/components/ui/tooltip";
+
+const DIGEST =
+  "sha256:3f2a9c1e5b7d4f608192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d69c1e";
 
 export function Samples() {
   const t = useTranslations();
+  const [section, setSection] = useState("tags");
+  const [sort, setSort] = useState("pushed");
+  const [tagSort, setTagSort] = useState("newest");
+  const [levels, setLevels] = useState<Severity[]>(["critical", "high"]);
+  const [query, setQuery] = useState("");
+
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center gap-2">
@@ -25,7 +47,9 @@ export function Samples() {
         <Button>{t("common.cancel")}</Button>
         <Button variant="ghost">{t("common.refresh")}</Button>
         <Button variant="danger">{t("repo.deleteImage.label")}</Button>
-        <Button disabled>{t("common.edit")}</Button>
+        <Tooltip content={t("users.tip.self")}>
+          <Button disabled>{t("common.edit")}</Button>
+        </Tooltip>
         <Button size="sm">
           <Terminal />
           {t("repos.howToPush")}
@@ -45,7 +69,71 @@ export function Samples() {
           latest
         </Badge>
         <Badge>{t("security.notChecked")}</Badge>
-        <CodePill>sha256:3f2a…9c1e</CodePill>
+        <CodePill>{DIGEST}</CodePill>
+      </div>
+      <CommandBox
+        value="docker pull registry.example.com/notiguide/backend"
+        copyLabel={t("repo.copyPull")}
+        className="w-fit"
+      />
+      <SegmentedControl
+        variant="full"
+        label={t("repo.sections")}
+        value={section}
+        onValueChange={setSection}
+        items={[
+          {
+            value: "tags",
+            label: t("repo.tab.tags"),
+            icon: Tag,
+          },
+          {
+            value: "activity",
+            label: t("repo.tab.activity"),
+            icon: Activity,
+          },
+          {
+            value: "cleanup",
+            label: t("repo.tab.cleanup.label"),
+            shortLabel: t("repo.tab.cleanup.short"),
+            icon: RotateCcwClock,
+          },
+        ]}
+      />
+      <Panel className="flex flex-wrap items-center justify-between gap-3 p-3">
+        <SearchField
+          label={t("repos.search")}
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          className="flex-[0_1_320px]"
+        />
+        <ResponsiveOptions
+          label={t("repos.sort.label")}
+          value={sort}
+          onValueChange={setSort}
+          options={[
+            { value: "name", label: t("repos.sort.name") },
+            { value: "pushed", label: t("repos.sort.recent") },
+            { value: "size", label: t("repos.sort.size") },
+            { value: "pulls", label: t("repos.sort.pulls") },
+          ]}
+        />
+      </Panel>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <ToggleGroup
+          label={t("repo.sortTags")}
+          value={tagSort}
+          onValueChange={setTagSort}
+          options={[
+            { value: "newest", label: t("repo.sort.newest") },
+            { value: "name", label: t("repo.sort.name") },
+          ]}
+        />
+        <LevelPills
+          counts={{ critical: 1, high: 2, medium: 2, low: 2 }}
+          selected={levels}
+          onChange={setLevels}
+        />
       </div>
       <Alert tone="danger" icon={CircleAlert}>
         {t("auth.wrong")}
