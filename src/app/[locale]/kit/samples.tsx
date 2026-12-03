@@ -28,6 +28,8 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Spinner } from "@/components/ui/spinner";
 import { ToggleGroup } from "@/components/ui/toggle-group";
 import { Tooltip } from "@/components/ui/tooltip";
+import { DataSamples } from "./data-samples";
+import { OverlaySamples } from "./overlay-samples";
 
 const DIGEST =
   "sha256:3f2a9c1e5b7d4f608192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d69c1e";
@@ -169,6 +171,8 @@ export function Samples() {
         <Spinner />
         {t("security.checking")}
       </Panel>
+      <DataSamples />
+      <OverlaySamples />
     </div>
   );
 }

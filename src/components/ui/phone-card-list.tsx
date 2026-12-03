@@ -1,0 +1,62 @@
+import type { ReactNode } from "react";
+import type { Column } from "@/components/ui/data-table";
+import { emptyText } from "@/components/ui/empty-row";
+import { cn } from "@/lib/utils";
+
+type PhoneCardListProps<T> = {
+  columns: Column<T>[];
+  rows: T[];
+  rowKey: (row: T) => string;
+  empty: ReactNode;
+  compact?: boolean;
+  className?: string;
+};
+
+export function PhoneCardList<T>({
+  columns,
+  rows,
+  rowKey,
+  empty,
+  compact,
+  className,
+}: PhoneCardListProps<T>) {
+  const shown = columns.filter((column) => !column.hideSm);
+  const hasAction = shown.some((column) => column.kind === "act");
+
+  return (
+    <ul className={cn("m-0 list-none p-0 text-sm", className)}>
+      {rows.map((row) => (
+        <li
+          key={rowKey(row)}
+          className="relative grid grid-cols-2 gap-x-4 gap-y-2.5 border-b px-4 py-3.5 last:border-b-0"
+        >
+          {shown.map((column) => (
+            <div
+              key={column.key}
+              className={cn(
+                "min-w-0",
+                column.numeric && "font-numbers tabular-nums",
+                column.kind === "main" && "order-first col-span-full",
+                column.kind === "main" && hasAction && "pr-24",
+                column.kind === "wide" && "col-span-full",
+                column.kind === "act" && "absolute top-3 right-3",
+              )}
+            >
+              {column.kind !== "main" && column.kind !== "act" && (
+                <span className="mb-0.5 block font-normal font-sans text-muted-foreground text-xs">
+                  {column.header}
+                </span>
+              )}
+              {column.cell(row)}
+            </div>
+          ))}
+        </li>
+      ))}
+      {rows.length === 0 && (
+        <li className="px-4 py-3.5">
+          <p className={cn("m-0", emptyText({ compact }))}>{empty}</p>
+        </li>
+      )}
+    </ul>
+  );
+}

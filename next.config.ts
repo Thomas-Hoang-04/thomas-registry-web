@@ -6,6 +6,7 @@ const withNextIntl = createNextIntlPlugin();
 const nextConfig: NextConfig = {
   output: "standalone",
   reactCompiler: true,
+  agentRules: false,
   turbopack: {
     rules: {
       "*.css": {
