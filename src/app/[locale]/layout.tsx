@@ -1,5 +1,5 @@
 import "@/app/globals.css";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro, Inter, JetBrains_Mono } from "next/font/google";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
@@ -25,6 +25,10 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: "Thomas' Hub",
+};
+
+export const viewport: Viewport = {
+  colorScheme: "light dark",
 };
 
 export default async function LocaleLayout({

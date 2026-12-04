@@ -7,8 +7,8 @@ import {
   QueryClient,
   QueryClientProvider,
 } from "@tanstack/react-query";
-import { ThemeProvider } from "next-themes";
 import { type ReactNode, useState } from "react";
+import { ThemeProvider } from "@/components/layout/theme-provider";
 import { Toaster } from "@/components/ui/toaster";
 import { ApiError } from "@/lib/api";
 import { MockApi } from "@/mocks/mock-api";
@@ -32,13 +32,7 @@ export function Providers({ nonce, children }: ProvidersProps) {
       }),
   );
   return (
-    <ThemeProvider
-      attribute="class"
-      defaultTheme="system"
-      enableSystem
-      disableTransitionOnChange
-      nonce={nonce}
-    >
+    <ThemeProvider nonce={nonce}>
       <CSPProvider nonce={nonce}>
         <QueryClientProvider client={queryClient}>
           <MockApi>{children}</MockApi>

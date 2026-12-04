@@ -3,25 +3,19 @@
 import { Menu } from "@base-ui/react/menu";
 import { Check, Monitor, Moon, Sun } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useTheme } from "next-themes";
-import { useSyncExternalStore } from "react";
+import {
+  setTheme,
+  type Theme,
+  useTheme,
+} from "@/components/layout/theme-provider";
 import { Button } from "@/components/ui/button";
 
 const MENU_GAP = 6;
 const ICONS = { light: Sun, dark: Moon, system: Monitor };
 
-type Choice = keyof typeof ICONS;
-
-const subscribe = () => () => {};
-
 export function ThemeMenu({ className }: { className?: string }) {
   const t = useTranslations("theme");
-  const { theme, setTheme } = useTheme();
-  const choice = useSyncExternalStore(
-    subscribe,
-    () => (theme ?? "system") as Choice,
-    () => "system" as Choice,
-  );
+  const choice = useTheme();
   const Icon = ICONS[choice];
 
   return (
@@ -42,7 +36,7 @@ export function ThemeMenu({ className }: { className?: string }) {
         <Menu.Positioner side="bottom" align="end" sideOffset={MENU_GAP}>
           <Menu.Popup className="flex min-w-44 flex-col gap-0.5 rounded-[12px] border border-border bg-surface p-1 text-foreground shadow-[0_16px_32px_-16px_rgba(2,8,23,0.35)] outline-none">
             <Menu.RadioGroup value={choice} onValueChange={setTheme}>
-              {(Object.keys(ICONS) as Choice[]).map((value) => {
+              {(Object.keys(ICONS) as Theme[]).map((value) => {
                 const ChoiceIcon = ICONS[value];
                 return (
                   <Menu.RadioItem

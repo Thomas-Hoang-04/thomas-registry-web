@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   output: "standalone",
   reactCompiler: true,
   agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   turbopack: {
     rules: {
       "*.css": {
