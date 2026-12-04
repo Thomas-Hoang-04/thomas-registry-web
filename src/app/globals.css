@@ -52,6 +52,7 @@
   --color-dialog: var(--dialog);
   --color-dialog-footer: var(--dialog-footer);
   --color-scrim: var(--scrim);
+  --color-sheet-scrim: var(--sheet-scrim);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
   --color-success-line: var(--success-line);
@@ -103,6 +104,18 @@
   --surface: #f6fafb;
   --popover: #f6fafb;
   --background: #e8f2f5;
+  --page:
+    radial-gradient(
+      1200px 600px at 0% 0%,
+      rgba(0, 184, 219, 0.1),
+      transparent 65%
+    ),
+    radial-gradient(
+      1000px 700px at 100% 100%,
+      rgba(0, 146, 184, 0.07),
+      transparent 65%
+    ),
+    #e8f2f5;
   --auth:
     radial-gradient(
       900px 520px at 50% 0%,
@@ -134,6 +147,7 @@
   --dialog: rgba(246, 250, 251, 0.94);
   --dialog-footer: rgba(225, 237, 241, 0.55);
   --scrim: rgba(6, 40, 52, 0.35);
+  --sheet-scrim: rgba(2, 8, 23, 0.45);
   --success: #047857;
   --success-soft: rgba(16, 185, 129, 0.12);
   --success-line: rgba(16, 185, 129, 0.35);
@@ -180,6 +194,18 @@
   --surface: #123845;
   --popover: #123845;
   --background: #021c24;
+  --page:
+    radial-gradient(
+      1200px 600px at 0% 0%,
+      rgba(0, 211, 242, 0.07),
+      transparent 65%
+    ),
+    radial-gradient(
+      1000px 700px at 100% 100%,
+      rgba(0, 146, 184, 0.06),
+      transparent 65%
+    ),
+    #021c24;
   --auth:
     radial-gradient(
       900px 520px at 50% 0%,
@@ -288,6 +314,7 @@
   }
   body {
     @apply bg-background text-foreground text-sm leading-normal;
+    background: var(--page);
   }
 }
 

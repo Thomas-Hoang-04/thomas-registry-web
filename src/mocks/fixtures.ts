@@ -15,6 +15,13 @@ export const me: Me = {
   registryHost: "registry.example.com",
 };
 
+export const member: Me = {
+  username: "minh",
+  admin: false,
+  passkeyCount: 1,
+  registryHost: "registry.example.com",
+};
+
 export const health: Health = {
   registry: "up",
   lastSyncAt: ago(2 * MINUTE),
