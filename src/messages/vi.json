@@ -1,4 +1,7 @@
 {
+  "app": {
+    "name": "Thomas' Hub"
+  },
   "nav": {
     "overview": "Tổng quan",
     "repositories": "Kho lưu trữ",
@@ -320,7 +323,7 @@
     "nameInvalid": "Chỉ dùng 3–32 ký tự: chữ thường, số, - hoặc _",
     "password": {
       "title": "Mật khẩu của {username}",
-      "once": "Mật khẩu này chỉ hiện một lần. Hãy lưu lại và gửi cho {username} để đăng nhập.",
+      "once": "Mật khẩu này sẽ không hiện lại. Sao chép rồi gửi riêng cho {username} để đăng nhập.",
       "docker": "Đăng nhập Docker",
       "copied": "Tôi đã sao chép mật khẩu",
       "copy": "Sao chép mật khẩu"

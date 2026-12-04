@@ -1,4 +1,7 @@
 {
+  "app": {
+    "name": "Thomas' Hub"
+  },
   "nav": {
     "overview": "Overview",
     "repositories": "Repositories",

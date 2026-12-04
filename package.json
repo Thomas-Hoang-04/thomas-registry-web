@@ -52,5 +52,10 @@
   "resolutions": {
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
   }
 }

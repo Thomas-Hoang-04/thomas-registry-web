@@ -2,9 +2,9 @@ import { createTranslator } from "next-intl";
 import { expect, test } from "vitest";
 import en from "@/messages/en.json";
 import vi from "@/messages/vi.json";
+import { FIXTURE_NOW } from "@/mocks/fixtures";
 import { createFormat, shortDigest } from "./format";
 
-const FIXTURE_NOW = new Date("2026-10-26T16:30:00+07:00");
 const DIGEST =
   "sha256:3f2a9c1e5b7d4f608192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d69c1e";
 
