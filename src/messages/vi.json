@@ -66,8 +66,8 @@
     "repositories": "Kho lưu trữ",
     "tags": "Tag",
     "images": "Image",
-    "used": "Đã dùng",
-    "free": "Còn trống · tổng {total}",
+    "used": "Dung lượng image",
+    "free": "Ổ đĩa trống · tổng {total}",
     "byRepo": "Dung lượng theo kho",
     "cleanup": {
       "label": "Dọn dẹp lưu trữ",

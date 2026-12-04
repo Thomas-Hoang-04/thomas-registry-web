@@ -40,6 +40,9 @@ function strings(locale: "en" | "vi", messages: typeof en) {
       "2026-10-24T04:07:00",
     ].map((time) => format.finished(at(time))),
     dateTime: format.dateTime(at("2026-10-25T15:12:00")),
+    clock: ["2026-10-26T03:00:00", "2026-10-25T15:12:00"].map((time) =>
+      format.clock(at(time)),
+    ),
     schedule: format.schedule(at("2026-10-04T03:00:00")),
     took: [48_000, 600_000].map(format.took),
     size: [300, 3_408_729, 48_300_000, 999_600_000, 48_300_000_000].map(
@@ -68,6 +71,7 @@ test("English, in the forms the screens draw", () => {
       "24 Oct 2026, 04:07",
     ],
     dateTime: "25 Oct 2026, 15:12",
+    clock: ["03:00", "25 Oct 2026, 15:12"],
     schedule: "Sun 4 Oct, 03:00",
     took: ["48 s", "10 min"],
     size: ["0.3 kB", "3.4 MB", "48 MB", "1 GB", "48 GB"],
@@ -94,6 +98,7 @@ test("Vietnamese, with the same options", () => {
       "04:07 24 thg 10, 2026",
     ],
     dateTime: "15:12 25 thg 10, 2026",
+    clock: ["03:00", "15:12 25 thg 10, 2026"],
     schedule: "03:00 CN, 4 thg 10",
     took: ["48 giây", "10 phút"],
     size: ["0,3 kB", "3,4 MB", "48 MB", "1 GB", "48 GB"],

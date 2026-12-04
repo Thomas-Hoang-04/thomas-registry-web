@@ -1,15 +1,20 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
-import { health, me } from "./fixtures";
+import { health, me, overview } from "./fixtures";
 
-const FIXTURES = { me, health };
+const FIXTURES = { me, health, overview };
 
-function shape(value: unknown): unknown {
-  if (value === null) return "null";
-  if (Array.isArray(value)) return "array";
+function shape(value: unknown, other: unknown): unknown {
+  if (value === null || other === null) return "null";
+  if (Array.isArray(value) && Array.isArray(other))
+    return value.length && other.length ? [shape(value[0], other[0])] : "array";
   if (typeof value !== "object") return typeof value;
+  const fields = (other ?? {}) as Record<string, unknown>;
   return Object.fromEntries(
-    Object.entries(value).map(([key, field]) => [key, shape(field)]),
+    Object.entries(value).map(([key, field]) => [
+      key,
+      shape(field, fields[key]),
+    ]),
   );
 }
 
@@ -19,5 +24,5 @@ test.each(
   const contract = JSON.parse(
     readFileSync(`../contract/${route}.json`, "utf8"),
   );
-  expect(shape(fixture)).toEqual(shape(contract));
+  expect(shape(fixture, contract)).toEqual(shape(contract, fixture));
 });

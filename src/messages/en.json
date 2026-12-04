@@ -66,8 +66,8 @@
     "repositories": "Repositories",
     "tags": "Tags",
     "images": "Images",
-    "used": "Space used",
-    "free": "Free of {total}",
+    "used": "Image storage",
+    "free": "Disk free · {total} total",
     "byRepo": "Space by repository",
     "cleanup": {
       "label": "Storage cleanup",

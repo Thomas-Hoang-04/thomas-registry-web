@@ -1,0 +1,49 @@
+import { ShieldAlert } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { Link } from "@/i18n/navigation";
+import type { Overview } from "@/types/api";
+
+type Images = Overview["needsAttention"];
+
+export function AttentionCard({ images }: { images: Images }) {
+  const t = useTranslations();
+
+  return (
+    <Card>
+      <h2 className="flex items-center gap-2 font-semibold text-sm">
+        <ShieldAlert aria-hidden className="size-4 text-destructive-text" />
+        {t("overview.attention.label")}
+      </h2>
+      <p className="mt-0.5 mb-3 text-muted-foreground text-xs">
+        {t("overview.attention.text", { count: images.length })}
+      </p>
+      <ul className="flex flex-col gap-2.5">
+        {images.map(({ repo, tag, critical, high }) => (
+          <li
+            key={`${repo}:${tag}`}
+            className="flex flex-wrap items-center justify-between gap-2 text-[13px]"
+          >
+            <Link
+              href={`/r/${repo}/-/tags/${tag}`}
+              className="link font-code text-xs"
+            >
+              {repo}:{tag}
+            </Link>
+            <span className="inline-flex gap-1.5">
+              {critical > 0 && (
+                <Badge variant="danger">
+                  {t("security.critical", { count: critical })}
+                </Badge>
+              )}
+              <Badge variant="warning">
+                {t("security.high", { count: high })}
+              </Badge>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}

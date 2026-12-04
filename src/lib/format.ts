@@ -52,6 +52,12 @@ export function createFormat(locale: Locale, t: TimeWords, now: Date) {
     return format.dateTime(date, { ...DATE, ...TIME });
   }
 
+  function clock(date: Date) {
+    return daysBefore(date) === 0
+      ? format.dateTime(date, TIME)
+      : dateTime(date);
+  }
+
   function added(date: Date) {
     return daysBefore(date) === 0 ? daysAgo(date) : format.dateTime(date, DATE);
   }
@@ -87,5 +93,15 @@ export function createFormat(locale: Locale, t: TimeWords, now: Date) {
     });
   }
 
-  return { relative, daysAgo, added, finished, dateTime, schedule, took, size };
+  return {
+    relative,
+    daysAgo,
+    added,
+    finished,
+    dateTime,
+    clock,
+    schedule,
+    took,
+    size,
+  };
 }

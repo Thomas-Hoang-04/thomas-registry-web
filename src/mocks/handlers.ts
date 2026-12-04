@@ -1,8 +1,9 @@
 import { HttpResponse, http } from "msw";
 import type { LoginRequest } from "@/features/auth/api";
-import { health, me, member } from "./fixtures";
+import { health, healthDown, me, member, overview } from "./fixtures";
 
 const SESSION_COOKIE = "__Host-session";
+const OFFLINE_USER = "offline";
 
 // noinspection JSUnusedGlobalSymbols
 const LOGIN: Record<
@@ -42,5 +43,15 @@ export const handlers = [
       cookies[SESSION_COOKIE] === member.username ? member : me,
     ),
   ),
-  http.get("/api/system/health", () => HttpResponse.json(health)),
+  http.get("/api/system/health", ({ cookies }) =>
+    HttpResponse.json(
+      cookies[SESSION_COOKIE] === OFFLINE_USER ? healthDown : health,
+    ),
+  ),
+  http.get("/api/overview", ({ cookies }) =>
+    HttpResponse.json({
+      ...overview,
+      stale: cookies[SESSION_COOKIE] === OFFLINE_USER,
+    }),
+  ),
 ];

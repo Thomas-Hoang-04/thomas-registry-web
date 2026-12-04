@@ -72,6 +72,7 @@
   --color-action-soft: var(--action-soft);
   --color-action-line: var(--action-line);
   --color-chart-accent: var(--chart-accent);
+  --color-chart-wash: var(--chart-wash);
   --color-code-bg: var(--code-bg);
   --color-row: var(--row);
   --color-row-line: var(--row-line);
@@ -167,6 +168,7 @@
   --action-soft: rgba(249, 115, 22, 0.1);
   --action-line: rgba(249, 115, 22, 0.35);
   --chart-accent: #4f46e5;
+  --chart-wash: rgba(79, 70, 229, 0.12);
   --code-bg: rgba(196, 221, 229, 0.45);
   --row: rgba(255, 255, 255, 0.45);
   --row-line: rgba(160, 196, 208, 0.4);
@@ -250,6 +252,7 @@
   --action-soft: rgba(251, 146, 60, 0.12);
   --action-line: rgba(251, 146, 60, 0.4);
   --chart-accent: #818cf8;
+  --chart-wash: rgba(129, 140, 248, 0.24);
   --code-bg: rgba(0, 10, 14, 0.35);
   --row: rgba(255, 255, 255, 0.03);
   --row-line: rgba(150, 225, 245, 0.08);
@@ -321,4 +324,15 @@
 @utility frost {
   backdrop-filter: var(--blur);
   -webkit-backdrop-filter: var(--blur);
+}
+
+@utility link {
+  color: var(--primary-text);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  &:hover {
+    color: var(--primary-text-hover);
+    text-decoration-color: currentColor;
+  }
 }

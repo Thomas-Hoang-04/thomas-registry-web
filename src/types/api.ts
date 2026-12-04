@@ -9,3 +9,37 @@ export type Health = {
   registry: "up" | "down";
   lastSyncAt: string | null;
 };
+
+export type Overview = {
+  repositories: number;
+  tags: number;
+  images: number;
+  storedBytes: number;
+  diskTotalBytes: number;
+  diskFreeBytes: number;
+  recentPushes: {
+    repo: string;
+    tag: string;
+    digest: string;
+    pushedBy: string;
+    pushedAt: string;
+    alsoLatest: boolean;
+  }[];
+  gc: {
+    finishedAt: string;
+    dryRun: boolean;
+    result: "ok" | "failed";
+    removedFiles: number | null;
+    nextRun: string | null;
+  } | null;
+  needsAttention: {
+    repo: string;
+    tag: string;
+    digest: string;
+    critical: number;
+    high: number;
+  }[];
+  repoSizes: { name: string; sizeBytes: number }[];
+  lastSyncAt: string | null;
+  stale: boolean;
+};
