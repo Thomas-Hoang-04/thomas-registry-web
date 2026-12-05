@@ -11,7 +11,14 @@ import { type ReactNode, useState } from "react";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { Toaster } from "@/components/ui/toaster";
 import { ApiError } from "@/lib/api";
+import { isNotFound } from "@/lib/not-found";
 import { MockApi } from "@/mocks/mock-api";
+
+const RETRIES = 3;
+
+function retry(failures: number, error: Error) {
+  return !isNotFound(error) && failures < RETRIES;
+}
 
 function toSignIn(error: Error) {
   if (error instanceof ApiError && error.code === "not_signed_in")
@@ -27,6 +34,7 @@ export function Providers({ nonce, children }: ProvidersProps) {
   const [queryClient] = useState(
     () =>
       new QueryClient({
+        defaultOptions: { queries: { retry } },
         queryCache: new QueryCache({ onError: toSignIn }),
         mutationCache: new MutationCache({ onError: toSignIn }),
       }),

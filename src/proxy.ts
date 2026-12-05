@@ -1,3 +1,5 @@
+// noinspection JSUnusedGlobalSymbols
+
 import { NextRequest, NextResponse } from "next/server";
 import { hasLocale } from "next-intl";
 import createMiddleware from "next-intl/middleware";

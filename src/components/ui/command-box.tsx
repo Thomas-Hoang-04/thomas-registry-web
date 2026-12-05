@@ -1,12 +1,5 @@
-"use client";
-
-import { Check, Copy } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { CopyButton } from "@/components/ui/copy-button";
 import { cn } from "@/lib/utils";
-
-const COPIED_MS = 2000;
 
 type CommandBoxProps = {
   value: string;
@@ -15,15 +8,6 @@ type CommandBoxProps = {
 };
 
 export function CommandBox({ value, copyLabel, className }: CommandBoxProps) {
-  const t = useTranslations("common");
-  const [copied, setCopied] = useState(false);
-
-  async function copy() {
-    await navigator.clipboard.writeText(value);
-    setCopied(true);
-    setTimeout(() => setCopied(false), COPIED_MS);
-  }
-
   return (
     <div
       className={cn(
@@ -34,17 +18,7 @@ export function CommandBox({ value, copyLabel, className }: CommandBoxProps) {
       <code className="min-w-0 flex-1 truncate font-code text-[12.5px]">
         {value}
       </code>
-      <Button
-        variant="ghost"
-        size="icon"
-        aria-label={copyLabel ?? t("copy")}
-        onClick={copy}
-      >
-        {copied ? <Check className="text-success" /> : <Copy />}
-      </Button>
-      <span aria-live="polite" className="sr-only">
-        {copied ? t("copied") : ""}
-      </span>
+      <CopyButton value={value} label={copyLabel} />
     </div>
   );
 }

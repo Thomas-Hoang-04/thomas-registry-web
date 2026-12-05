@@ -60,3 +60,36 @@ export type RepoPage = {
   total: number;
   stale: boolean;
 };
+
+export type Platform = {
+  os: string;
+  arch: string;
+  variant: string | null;
+};
+
+export type Vulns = {
+  status: "done" | "none" | "failed";
+  critical: number;
+  high: number;
+};
+
+export type RepoTag = {
+  tag: string;
+  digest: string;
+  kind: "image" | "artifact";
+  platforms: Platform[];
+  sizeBytes: number;
+  pullCount: number;
+  createdAt: string | null;
+  pushedAt: string;
+  pushedBy: string | null;
+  approximate: boolean;
+  vulns: Vulns | null;
+  canRemoveTag: boolean;
+  canDeleteImage: boolean;
+};
+
+export type RepoDetail = RepoSummary & {
+  tags: RepoTag[];
+  stale: boolean;
+};

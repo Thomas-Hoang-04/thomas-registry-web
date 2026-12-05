@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
-import { health, me, overview, repos } from "./fixtures";
+import { health, me, overview, repo, repos } from "./fixtures";
 
-const FIXTURES = { me, health, overview, repos };
+const FIXTURES = { me, health, overview, repos, repo };
 
 function shape(value: unknown, other: unknown): unknown {
   if (value === null || other === null) return "null";

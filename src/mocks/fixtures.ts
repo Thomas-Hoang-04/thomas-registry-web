@@ -1,4 +1,13 @@
-import type { Health, Me, Overview, RepoPage, RepoSummary } from "@/types/api";
+import type {
+  Health,
+  Me,
+  Overview,
+  Platform,
+  RepoDetail,
+  RepoPage,
+  RepoSummary,
+  RepoTag,
+} from "@/types/api";
 
 export const FIXTURE_NOW = new Date("2026-10-26T16:30:00+07:00");
 
@@ -9,6 +18,10 @@ const MB = 1_000_000;
 
 function ago(ms: number) {
   return new Date(FIXTURE_NOW.getTime() - ms).toISOString();
+}
+
+function sha256(head: string, tail: string) {
+  return `sha256:${head}${"0".repeat(56)}${tail}`;
 }
 
 export const me: Me = {
@@ -224,3 +237,114 @@ export const olderRepos: RepoSummary[] = [
     lastPushedBy: null,
   })),
 ];
+
+const AMD64: Platform = { os: "linux", arch: "amd64", variant: null };
+const ARM64: Platform = { os: "linux", arch: "arm64", variant: "v8" };
+
+const ADMIN_RIGHTS = { canRemoveTag: true, canDeleteImage: true };
+
+export const repo: RepoDetail = {
+  ...repos.items[0],
+  tags: [
+    {
+      tag: "latest",
+      digest: sha256("3f2a", "9c1e"),
+      kind: "image",
+      platforms: [AMD64, ARM64],
+      sizeBytes: 168 * MB,
+      pullCount: 41,
+      createdAt: ago(3 * HOUR + 12 * MINUTE),
+      pushedAt: ago(3 * HOUR),
+      pushedBy: "thomas",
+      approximate: false,
+      vulns: { status: "done", critical: 1, high: 2 },
+      ...ADMIN_RIGHTS,
+    },
+    {
+      tag: "2.3.0",
+      digest: sha256("3f2a", "9c1e"),
+      kind: "image",
+      platforms: [AMD64, ARM64],
+      sizeBytes: 168 * MB,
+      pullCount: 12,
+      createdAt: ago(3 * HOUR + 12 * MINUTE),
+      pushedAt: ago(3 * HOUR + MINUTE),
+      pushedBy: "thomas",
+      approximate: false,
+      vulns: { status: "done", critical: 1, high: 2 },
+      ...ADMIN_RIGHTS,
+    },
+    {
+      tag: "dev-7f3c2a1",
+      digest: sha256("0b6c", "5d18"),
+      kind: "image",
+      platforms: [ARM64],
+      sizeBytes: 171 * MB,
+      pullCount: 4,
+      createdAt: ago(26 * HOUR + 9 * MINUTE),
+      pushedAt: ago(26 * HOUR),
+      pushedBy: "thomas",
+      approximate: false,
+      vulns: { status: "none", critical: 0, high: 0 },
+      ...ADMIN_RIGHTS,
+    },
+    {
+      tag: "2.2.1",
+      digest: sha256("8d17", "a4c3"),
+      kind: "image",
+      platforms: [AMD64, ARM64],
+      sizeBytes: 166 * MB,
+      pullCount: 37,
+      createdAt: ago(6 * DAY + 14 * MINUTE),
+      pushedAt: ago(6 * DAY),
+      pushedBy: "thomas",
+      approximate: false,
+      vulns: { status: "done", critical: 0, high: 0 },
+      ...ADMIN_RIGHTS,
+    },
+    {
+      tag: "2.2.0",
+      digest: sha256("8d17", "a4c3"),
+      kind: "image",
+      platforms: [AMD64, ARM64],
+      sizeBytes: 166 * MB,
+      pullCount: 19,
+      createdAt: ago(6 * DAY + 14 * MINUTE),
+      pushedAt: ago(21 * DAY),
+      pushedBy: "minh",
+      approximate: false,
+      vulns: { status: "done", critical: 0, high: 0 },
+      ...ADMIN_RIGHTS,
+    },
+    {
+      tag: "2.1.4",
+      digest: sha256("44f0", "e7b2"),
+      kind: "image",
+      platforms: [AMD64],
+      sizeBytes: 158 * MB,
+      pullCount: 14,
+      createdAt: ago(60 * DAY + 11 * MINUTE),
+      pushedAt: ago(60 * DAY),
+      pushedBy: "thomas",
+      approximate: false,
+      vulns: { status: "failed", critical: 0, high: 0 },
+      ...ADMIN_RIGHTS,
+    },
+  ],
+  stale: false,
+};
+
+export const signature: RepoTag = {
+  tag: "sha256-3f2a8c41.sig",
+  digest: sha256("9a0e", "11d4"),
+  kind: "artifact",
+  platforms: [],
+  sizeBytes: 1_200,
+  pullCount: 9,
+  createdAt: null,
+  pushedAt: ago(3 * HOUR + 2 * MINUTE),
+  pushedBy: "thomas",
+  approximate: false,
+  vulns: null,
+  ...ADMIN_RIGHTS,
+};

@@ -4,7 +4,7 @@ import { cva } from "class-variance-authority";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const trackVariants = cva(
+export const trackVariants = cva(
   "frost inline-flex max-w-full items-center gap-1 rounded-xl border border-card-line bg-card p-1 shadow-card",
   {
     variants: {
@@ -17,7 +17,7 @@ const trackVariants = cva(
   },
 );
 
-const itemVariants = cva(
+export const itemVariants = cva(
   "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg font-semibold transition-colors focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-1 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {

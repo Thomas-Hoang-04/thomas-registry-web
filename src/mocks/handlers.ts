@@ -8,13 +8,17 @@ import {
   member,
   olderRepos,
   overview,
+  repo,
   repos,
+  signature,
 } from "./fixtures";
 
 const SESSION_COOKIE = "__Host-session";
 const OFFLINE_USER = "offline";
 const EMPTY_USER = "empty";
 const MORE_USER = "more";
+const SIGNED_USER = "signed";
+const REPO_PATH = "/api/repos/";
 
 const REPOS_BY_USER: Record<string, RepoSummary[]> = {
   [EMPTY_USER]: [],
@@ -44,6 +48,13 @@ const LOGIN: Record<
   limited: () => new HttpResponse(null, { status: 429 }),
   blocked: () => HttpResponse.text("error code: 1006", { status: 403 }),
 };
+
+function notFound() {
+  return HttpResponse.json(
+    { code: "not_found", message: "Not found" },
+    { status: 404 },
+  );
+}
 
 function wrong() {
   return HttpResponse.json(
@@ -89,6 +100,16 @@ export const handlers = [
       items: matching.slice(start, start + Number(size)),
       total: matching.length,
       stale: cookies[SESSION_COOKIE] === OFFLINE_USER,
+    });
+  }),
+  http.get(`${REPO_PATH}*`, ({ request, cookies }) => {
+    const name = new URL(request.url).pathname.slice(REPO_PATH.length);
+    if (name !== repo.name) return notFound();
+    const user = cookies[SESSION_COOKIE];
+    return HttpResponse.json({
+      ...repo,
+      tags: user === SIGNED_USER ? [...repo.tags, signature] : repo.tags,
+      stale: user === OFFLINE_USER,
     });
   }),
 ];
