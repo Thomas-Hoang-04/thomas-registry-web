@@ -1,9 +1,32 @@
 import { HttpResponse, http } from "msw";
 import type { LoginRequest } from "@/features/auth/api";
-import { health, healthDown, me, member, overview } from "./fixtures";
+import type { RepoSummary } from "@/types/api";
+import {
+  health,
+  healthDown,
+  me,
+  member,
+  olderRepos,
+  overview,
+  repos,
+} from "./fixtures";
 
 const SESSION_COOKIE = "__Host-session";
 const OFFLINE_USER = "offline";
+const EMPTY_USER = "empty";
+const MORE_USER = "more";
+
+const REPOS_BY_USER: Record<string, RepoSummary[]> = {
+  [EMPTY_USER]: [],
+  [MORE_USER]: [...repos.items, ...olderRepos],
+};
+
+const REPO_ORDER: Record<string, (a: RepoSummary, b: RepoSummary) => number> = {
+  name: (a, b) => a.name.localeCompare(b.name),
+  pushed: (a, b) => (b.lastPushedAt ?? "").localeCompare(a.lastPushedAt ?? ""),
+  size: (a, b) => b.sizeBytes - a.sizeBytes,
+  pulls: (a, b) => b.pullCount - a.pullCount,
+};
 
 // noinspection JSUnusedGlobalSymbols
 const LOGIN: Record<
@@ -54,4 +77,18 @@ export const handlers = [
       stale: cookies[SESSION_COOKIE] === OFFLINE_USER,
     }),
   ),
+  http.get("/api/repos", ({ request, cookies }) => {
+    const { q, sort, page, size } = Object.fromEntries(
+      new URL(request.url).searchParams,
+    );
+    const start = (Number(page) - 1) * Number(size);
+    const matching = (REPOS_BY_USER[cookies[SESSION_COOKIE]] ?? repos.items)
+      .filter(({ name }) => name.includes(q.toLowerCase()))
+      .sort(REPO_ORDER[sort]);
+    return HttpResponse.json({
+      items: matching.slice(start, start + Number(size)),
+      total: matching.length,
+      stale: cookies[SESSION_COOKIE] === OFFLINE_USER,
+    });
+  }),
 ];

@@ -43,3 +43,20 @@ export type Overview = {
   lastSyncAt: string | null;
   stale: boolean;
 };
+
+export type RepoSort = "name" | "pushed" | "size" | "pulls";
+
+export type RepoSummary = {
+  name: string;
+  tagCount: number;
+  sizeBytes: number;
+  pullCount: number;
+  lastPushedAt: string | null;
+  lastPushedBy: string | null;
+};
+
+export type RepoPage = {
+  items: RepoSummary[];
+  total: number;
+  stale: boolean;
+};

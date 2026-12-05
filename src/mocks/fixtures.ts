@@ -1,4 +1,4 @@
-import type { Health, Me, Overview } from "@/types/api";
+import type { Health, Me, Overview, RepoPage, RepoSummary } from "@/types/api";
 
 export const FIXTURE_NOW = new Date("2026-10-26T16:30:00+07:00");
 
@@ -15,14 +15,14 @@ export const me: Me = {
   username: "thomas",
   admin: true,
   passkeyCount: 4,
-  registryHost: "registry.example.com",
+  registryHost: "registry.tom-box.stream",
 };
 
 export const member: Me = {
   username: "minh",
   admin: false,
   passkeyCount: 1,
-  registryHost: "registry.example.com",
+  registryHost: "registry.tom-box.stream",
 };
 
 export const health: Health = {
@@ -126,3 +126,101 @@ export const overview: Overview = {
   lastSyncAt: ago(2 * MINUTE),
   stale: false,
 };
+
+export const repos: RepoPage = {
+  items: [
+    {
+      name: "notiguide/backend",
+      tagCount: 6,
+      sizeBytes: 412 * MB,
+      pullCount: 128,
+      lastPushedAt: ago(3 * HOUR),
+      lastPushedBy: "thomas",
+    },
+    {
+      name: "notiguide/admin-web",
+      tagCount: 5,
+      sizeBytes: 236 * MB,
+      pullCount: 64,
+      lastPushedAt: ago(28 * HOUR),
+      lastPushedBy: "thomas",
+    },
+    {
+      name: "notiguide/client-web",
+      tagCount: 4,
+      sizeBytes: 188 * MB,
+      pullCount: 51,
+      lastPushedAt: ago(2 * DAY),
+      lastPushedBy: "minh",
+    },
+    {
+      name: "hub/api",
+      tagCount: 2,
+      sizeBytes: 214 * MB,
+      pullCount: 9,
+      lastPushedAt: ago(4 * DAY),
+      lastPushedBy: "thomas",
+    },
+    {
+      name: "hub/web",
+      tagCount: 2,
+      sizeBytes: 71 * MB,
+      pullCount: 9,
+      lastPushedAt: ago(4 * DAY + MINUTE),
+      lastPushedBy: "thomas",
+    },
+    {
+      name: "infra/caddy",
+      tagCount: 3,
+      sizeBytes: 132 * MB,
+      pullCount: 22,
+      lastPushedAt: ago(14 * DAY),
+      lastPushedBy: "thomas",
+    },
+    {
+      name: "jetson/edge-agent",
+      tagCount: 4,
+      sizeBytes: 690 * MB,
+      pullCount: 37,
+      lastPushedAt: ago(21 * DAY),
+      lastPushedBy: "lan",
+    },
+  ],
+  total: 7,
+  stale: false,
+};
+
+export const olderRepos: RepoSummary[] = [
+  {
+    name: "jetson/camera-bridge",
+    tagCount: 3,
+    sizeBytes: 58 * MB,
+    pullCount: 12,
+    lastPushedAt: ago(42 * DAY),
+    lastPushedBy: "lan",
+  },
+  {
+    name: "infra/postgres-backup",
+    tagCount: 2,
+    sizeBytes: 46 * MB,
+    pullCount: 4,
+    lastPushedAt: ago(60 * DAY),
+    lastPushedBy: "thomas",
+  },
+  {
+    name: "test/alpine",
+    tagCount: 1,
+    sizeBytes: 3.6 * MB,
+    pullCount: 2,
+    lastPushedAt: ago(90 * DAY),
+    lastPushedBy: "thomas",
+  },
+  ...Array.from({ length: 15 }, (_, i) => ({
+    name: `scratch/build-${String(i + 1).padStart(2, "0")}`,
+    tagCount: 1,
+    sizeBytes: 5 * MB,
+    pullCount: 0,
+    lastPushedAt: null,
+    lastPushedBy: null,
+  })),
+];

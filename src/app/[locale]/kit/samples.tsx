@@ -74,7 +74,7 @@ export function Samples() {
         <CodePill>{DIGEST}</CodePill>
       </div>
       <CommandBox
-        value="docker pull registry.example.com/notiguide/backend"
+        value="docker pull registry.tom-box.stream/notiguide/backend"
         copyLabel={t("repo.copyPull")}
         className="w-fit"
       />
