@@ -93,3 +93,42 @@ export type RepoDetail = RepoSummary & {
   tags: RepoTag[];
   stale: boolean;
 };
+
+export type ImageConfig = {
+  created: string | null;
+  entrypoint: string[] | null;
+  cmd: string[] | null;
+  user: string | null;
+  workingDir: string | null;
+  ports: string[];
+  env: string[];
+  labels: Record<string, string>;
+};
+
+export type Layer = {
+  digest: string;
+  sizeBytes: number;
+  compression: string;
+  command: string;
+};
+
+export type ImagePlatform = Platform & {
+  digest: string;
+  sizeBytes: number;
+  config: ImageConfig;
+  layers: Layer[];
+};
+
+export type ImageDetail = {
+  digest: string;
+  mediaType: string;
+  tags: string[];
+  attestations: number;
+  pushedAt: string;
+  approximate: boolean;
+  pushedBy: string | null;
+  pullCount: number;
+  canDeleteImage: boolean;
+  platforms: ImagePlatform[];
+  stale: boolean;
+};

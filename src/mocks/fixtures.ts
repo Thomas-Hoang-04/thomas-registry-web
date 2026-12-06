@@ -1,5 +1,7 @@
 import type {
   Health,
+  ImageConfig,
+  ImageDetail,
   Me,
   Overview,
   Platform,
@@ -19,6 +21,8 @@ const MB = 1_000_000;
 function ago(ms: number) {
   return new Date(FIXTURE_NOW.getTime() - ms).toISOString();
 }
+
+const KB = 1_000;
 
 function sha256(head: string, tail: string) {
   return `sha256:${head}${"0".repeat(56)}${tail}`;
@@ -347,4 +351,80 @@ export const signature: RepoTag = {
   approximate: false,
   vulns: null,
   ...ADMIN_RIGHTS,
+};
+
+const IMAGE_CONFIG: ImageConfig = {
+  created: ago(DAY + HOUR + 18 * MINUTE),
+  entrypoint: ["java", "-jar", "/app/app.jar"],
+  cmd: null,
+  user: "10001",
+  workingDir: "/app",
+  ports: ["8080/tcp"],
+  env: [
+    "JAVA_HOME=/opt/java/openjdk",
+    "TZ=Asia/Ho_Chi_Minh",
+    "APP_ENV=production",
+  ],
+  labels: {
+    "org.opencontainers.image.version": "2.3.0",
+    "org.opencontainers.image.created": "2026-10-25T08:12:44Z",
+  },
+};
+
+const BUILD_STEPS = [
+  "# ubuntu:24.04  ADD file:… in /",
+  "RUN apt-get update && apt-get install -y --no-install-recommends tzdata curl ca-certificates",
+  "COPY /opt/java/openjdk /opt/java/openjdk  # eclipse-temurin:21-jre",
+  "RUN useradd --uid 10001 --no-create-home app",
+  "COPY build/libs/app.jar /app/app.jar",
+];
+
+function layers(arch: string, sizes: number[]) {
+  return sizes.map((sizeBytes, i) => ({
+    digest: sha256(arch.slice(0, 4), String(i).padStart(4, "0")),
+    sizeBytes,
+    compression: "zstd",
+    command: BUILD_STEPS[i],
+  }));
+}
+
+export const image: ImageDetail = {
+  digest: sha256("3f2a", "9c1e"),
+  mediaType: "application/vnd.oci.image.index.v1+json",
+  tags: ["latest", "2.3.0"],
+  attestations: 2,
+  pushedAt: ago(3 * HOUR + MINUTE),
+  approximate: false,
+  pushedBy: "thomas",
+  pullCount: 53,
+  canDeleteImage: true,
+  platforms: [
+    {
+      ...AMD64,
+      digest: sha256("a91e", "44c0"),
+      sizeBytes: 168 * MB,
+      config: IMAGE_CONFIG,
+      layers: layers(AMD64.arch, [
+        29.1 * MB,
+        18.6 * MB,
+        55.1 * MB,
+        1.6 * KB,
+        65.2 * MB,
+      ]),
+    },
+    {
+      ...ARM64,
+      digest: sha256("7d02", "be31"),
+      sizeBytes: 166.9 * MB,
+      config: IMAGE_CONFIG,
+      layers: layers(ARM64.arch, [
+        28.9 * MB,
+        18.2 * MB,
+        54.6 * MB,
+        1.6 * KB,
+        65.2 * MB,
+      ]),
+    },
+  ],
+  stale: false,
 };

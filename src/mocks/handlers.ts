@@ -4,6 +4,7 @@ import type { RepoSummary } from "@/types/api";
 import {
   health,
   healthDown,
+  image,
   me,
   member,
   olderRepos,
@@ -19,6 +20,7 @@ const EMPTY_USER = "empty";
 const MORE_USER = "more";
 const SIGNED_USER = "signed";
 const REPO_PATH = "/api/repos/";
+const IMAGE_PATH = "/api/images/";
 
 const REPOS_BY_USER: Record<string, RepoSummary[]> = {
   [EMPTY_USER]: [],
@@ -110,6 +112,16 @@ export const handlers = [
       ...repo,
       tags: user === SIGNED_USER ? [...repo.tags, signature] : repo.tags,
       stale: user === OFFLINE_USER,
+    });
+  }),
+  http.get(`${IMAGE_PATH}*`, ({ request, cookies }) => {
+    const url = new URL(request.url);
+    const name = url.pathname.slice(IMAGE_PATH.length);
+    const { ref } = Object.fromEntries(url.searchParams);
+    if (name !== repo.name || !image.tags.includes(ref)) return notFound();
+    return HttpResponse.json({
+      ...image,
+      stale: cookies[SESSION_COOKIE] === OFFLINE_USER,
     });
   }),
 ];

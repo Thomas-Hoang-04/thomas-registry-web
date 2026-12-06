@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
-import { health, me, overview, repo, repos } from "./fixtures";
+import { health, image, me, overview, repo, repos } from "./fixtures";
 
-const FIXTURES = { me, health, overview, repos, repo };
+const FIXTURES = { me, health, overview, repos, repo, image };
+const MAPS = new Set(["labels"]);
 
 function shape(value: unknown, other: unknown): unknown {
   if (value === null || other === null) return "null";
@@ -13,7 +14,7 @@ function shape(value: unknown, other: unknown): unknown {
   return Object.fromEntries(
     Object.entries(value).map(([key, field]) => [
       key,
-      shape(field, fields[key]),
+      MAPS.has(key) ? "map" : shape(field, fields[key]),
     ]),
   );
 }

@@ -14,7 +14,7 @@ export function Breadcrumb({ trail, current }: BreadcrumbProps) {
   return (
     <nav
       aria-label={t("breadcrumb")}
-      className="flex items-center gap-1.5 text-[13px] text-muted-foreground"
+      className="flex flex-wrap items-center gap-1.5 text-[13px] text-muted-foreground"
     >
       {trail.map(({ label, href }) => (
         <Fragment key={href}>
