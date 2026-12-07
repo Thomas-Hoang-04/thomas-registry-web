@@ -132,3 +132,18 @@ export type ImageDetail = {
   platforms: ImagePlatform[];
   stale: boolean;
 };
+
+export type Account = {
+  username: string;
+  role: "admin" | "member" | "system";
+  passkeyCount: number;
+  imageCount: number;
+  lastSignInAt: string | null;
+  canReset: boolean;
+  canRemove: boolean;
+};
+
+export type AccountPassword = {
+  username: string;
+  password: string;
+};

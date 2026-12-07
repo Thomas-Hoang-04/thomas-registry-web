@@ -318,7 +318,8 @@
     "tip": {
       "self": "Đổi mật khẩu của bạn trong Cài đặt",
       "admin": "Không thể xóa quản trị viên",
-      "system": "Tài khoản hệ thống của Hub"
+      "system": "Tài khoản hệ thống của Hub",
+      "reset": "Đăng xuất {username} và cấp mật khẩu mới"
     },
     "nameTaken": "Tên đăng nhập này đã có người dùng",
     "nameInvalid": "Chỉ dùng 3–32 ký tự: chữ thường, số, - hoặc _",

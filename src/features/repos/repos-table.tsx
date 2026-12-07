@@ -18,6 +18,7 @@ export function ReposTable({ repos, empty }: ReposTableProps) {
       key: "name",
       header: t("col.name"),
       kind: "main",
+      width: "34%",
       cell: ({ name }) => (
         <Link
           href={`/r/${name}`}
@@ -35,23 +36,31 @@ export function ReposTable({ repos, empty }: ReposTableProps) {
       key: "tags",
       header: t("col.tags"),
       numeric: true,
+      inset: true,
+      width: "11%",
       cell: ({ tagCount }) => tagCount,
     },
     {
       key: "size",
       header: t("col.size"),
       numeric: true,
+      inset: true,
+      width: "15%",
       cell: ({ sizeBytes }) => format.size(sizeBytes),
     },
     {
       key: "pulls",
       header: t("col.pulls"),
       numeric: true,
+      inset: true,
+      width: "12%",
       cell: ({ pullCount }) => pullCount,
     },
     {
       key: "lastPush",
       header: t("col.lastPush"),
+      width: "28%",
+      nowrap: true,
       cell: ({ lastPushedAt, lastPushedBy }) =>
         lastPushedAt &&
         lastPushedBy && (

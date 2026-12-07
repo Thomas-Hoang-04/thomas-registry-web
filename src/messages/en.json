@@ -318,7 +318,8 @@
     "tip": {
       "self": "Change your own password in Settings",
       "admin": "Admins can't be removed",
-      "system": "Used by the hub itself"
+      "system": "Used by the hub itself",
+      "reset": "Sign {username} out and give them a new password"
     },
     "nameTaken": "That username is taken",
     "nameInvalid": "Use 3–32 lowercase letters, numbers, - or _",

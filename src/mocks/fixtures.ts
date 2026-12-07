@@ -1,4 +1,5 @@
 import type {
+  Account,
   Health,
   ImageConfig,
   ImageDetail,
@@ -428,3 +429,44 @@ export const image: ImageDetail = {
   ],
   stale: false,
 };
+
+export const accounts: Account[] = [
+  {
+    username: "thomas",
+    role: "admin",
+    passkeyCount: 3,
+    imageCount: 13,
+    lastSignInAt: ago(0),
+    canReset: false,
+    canRemove: false,
+  },
+  {
+    username: "lan",
+    role: "member",
+    passkeyCount: 2,
+    imageCount: 4,
+    lastSignInAt: ago(5 * HOUR),
+    canReset: true,
+    canRemove: true,
+  },
+  {
+    username: "minh",
+    role: "member",
+    passkeyCount: 1,
+    imageCount: 2,
+    lastSignInAt: ago(2 * DAY),
+    canReset: true,
+    canRemove: true,
+  },
+  {
+    username: "hub-bot",
+    role: "system",
+    passkeyCount: 0,
+    imageCount: 0,
+    lastSignInAt: null,
+    canReset: false,
+    canRemove: false,
+  },
+];
+
+export const NEW_PASSWORD = "Xk7mPq2vRt9wNb4cHs6dJf8g";

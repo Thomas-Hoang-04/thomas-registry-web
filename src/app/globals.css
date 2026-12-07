@@ -172,8 +172,8 @@
   --code-bg: rgba(196, 221, 229, 0.45);
   --row: rgba(255, 255, 255, 0.45);
   --row-line: rgba(160, 196, 208, 0.4);
-  --tooltip: #0c1324;
-  --tooltip-foreground: #f8fafc;
+  --tooltip: var(--primary);
+  --tooltip-foreground: var(--primary-foreground);
   --scrollbar: rgba(8, 51, 68, 0.22);
   --scrollbar-hover: rgba(8, 51, 68, 0.4);
   color-scheme: light;
@@ -256,8 +256,8 @@
   --code-bg: rgba(0, 10, 14, 0.35);
   --row: rgba(255, 255, 255, 0.03);
   --row-line: rgba(150, 225, 245, 0.08);
-  --tooltip: #f8fafc;
-  --tooltip-foreground: #0f172a;
+  --tooltip: var(--primary);
+  --tooltip-foreground: var(--primary-foreground);
   --scrollbar: rgba(150, 225, 245, 0.24);
   --scrollbar-hover: rgba(150, 225, 245, 0.42);
   color-scheme: dark;

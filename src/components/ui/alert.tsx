@@ -27,7 +27,7 @@ export function Alert({ tone, icon: Icon, children, className }: AlertProps) {
   return (
     <div role="alert" className={cn(alertVariants({ tone }), className)}>
       <Icon aria-hidden className="mt-0.5 size-4 shrink-0" />
-      <span>{children}</span>
+      <span className="min-w-0 flex-1">{children}</span>
     </div>
   );
 }

@@ -1,12 +1,14 @@
-import { HttpResponse, http } from "msw";
+import { delay, HttpResponse, http } from "msw";
 import type { LoginRequest } from "@/features/auth/api";
-import type { RepoSummary } from "@/types/api";
+import type { Account, RepoSummary } from "@/types/api";
 import {
+  accounts,
   health,
   healthDown,
   image,
   me,
   member,
+  NEW_PASSWORD,
   olderRepos,
   overview,
   repo,
@@ -21,6 +23,9 @@ const MORE_USER = "more";
 const SIGNED_USER = "signed";
 const REPO_PATH = "/api/repos/";
 const IMAGE_PATH = "/api/images/";
+const SLOW_USER = "slow";
+const BROKEN_USER = "broken";
+const ACCOUNTS_PATH = "/api/accounts";
 
 const REPOS_BY_USER: Record<string, RepoSummary[]> = {
   [EMPTY_USER]: [],
@@ -124,4 +129,32 @@ export const handlers = [
       stale: cookies[SESSION_COOKIE] === OFFLINE_USER,
     });
   }),
+  http.get(ACCOUNTS_PATH, async ({ cookies }) => {
+    if (cookies[SESSION_COOKIE] === SLOW_USER) await delay("infinite");
+    if (cookies[SESSION_COOKIE] === BROKEN_USER)
+      return HttpResponse.json(
+        { code: "internal", message: "Something went wrong" },
+        { status: 500 },
+      );
+    return HttpResponse.json(accounts);
+  }),
+  http.post(ACCOUNTS_PATH, async ({ request }) => {
+    const { username } = (await request.json()) as Pick<Account, "username">;
+    if (accounts.some((account) => account.username === username))
+      return HttpResponse.json(
+        { code: "username_taken", message: "That username is taken" },
+        { status: 409 },
+      );
+    return HttpResponse.json(
+      { username, password: NEW_PASSWORD },
+      { status: 201 },
+    );
+  }),
+  http.post(`${ACCOUNTS_PATH}/:username/password`, ({ params }) =>
+    HttpResponse.json({ username: params.username, password: NEW_PASSWORD }),
+  ),
+  http.delete(
+    `${ACCOUNTS_PATH}/:username`,
+    () => new HttpResponse(null, { status: 204 }),
+  ),
 ];
