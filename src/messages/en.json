@@ -354,13 +354,13 @@
     "sections": "Settings sections"
   },
   "account": {
-    "canDeleteAll": "You can delete any image",
-    "canDeleteOwn": "You can delete images you pushed",
+    "canManageAll": "You can manage any image",
+    "canManageOwn": "You can manage images you pushed",
     "docker": "Sign in to Docker"
   },
   "password": {
     "title": "Change password",
-    "hint": "Other devices will be signed out. Use the new password with Docker too.",
+    "hint": "Other devices will be signed out. Use the new password with Docker on CLI too.",
     "current": "Current password",
     "new": "New password",
     "confirm": "Confirm new password",
@@ -374,6 +374,7 @@
     "hint": "Sign in with your fingerprint, face or screen lock.",
     "add": "Add passkey",
     "synced": "Synced",
+    "syncedWith": "Synced with {provider}",
     "meta": "Added {date} · last used {time}",
     "unused": "Added {date} · never used",
     "empty": "No passkeys yet",
@@ -382,11 +383,13 @@
       "body": "Confirm it's you before adding a passkey."
     },
     "name": {
-      "title": "Name this passkey"
+      "title": "Name this passkey",
+      "label": "Name"
     },
     "remove": {
       "title": "Remove this passkey?",
       "body": "You won't be able to sign in with it anymore.",
+      "submit": "Remove",
       "label": "Remove passkey {name}"
     },
     "added": "Passkey added",

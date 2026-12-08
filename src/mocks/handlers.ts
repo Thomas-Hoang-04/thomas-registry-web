@@ -3,16 +3,21 @@ import type { LoginRequest } from "@/features/auth/api";
 import type { Account, RepoSummary } from "@/types/api";
 import {
   accounts,
+  creationOptions,
   health,
   healthDown,
   image,
   me,
   member,
+  memberPasskeys,
   NEW_PASSWORD,
   olderRepos,
   overview,
+  passkeyAdded,
+  passkeys,
   repo,
   repos,
+  requestOptions,
   signature,
 } from "./fixtures";
 
@@ -26,6 +31,11 @@ const IMAGE_PATH = "/api/images/";
 const SLOW_USER = "slow";
 const BROKEN_USER = "broken";
 const ACCOUNTS_PATH = "/api/accounts";
+const RIGHT_PASSWORD = "right";
+const CONFIRMED_COOKIE = "hub-confirmed";
+const CONFIRM_MS = 5 * 60_000;
+const PASSKEY_PATH = "/api/auth/passkey";
+const PASSKEYS_PATH = "/api/auth/passkeys";
 
 const REPOS_BY_USER: Record<string, RepoSummary[]> = {
   [EMPTY_USER]: [],
@@ -67,6 +77,13 @@ function wrong() {
   return HttpResponse.json(
     { code: "wrong_credentials", message: "Wrong username or password" },
     { status: 401 },
+  );
+}
+
+function wrongPassword() {
+  return HttpResponse.json(
+    { code: "wrong_password", message: "Current password is wrong" },
+    { status: 403 },
   );
 }
 
@@ -155,6 +172,52 @@ export const handlers = [
   ),
   http.delete(
     `${ACCOUNTS_PATH}/:username`,
+    () => new HttpResponse(null, { status: 204 }),
+  ),
+  http.post("/api/auth/password", async ({ request }) => {
+    const { currentPassword } = (await request.json()) as {
+      currentPassword: string;
+    };
+    if (currentPassword !== RIGHT_PASSWORD) return wrongPassword();
+    return new HttpResponse(null, { status: 204 });
+  }),
+  http.post("/api/auth/confirm", async ({ request }) => {
+    const { password } = (await request.json()) as { password: string };
+    if (password !== RIGHT_PASSWORD) return wrongPassword();
+    await cookieStore.set({
+      name: CONFIRMED_COOKIE,
+      value: "1",
+      expires: Date.now() + CONFIRM_MS,
+      sameSite: "strict",
+    });
+    return new HttpResponse(null, { status: 204 });
+  }),
+  http.post(`${PASSKEY_PATH}/register/options`, ({ cookies }) => {
+    if (!cookies[CONFIRMED_COOKIE])
+      return HttpResponse.json(
+        { code: "password_required", message: "Enter your password first" },
+        { status: 403 },
+      );
+    return HttpResponse.json(creationOptions(cookies[SESSION_COOKIE]));
+  }),
+  http.post(`${PASSKEY_PATH}/register`, () =>
+    HttpResponse.json(passkeyAdded, { status: 201 }),
+  ),
+  http.post(`${PASSKEY_PATH}/login/options`, () =>
+    HttpResponse.json(requestOptions),
+  ),
+  http.post(`${PASSKEY_PATH}/login`, () => LOGIN[RIGHT_PASSWORD](me.username)),
+  http.get(PASSKEYS_PATH, ({ cookies }) =>
+    HttpResponse.json(
+      cookies[SESSION_COOKIE] === member.username ? memberPasskeys : passkeys,
+    ),
+  ),
+  http.patch(
+    `${PASSKEYS_PATH}/:id`,
+    () => new HttpResponse(null, { status: 204 }),
+  ),
+  http.delete(
+    `${PASSKEYS_PATH}/:id`,
     () => new HttpResponse(null, { status: 204 }),
   ),
 ];

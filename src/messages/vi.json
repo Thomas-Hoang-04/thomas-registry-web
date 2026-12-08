@@ -354,13 +354,13 @@
     "sections": "Các mục cài đặt"
   },
   "account": {
-    "canDeleteAll": "Bạn có thể xóa mọi image",
-    "canDeleteOwn": "Bạn có thể xóa image do mình đẩy lên",
+    "canManageAll": "Bạn có thể quản lý mọi image",
+    "canManageOwn": "Bạn có thể quản lý image do mình đẩy lên",
     "docker": "Đăng nhập Docker"
   },
   "password": {
     "title": "Đổi mật khẩu",
-    "hint": "Các thiết bị khác sẽ bị đăng xuất. Hãy dùng mật khẩu mới khi đăng nhập Docker.",
+    "hint": "Các thiết bị khác sẽ bị đăng xuất. Hãy đổi sang mật khẩu mới khi đăng nhập Docker trên CLI.",
     "current": "Mật khẩu hiện tại",
     "new": "Mật khẩu mới",
     "confirm": "Nhập lại mật khẩu mới",
@@ -374,6 +374,7 @@
     "hint": "Đăng nhập bằng vân tay, khuôn mặt hoặc khóa màn hình.",
     "add": "Thêm khóa truy cập",
     "synced": "Đã đồng bộ",
+    "syncedWith": "Đã đồng bộ với {provider}",
     "meta": "Thêm ngày {date} · dùng lần cuối {time}",
     "unused": "Thêm ngày {date} · chưa dùng",
     "empty": "Chưa có khóa truy cập nào",
@@ -382,11 +383,13 @@
       "body": "Xác nhận danh tính trước khi thêm khóa truy cập."
     },
     "name": {
-      "title": "Đặt tên cho khóa truy cập"
+      "title": "Đặt tên cho khóa truy cập",
+      "label": "Tên"
     },
     "remove": {
       "title": "Xóa khóa truy cập này?",
       "body": "Bạn sẽ không thể đăng nhập bằng khóa này nữa.",
+      "submit": "Xóa",
       "label": "Xóa khóa truy cập {name}"
     },
     "added": "Đã thêm khóa truy cập",

@@ -1,21 +1,23 @@
 "use client";
 
+import { browserSupportsWebAuthnAutofill } from "@simplewebauthn/browser";
 import { useMutation } from "@tanstack/react-query";
 import {
   CircleAlert,
   Eye,
+  FingerprintPattern,
   LogOut,
   ShieldAlert,
   TriangleAlert,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { type SubmitEvent, useId, useState } from "react";
+import { type SubmitEvent, useEffect, useId, useState } from "react";
 import { toast } from "sonner";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "@/i18n/navigation";
 import { errorKey } from "@/lib/errors";
-import { login } from "./api";
+import { login, passkeyLogin } from "./api";
 import { loginAlert } from "./login-alert";
 
 const ALERTS = {
@@ -23,6 +25,11 @@ const ALERTS = {
   tooMany: { tone: "strong", icon: TriangleAlert, text: "auth.tooMany" },
   blocked: { tone: "danger", icon: ShieldAlert, text: "auth.blocked" },
   signedOut: { tone: "strong", icon: LogOut, text: "error.signedOut" },
+  passkeyFailed: {
+    tone: "danger",
+    icon: CircleAlert,
+    text: "auth.passkeyFailed",
+  },
 } as const;
 
 const field =
@@ -40,15 +47,27 @@ export function LoginForm({ signedOut }: { signedOut: boolean }) {
       if (!loginAlert(error)) toast.error(t(`error.${errorKey(error)}`));
     },
   });
-  const shown = signIn.error
-    ? loginAlert(signIn.error)
-    : signedOut
-      ? "signedOut"
-      : undefined;
+  const passkey = useMutation({
+    mutationFn: passkeyLogin,
+    onSuccess: () => router.replace("/"),
+    onError: (error) => {
+      if (!loginAlert(error)) toast.error(t(`error.${errorKey(error)}`));
+    },
+  });
+  const startPasskey = passkey.mutate;
+  const error = signIn.error ?? passkey.error;
+  const shown = error ? loginAlert(error) : signedOut ? "signedOut" : undefined;
   const alert = shown && ALERTS[shown];
+
+  useEffect(() => {
+    browserSupportsWebAuthnAutofill().then((supported) => {
+      if (supported) startPasskey(true);
+    });
+  }, [startPasskey]);
 
   function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
+    passkey.reset();
     const form = new FormData(event.currentTarget);
     signIn.mutate({
       username: String(form.get("username")),
@@ -109,6 +128,27 @@ export function LoginForm({ signedOut }: { signedOut: boolean }) {
           {t("auth.submit")}
         </Button>
       </form>
+      <div className="flex items-center gap-3 text-muted-foreground text-xs">
+        <span aria-hidden className="h-px flex-1 bg-border" />
+        {t("auth.or")}
+        <span aria-hidden className="h-px flex-1 bg-border" />
+      </div>
+      <div className="flex flex-col gap-2">
+        <Button
+          disabled={passkey.isPending && !passkey.variables}
+          onClick={() => {
+            signIn.reset();
+            startPasskey(false);
+          }}
+          className="h-10 w-full px-4"
+        >
+          <FingerprintPattern aria-hidden />
+          {t("auth.passkey")}
+        </Button>
+        <p className="m-0 text-center text-muted-foreground text-xs">
+          {t("auth.passkeyHint")}
+        </p>
+      </div>
     </>
   );
 }

@@ -147,3 +147,14 @@ export type AccountPassword = {
   username: string;
   password: string;
 };
+
+export type Passkey = {
+  id: string;
+  nickname: string;
+  createdAt: string;
+  lastUsedAt: string | null;
+  backedUp: boolean;
+  provider: string | null;
+};
+
+export type PasskeyAdded = Pick<Passkey, "id" | "nickname">;

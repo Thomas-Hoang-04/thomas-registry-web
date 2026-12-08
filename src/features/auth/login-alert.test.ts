@@ -8,6 +8,13 @@ test("sign-in errors pick their alert", () => {
   expect(loginAlert(new ApiError(403, "", ""))).toBe("blocked");
 });
 
+test("a passkey that fails, on the device or at hub-api, picks its alert", () => {
+  expect(loginAlert(new ApiError(401, "passkey_failed", ""))).toBe(
+    "passkeyFailed",
+  );
+  expect(loginAlert(new Error("NotAllowedError"))).toBe("passkeyFailed");
+});
+
 test("any other error has no alert", () => {
   expect(loginAlert(new ApiError(403, "bad_origin", ""))).toBe(undefined);
   expect(loginAlert(new ApiError(502, "", ""))).toBe(undefined);

@@ -1,8 +1,26 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
-import { accounts, health, image, me, overview, repo, repos } from "./fixtures";
+import {
+  accounts,
+  health,
+  image,
+  me,
+  overview,
+  passkeys,
+  repo,
+  repos,
+} from "./fixtures";
 
-const FIXTURES = { me, health, overview, repos, repo, image, accounts };
+const FIXTURES = {
+  me,
+  health,
+  overview,
+  repos,
+  repo,
+  image,
+  accounts,
+  passkeys,
+};
 const MAPS = new Set(["labels"]);
 
 function shape(value: unknown, other: unknown): unknown {

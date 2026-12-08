@@ -1,10 +1,16 @@
 import type {
+  PublicKeyCredentialCreationOptionsJSON,
+  PublicKeyCredentialRequestOptionsJSON,
+} from "@simplewebauthn/browser";
+import type {
   Account,
   Health,
   ImageConfig,
   ImageDetail,
   Me,
   Overview,
+  Passkey,
+  PasskeyAdded,
   Platform,
   RepoDetail,
   RepoPage,
@@ -32,7 +38,7 @@ function sha256(head: string, tail: string) {
 export const me: Me = {
   username: "thomas",
   admin: true,
-  passkeyCount: 4,
+  passkeyCount: 3,
   registryHost: "registry.tom-box.stream",
 };
 
@@ -470,3 +476,77 @@ export const accounts: Account[] = [
 ];
 
 export const NEW_PASSWORD = "Xk7mPq2vRt9wNb4cHs6dJf8g";
+
+export const passkeys: Passkey[] = [
+  {
+    id: "aWNsb3VkLWtleWNoYWlu",
+    nickname: "iCloud Keychain",
+    createdAt: ago(23 * DAY),
+    lastUsedAt: ago(2 * DAY),
+    backedUp: true,
+    provider: "iCloud",
+  },
+  {
+    id: "d2luZG93cy1oZWxsbw",
+    nickname: "Windows Hello · DESKTOP-THOMAS",
+    createdAt: ago(14 * DAY),
+    lastUsedAt: ago(2 * HOUR),
+    backedUp: false,
+    provider: "Windows Hello",
+  },
+  {
+    id: "c2Ftc3VuZy1wYXNz",
+    nickname: "Samsung Pass · Galaxy S24",
+    createdAt: ago(8 * DAY),
+    lastUsedAt: ago(DAY),
+    backedUp: false,
+    provider: "Samsung Pass",
+  },
+];
+
+export const memberPasskeys: Passkey[] = [
+  {
+    id: "Z29vZ2xlLXBhc3N3b3Jk",
+    nickname: "Google Password Manager",
+    createdAt: ago(6 * DAY),
+    lastUsedAt: ago(2 * DAY),
+    backedUp: true,
+    provider: "Google",
+  },
+];
+
+export const passkeyAdded: PasskeyAdded = {
+  id: "bmV3LXBhc3NrZXk",
+  nickname: "Chrome on Windows",
+};
+
+const RP_ID = "localhost";
+const CHALLENGE = "Zml4dHVyZS1jaGFsbGVuZ2U";
+const PASSKEY_TIMEOUT_MS = 5 * MINUTE;
+
+export function creationOptions(
+  username: string,
+): PublicKeyCredentialCreationOptionsJSON {
+  return {
+    rp: { id: RP_ID, name: "Thomas' Hub" },
+    user: { id: btoa(username), name: username, displayName: username },
+    challenge: CHALLENGE,
+    pubKeyCredParams: [
+      { type: "public-key", alg: -7 },
+      { type: "public-key", alg: -257 },
+    ],
+    timeout: PASSKEY_TIMEOUT_MS,
+    authenticatorSelection: {
+      residentKey: "required",
+      userVerification: "required",
+    },
+    attestation: "none",
+  };
+}
+
+export const requestOptions: PublicKeyCredentialRequestOptionsJSON = {
+  challenge: CHALLENGE,
+  rpId: RP_ID,
+  userVerification: "required",
+  timeout: PASSKEY_TIMEOUT_MS,
+};

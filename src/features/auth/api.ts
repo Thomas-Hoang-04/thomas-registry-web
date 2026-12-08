@@ -1,3 +1,7 @@
+import {
+  type PublicKeyCredentialRequestOptionsJSON,
+  startAuthentication,
+} from "@simplewebauthn/browser";
 import { api } from "@/lib/api";
 
 export type LoginRequest = {
@@ -11,4 +15,16 @@ export function login(body: LoginRequest) {
 
 export function logout() {
   return api("/api/auth/logout", { method: "POST" });
+}
+
+export async function passkeyLogin(useBrowserAutofill: boolean) {
+  const optionsJSON = await api<PublicKeyCredentialRequestOptionsJSON>(
+    "/api/auth/passkey/login/options",
+    { method: "POST" },
+  );
+  const response = await startAuthentication({
+    optionsJSON,
+    useBrowserAutofill,
+  });
+  return api("/api/auth/passkey/login", { method: "POST", body: response });
 }
