@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { FingerprintPattern, KeyRound, Trash } from "lucide-react";
+import { FingerprintPattern, KeyRound, Pencil, Trash } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -19,7 +19,7 @@ import { RemovePasskeyDialog } from "./remove-passkey-dialog";
 
 type Open =
   | { kind: "confirm" }
-  | { kind: "name"; added: PasskeyAdded }
+  | { kind: "name"; passkey: PasskeyAdded; renaming: boolean }
   | { kind: "remove"; id: string };
 
 function passwordRequired(error: Error) {
@@ -38,7 +38,7 @@ export function PasskeysCard() {
     onSuccess: (added) => {
       toast.success(t("passkeys.added"));
       void refresh();
-      setOpen({ kind: "name", added });
+      setOpen({ kind: "name", passkey: added, renaming: false });
     },
     onError: (error) => {
       if (passwordRequired(error)) setOpen({ kind: "confirm" });
@@ -102,17 +102,31 @@ export function PasskeysCard() {
                   {meta(passkey)}
                 </span>
               </div>
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label={t("passkeys.remove.label", {
-                  name: passkey.nickname,
-                })}
-                onClick={() => setOpen({ kind: "remove", id: passkey.id })}
-                className="text-destructive-text"
-              >
-                <Trash />
-              </Button>
+              <div className="flex gap-1">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={t("passkeys.rename.label", {
+                    name: passkey.nickname,
+                  })}
+                  onClick={() =>
+                    setOpen({ kind: "name", passkey, renaming: true })
+                  }
+                >
+                  <Pencil />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={t("passkeys.remove.label", {
+                    name: passkey.nickname,
+                  })}
+                  onClick={() => setOpen({ kind: "remove", id: passkey.id })}
+                  className="text-destructive-text"
+                >
+                  <Trash />
+                </Button>
+              </div>
             </li>
           ))}
         </ul>
@@ -127,7 +141,11 @@ export function PasskeysCard() {
         />
       )}
       {open?.kind === "name" && (
-        <NameDialog added={open.added} onClose={close} />
+        <NameDialog
+          passkey={open.passkey}
+          renaming={open.renaming}
+          onClose={close}
+        />
       )}
       {open?.kind === "remove" && (
         <RemovePasskeyDialog id={open.id} onClose={close} />

@@ -14,17 +14,19 @@ import { useRefreshPasskeys } from "./queries";
 const NICKNAME_MAX = 64;
 
 type NameDialogProps = {
-  added: PasskeyAdded;
+  passkey: PasskeyAdded;
+  renaming: boolean;
   onClose: () => void;
 };
 
-export function NameDialog({ added, onClose }: NameDialogProps) {
+export function NameDialog({ passkey, renaming, onClose }: NameDialogProps) {
   const t = useTranslations();
   const id = useId();
   const refresh = useRefreshPasskeys();
-  const [nickname, setNickname] = useState(added.nickname);
+  const [nickname, setNickname] = useState(passkey.nickname);
   const rename = useMutation({
-    mutationFn: () => renamePasskey(added.id, nickname.trim()),
+    mutationFn: () => renamePasskey(passkey.id, nickname.trim()),
+    onSuccess: () => renaming && toast.success(t("passkeys.renamed")),
     onError: (error) => toast.error(t(`error.${errorKey(error)}`)),
     onSettled: () => {
       void refresh();
@@ -43,15 +45,19 @@ export function NameDialog({ added, onClose }: NameDialogProps) {
       onOpenChange={(open) => !open && onClose()}
       width={420}
       title={
-        <span className="flex items-center gap-2.5">
-          <span
-            aria-hidden
-            className="inline-flex size-9 items-center justify-center rounded-full bg-success-soft text-success"
-          >
-            <Check className="size-4" />
+        renaming ? (
+          t("passkeys.rename.title")
+        ) : (
+          <span className="flex items-center gap-2.5">
+            <span
+              aria-hidden
+              className="inline-flex size-9 items-center justify-center rounded-full bg-success-soft text-success"
+            >
+              <Check className="size-4" />
+            </span>
+            {t("passkeys.name.title")}
           </span>
-          {t("passkeys.name.title")}
-        </span>
+        )
       }
       className="gap-3"
       footer={

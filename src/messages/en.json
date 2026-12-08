@@ -386,6 +386,10 @@
       "title": "Name this passkey",
       "label": "Name"
     },
+    "rename": {
+      "title": "Rename passkey",
+      "label": "Rename passkey {name}"
+    },
     "remove": {
       "title": "Remove this passkey?",
       "body": "You won't be able to sign in with it anymore.",
@@ -393,6 +397,7 @@
       "label": "Remove passkey {name}"
     },
     "added": "Passkey added",
+    "renamed": "Passkey renamed",
     "removed": "Passkey removed",
     "cancelled": "Passkey wasn't added"
   },

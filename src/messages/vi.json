@@ -386,6 +386,10 @@
       "title": "Đặt tên cho khóa truy cập",
       "label": "Tên"
     },
+    "rename": {
+      "title": "Đổi tên khóa truy cập",
+      "label": "Đổi tên khóa truy cập {name}"
+    },
     "remove": {
       "title": "Xóa khóa truy cập này?",
       "body": "Bạn sẽ không thể đăng nhập bằng khóa này nữa.",
@@ -393,6 +397,7 @@
       "label": "Xóa khóa truy cập {name}"
     },
     "added": "Đã thêm khóa truy cập",
+    "renamed": "Đã đổi tên khóa truy cập",
     "removed": "Đã xóa khóa truy cập",
     "cancelled": "Chưa thêm được khóa truy cập"
   },
