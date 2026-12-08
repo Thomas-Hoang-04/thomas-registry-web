@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { CodePill } from "@/components/ui/code-pill";
 import { CopyButton } from "@/components/ui/copy-button";
 import { type Column, DataTable } from "@/components/ui/data-table";
+import { RowMenu } from "@/components/ui/row-menu";
 import { Tooltip } from "@/components/ui/tooltip";
 import { useFormat } from "@/hooks/use-format";
 import type { RepoTag } from "@/types/api";
@@ -18,9 +19,18 @@ type TagsTableProps = {
   host: string;
   tags: RepoTag[];
   shown: RepoTag[];
+  onRemoveTag: (row: RepoTag) => void;
+  onDeleteImage: (row: RepoTag) => void;
 };
 
-export function TagsTable({ name, host, tags, shown }: TagsTableProps) {
+export function TagsTable({
+  name,
+  host,
+  tags,
+  shown,
+  onRemoveTag,
+  onDeleteImage,
+}: TagsTableProps) {
   const t = useTranslations();
   const format = useFormat();
 
@@ -111,11 +121,24 @@ export function TagsTable({ name, host, tags, shown }: TagsTableProps) {
       key: "actions",
       header: t("a11y.actions"),
       kind: "act",
-      cell: ({ tag }) => (
-        <CopyButton
-          value={`docker pull ${host}/${name}:${tag}`}
-          label={t("repo.copyPullFor", { tag })}
-        />
+      cell: (row) => (
+        <span className="inline-flex gap-1">
+          <CopyButton
+            value={`docker pull ${host}/${name}:${row.tag}`}
+            label={t("repo.copyPullFor", { tag: row.tag })}
+          />
+          {(row.canRemoveTag || row.canDeleteImage) && (
+            <RowMenu
+              label={t("repo.deleteOptions", { tag: row.tag })}
+              onRemoveTag={
+                row.canRemoveTag ? () => onRemoveTag(row) : undefined
+              }
+              onDeleteImage={
+                row.canDeleteImage ? () => onDeleteImage(row) : undefined
+              }
+            />
+          )}
+        </span>
       ),
     },
   ];

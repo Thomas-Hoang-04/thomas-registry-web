@@ -1,15 +1,18 @@
 import { delay, HttpResponse, http } from "msw";
 import type { LoginRequest } from "@/features/auth/api";
-import type { Account, RepoSummary } from "@/types/api";
+import type { Account, Overview, RepoSummary } from "@/types/api";
 import {
   accounts,
   creationOptions,
+  gcDryRun,
+  gcFailed,
   health,
   healthDown,
   image,
   me,
   member,
   memberPasskeys,
+  memberRepo,
   NEW_PASSWORD,
   olderRepos,
   overview,
@@ -19,6 +22,7 @@ import {
   repos,
   requestOptions,
   signature,
+  tagsChanged,
 } from "./fixtures";
 
 const SESSION_COOKIE = "__Host-session";
@@ -36,6 +40,16 @@ const CONFIRMED_COOKIE = "hub-confirmed";
 const CONFIRM_MS = 5 * 60_000;
 const PASSKEY_PATH = "/api/auth/passkey";
 const PASSKEYS_PATH = "/api/auth/passkeys";
+const DRY_RUN_USER = "dryrun";
+const GC_FAILED_USER = "gcfailed";
+const CHANGED_USER = "changed";
+const NEW_TAG = "stable";
+const TAGS_PATH = "/api/tags/";
+
+const GC_BY_USER: Record<string, Overview["gc"]> = {
+  [DRY_RUN_USER]: gcDryRun,
+  [GC_FAILED_USER]: gcFailed,
+};
 
 const REPOS_BY_USER: Record<string, RepoSummary[]> = {
   [EMPTY_USER]: [],
@@ -109,6 +123,7 @@ export const handlers = [
   http.get("/api/overview", ({ cookies }) =>
     HttpResponse.json({
       ...overview,
+      gc: GC_BY_USER[cookies[SESSION_COOKIE]] ?? overview.gc,
       stale: cookies[SESSION_COOKIE] === OFFLINE_USER,
     }),
   ),
@@ -130,9 +145,10 @@ export const handlers = [
     const name = new URL(request.url).pathname.slice(REPO_PATH.length);
     if (name !== repo.name) return notFound();
     const user = cookies[SESSION_COOKIE];
+    const shown = user === member.username ? memberRepo : repo;
     return HttpResponse.json({
-      ...repo,
-      tags: user === SIGNED_USER ? [...repo.tags, signature] : repo.tags,
+      ...shown,
+      tags: user === SIGNED_USER ? [...shown.tags, signature] : shown.tags,
       stale: user === OFFLINE_USER,
     });
   }),
@@ -220,4 +236,15 @@ export const handlers = [
     `${PASSKEYS_PATH}/:id`,
     () => new HttpResponse(null, { status: 204 }),
   ),
+  http.delete(`${TAGS_PATH}*`, () => new HttpResponse(null, { status: 204 })),
+  http.delete(`${IMAGE_PATH}*`, ({ request, cookies }) => {
+    const { searchParams } = new URL(request.url);
+    const expect = searchParams.get("expect")?.split(",") ?? [];
+    if (cookies[SESSION_COOKIE] === CHANGED_USER && !expect.includes(NEW_TAG))
+      return HttpResponse.json(
+        { ...tagsChanged, tags: [...expect, NEW_TAG] },
+        { status: 409 },
+      );
+    return new HttpResponse(null, { status: 204 });
+  }),
 ];

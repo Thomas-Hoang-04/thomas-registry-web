@@ -79,7 +79,7 @@ export function UsersTable({
             aria-label={t("users.remove.label", { username: account.username })}
             disabled={!account.canRemove}
             onClick={() => onRemove(account)}
-            className="text-destructive-text"
+            className="text-destructive-text hover:text-destructive-text"
           >
             <Trash />
           </Button>

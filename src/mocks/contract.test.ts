@@ -9,6 +9,7 @@ import {
   passkeys,
   repo,
   repos,
+  tagsChanged,
 } from "./fixtures";
 
 const FIXTURES = {
@@ -20,6 +21,7 @@ const FIXTURES = {
   image,
   accounts,
   passkeys,
+  "tags-changed": tagsChanged,
 };
 const MAPS = new Set(["labels"]);
 

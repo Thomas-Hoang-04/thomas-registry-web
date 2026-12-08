@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { repo, signature } from "@/mocks/fixtures";
-import { sameAs, visibleTags, vulnBadges } from "./tags";
+import { imageTags, sameAs, visibleTags, vulnBadges } from "./tags";
 
 const TAGS = [signature, ...repo.tags];
 
@@ -61,4 +61,8 @@ test("security badges show counts first, then the check's status", () => {
   expect(vulnBadges({ status: "done", critical: 0, high: 0 })).toEqual([
     { variant: "success", key: "ok", count: 0 },
   ]);
+});
+
+test("an image's tags are every tag on its digest, newest first", () => {
+  expect(imageTags(TAGS, repo.tags[0].digest)).toEqual(["latest", "2.3.0"]);
 });

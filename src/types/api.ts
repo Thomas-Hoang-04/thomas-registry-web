@@ -158,3 +158,9 @@ export type Passkey = {
 };
 
 export type PasskeyAdded = Pick<Passkey, "id" | "nickname">;
+
+export type TagsChanged = {
+  code: string;
+  message: string;
+  tags: string[];
+};

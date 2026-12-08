@@ -8,10 +8,16 @@ import { SearchField } from "@/components/ui/search-field";
 import { ToggleGroup } from "@/components/ui/toggle-group";
 import { useMe } from "@/features/auth/queries";
 import { isNotFound } from "@/lib/not-found";
+import { DeleteImageDialog } from "./delete-image-dialog";
 import { useRepo } from "./queries";
+import { RemoveTagDialog } from "./remove-tag-dialog";
 import { RepoHeader } from "./repo-header";
-import { type TagSort, visibleTags } from "./tags";
+import { imageTags, type TagSort, visibleTags } from "./tags";
 import { TagsTable } from "./tags-table";
+
+type Open =
+  | { kind: "remove"; tag: string }
+  | { kind: "delete"; digest: string; tags: string[] };
 
 export function RepoPage({ name }: { name: string }) {
   const t = useTranslations("repo");
@@ -19,6 +25,8 @@ export function RepoPage({ name }: { name: string }) {
   const { data: me } = useMe();
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<TagSort>("newest");
+  const [open, setOpen] = useState<Open | null>(null);
+  const close = () => setOpen(null);
 
   if (isNotFound(error)) notFound();
 
@@ -52,8 +60,27 @@ export function RepoPage({ name }: { name: string }) {
             host={me.registryHost}
             tags={data.tags}
             shown={visibleTags(data.tags, q, sort)}
+            onRemoveTag={({ tag }) => setOpen({ kind: "remove", tag })}
+            onDeleteImage={({ digest }) =>
+              setOpen({
+                kind: "delete",
+                digest,
+                tags: imageTags(data.tags, digest),
+              })
+            }
           />
         </>
+      )}
+      {open?.kind === "remove" && (
+        <RemoveTagDialog name={name} tag={open.tag} onClose={close} />
+      )}
+      {open?.kind === "delete" && (
+        <DeleteImageDialog
+          name={name}
+          digest={open.digest}
+          tags={open.tags}
+          onClose={close}
+        />
       )}
     </div>
   );

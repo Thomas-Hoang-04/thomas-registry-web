@@ -68,69 +68,70 @@ export function PasskeysCard() {
           {t("passkeys.add")}
         </Button>
       </div>
-      {data?.length === 0 ? (
-        <p className="m-0 p-5 text-center text-[13px] text-muted-foreground">
-          {t("passkeys.empty")}
-        </p>
-      ) : (
-        <ul className="m-0 flex list-none flex-col gap-2 p-0">
-          {data?.map((passkey) => (
-            <li
-              key={passkey.id}
-              className="flex flex-wrap items-center gap-3 rounded-[12px] border border-row-line bg-row px-3.5 py-3"
-            >
-              <span
-                aria-hidden
-                className="inline-flex size-9 items-center justify-center rounded-lg bg-primary-soft text-primary-text"
+      {data &&
+        (data.length === 0 ? (
+          <p className="m-0 p-5 text-center text-[13px] text-muted-foreground">
+            {t("passkeys.empty")}
+          </p>
+        ) : (
+          <ul className="m-0 flex list-none flex-col gap-2 p-0">
+            {data.map((passkey) => (
+              <li
+                key={passkey.id}
+                className="flex flex-wrap items-center gap-3 rounded-[12px] border border-row-line bg-row px-3.5 py-3"
               >
-                <KeyRound className="size-4.5" />
-              </span>
-              <div className="flex min-w-0 flex-[1_1_200px] flex-col gap-0.5">
-                <span className="inline-flex flex-wrap items-center gap-2">
-                  <span className="font-semibold">{passkey.nickname}</span>
-                  {passkey.backedUp && (
-                    <Badge variant="success">
-                      {passkey.provider
-                        ? t("passkeys.syncedWith", {
-                            provider: passkey.provider,
-                          })
-                        : t("passkeys.synced")}
-                    </Badge>
-                  )}
-                </span>
-                <span className="text-muted-foreground text-xs">
-                  {meta(passkey)}
-                </span>
-              </div>
-              <div className="flex gap-1">
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label={t("passkeys.rename.label", {
-                    name: passkey.nickname,
-                  })}
-                  onClick={() =>
-                    setOpen({ kind: "name", passkey, renaming: true })
-                  }
+                <span
+                  aria-hidden
+                  className="inline-flex size-9 items-center justify-center rounded-lg bg-primary-soft text-primary-text"
                 >
-                  <Pencil />
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label={t("passkeys.remove.label", {
-                    name: passkey.nickname,
-                  })}
-                  onClick={() => setOpen({ kind: "remove", id: passkey.id })}
-                  className="text-destructive-text"
-                >
-                  <Trash />
-                </Button>
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
+                  <KeyRound className="size-4.5" />
+                </span>
+                <div className="flex min-w-0 flex-[1_1_200px] flex-col gap-0.5">
+                  <span className="inline-flex flex-wrap items-center gap-2">
+                    <span className="font-semibold">{passkey.nickname}</span>
+                    {passkey.backedUp && (
+                      <Badge variant="success">
+                        {passkey.provider
+                          ? t("passkeys.syncedWith", {
+                              provider: passkey.provider,
+                            })
+                          : t("passkeys.synced")}
+                      </Badge>
+                    )}
+                  </span>
+                  <span className="text-muted-foreground text-xs">
+                    {meta(passkey)}
+                  </span>
+                </div>
+                <div className="flex gap-1">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label={t("passkeys.rename.label", {
+                      name: passkey.nickname,
+                    })}
+                    onClick={() =>
+                      setOpen({ kind: "name", passkey, renaming: true })
+                    }
+                  >
+                    <Pencil />
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label={t("passkeys.remove.label", {
+                      name: passkey.nickname,
+                    })}
+                    onClick={() => setOpen({ kind: "remove", id: passkey.id })}
+                    className="text-destructive-text hover:text-destructive-text"
+                  >
+                    <Trash />
+                  </Button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ))}
       {open?.kind === "confirm" && (
         <ConfirmDialog
           onClose={close}

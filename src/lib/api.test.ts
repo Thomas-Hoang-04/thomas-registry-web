@@ -53,16 +53,24 @@ test("an API error carries its status, code and message", async () => {
     status: 401,
     code: "wrong_credentials",
     message: "Wrong username or password",
+    data: {
+      code: "wrong_credentials",
+      message: "Wrong username or password",
+    },
   });
 });
 
 test("an error page from Caddy or Cloudflare is told apart by status", async () => {
-  answer("<html>error code: 1015</html>", 429, { "Content-Type": "text/html" });
+  answer("<html lang='en'>error code: 1015</html>", 429, {
+    "Content-Type": "text/html",
+  });
   expect(await api("/api/auth/me").catch((e) => e)).toMatchObject({
     status: 429,
     code: "rate_limited",
   });
-  answer("<html>error code: 1006</html>", 403, { "Content-Type": "text/html" });
+  answer("<html lang='en'>error code: 1006</html>", 403, {
+    "Content-Type": "text/html",
+  });
   expect(await api("/api/auth/me").catch((e) => e)).toMatchObject({
     status: 403,
     code: "",

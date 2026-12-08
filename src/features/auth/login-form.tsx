@@ -17,7 +17,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "@/i18n/navigation";
 import { errorKey } from "@/lib/errors";
-import { login, passkeyLogin } from "./api";
+import { cancelPasskeyLogin, login, passkeyLogin } from "./api";
 import { loginAlert } from "./login-alert";
 
 const ALERTS = {
@@ -40,6 +40,7 @@ export function LoginForm({ signedOut }: { signedOut: boolean }) {
   const router = useRouter();
   const id = useId();
   const [showPassword, setShowPassword] = useState(false);
+  const [failure, setFailure] = useState<Error | null>(null);
   const signIn = useMutation({
     mutationFn: login,
     onSuccess: () => router.replace("/"),
@@ -50,29 +51,34 @@ export function LoginForm({ signedOut }: { signedOut: boolean }) {
   const passkey = useMutation({
     mutationFn: passkeyLogin,
     onSuccess: () => router.replace("/"),
-    onError: (error) => {
-      if (!loginAlert(error)) toast.error(t(`error.${errorKey(error)}`));
+    onError: (error, autofill) => {
+      if (!autofill && !loginAlert(error))
+        toast.error(t(`error.${errorKey(error)}`));
     },
   });
   const startPasskey = passkey.mutate;
-  const error = signIn.error ?? passkey.error;
-  const shown = error ? loginAlert(error) : signedOut ? "signedOut" : undefined;
+  const shown =
+    (failure && loginAlert(failure)) || (signedOut ? "signedOut" : undefined);
   const alert = shown && ALERTS[shown];
 
   useEffect(() => {
     browserSupportsWebAuthnAutofill().then((supported) => {
-      if (supported) startPasskey(true);
+      if (supported) startPasskey(true, { onError: setFailure });
     });
+    return cancelPasskeyLogin;
   }, [startPasskey]);
 
   function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    passkey.reset();
+    setFailure(null);
     const form = new FormData(event.currentTarget);
-    signIn.mutate({
-      username: String(form.get("username")),
-      password: String(form.get("password")),
-    });
+    signIn.mutate(
+      {
+        username: String(form.get("username")),
+        password: String(form.get("password")),
+      },
+      { onError: setFailure },
+    );
   }
 
   return (
@@ -137,8 +143,8 @@ export function LoginForm({ signedOut }: { signedOut: boolean }) {
         <Button
           disabled={passkey.isPending && !passkey.variables}
           onClick={() => {
-            signIn.reset();
-            startPasskey(false);
+            setFailure(null);
+            startPasskey(false, { onError: setFailure });
           }}
           className="h-10 w-full px-4"
         >

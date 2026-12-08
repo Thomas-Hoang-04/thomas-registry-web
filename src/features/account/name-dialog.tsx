@@ -26,11 +26,13 @@ export function NameDialog({ passkey, renaming, onClose }: NameDialogProps) {
   const [nickname, setNickname] = useState(passkey.nickname);
   const rename = useMutation({
     mutationFn: () => renamePasskey(passkey.id, nickname.trim()),
-    onSuccess: () => renaming && toast.success(t("passkeys.renamed")),
+    onSuccess: () => {
+      if (renaming) toast.success(t("passkeys.renamed"));
+      onClose();
+    },
     onError: (error) => toast.error(t(`error.${errorKey(error)}`)),
     onSettled: () => {
       void refresh();
-      onClose();
     },
   });
 

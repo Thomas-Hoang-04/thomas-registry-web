@@ -42,3 +42,7 @@ export function vulnBadges({ status, critical, high }: Vulns) {
   if (high > 0) counts.push({ variant: "warning", key: "high", count: high });
   return counts.length > 0 ? counts : [STATUS_BADGE[status]];
 }
+
+export function imageTags(tags: RepoTag[], digest: string) {
+  return tags.filter((row) => row.digest === digest).map(({ tag }) => tag);
+}

@@ -16,6 +16,7 @@ import type {
   RepoPage,
   RepoSummary,
   RepoTag,
+  TagsChanged,
 } from "@/types/api";
 
 export const FIXTURE_NOW = new Date("2026-10-26T16:30:00+07:00");
@@ -549,4 +550,35 @@ export const requestOptions: PublicKeyCredentialRequestOptionsJSON = {
   rpId: RP_ID,
   userVerification: "required",
   timeout: PASSKEY_TIMEOUT_MS,
+};
+
+export const gcDryRun: Overview["gc"] = {
+  finishedAt: ago(22 * DAY + 13 * HOUR + 30 * MINUTE),
+  dryRun: true,
+  result: "ok",
+  removedFiles: 17,
+  nextRun: ago(-(5 * DAY + 10 * HOUR + 30 * MINUTE)),
+};
+
+export const gcFailed: Overview["gc"] = {
+  finishedAt: ago(22 * DAY + 13 * HOUR + 30 * MINUTE),
+  dryRun: false,
+  result: "failed",
+  removedFiles: null,
+  nextRun: ago(-(5 * DAY + 10 * HOUR + 30 * MINUTE)),
+};
+
+export const memberRepo: RepoDetail = {
+  ...repo,
+  tags: repo.tags.map((row) => ({
+    ...row,
+    canRemoveTag: row.pushedBy === member.username,
+    canDeleteImage: false,
+  })),
+};
+
+export const tagsChanged: TagsChanged = {
+  code: "tags_changed",
+  message: "The tags on this image changed",
+  tags: ["latest", "2.3.0", "stable"],
 };

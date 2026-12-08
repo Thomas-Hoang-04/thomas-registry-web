@@ -9,6 +9,7 @@ export class ApiError extends Error {
     readonly status: number,
     readonly code: string,
     message: string,
+    readonly data?: unknown,
   ) {
     super(message);
   }
@@ -34,5 +35,6 @@ export async function api<T = void>(
     response.status,
     data?.code ?? CODE_WITHOUT_BODY[response.status] ?? "",
     data?.message ?? "",
+    data,
   );
 }
