@@ -1,8 +1,8 @@
 import { useTranslations } from "next-intl";
 import { Card } from "@/components/ui/card";
 
-const IMAGE_TEMPLATE = `<image>:<tag>`
-const REPO_TEMPLATE = '<repo>'
+const IMAGE_TEMPLATE = `<image>:<tag>`;
+const REPO_TEMPLATE = "<repo>";
 
 export function PushCard({ host }: { host: string }) {
   const t = useTranslations("repos.push");
