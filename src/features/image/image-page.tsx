@@ -34,7 +34,7 @@ export function ImagePage({ name, tag }: { name: string; tag: string }) {
         ]}
         current={tag}
       />
-      <ImageHeader name={name} tag={tag} image={data} />
+      <ImageHeader name={name} tag={tag} image={data} platform={platform} />
       {data && platform && (
         <>
           <PlatformPicker

@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { CodeWords } from "@/components/ui/code-pill";
 import { type Column, DataTable } from "@/components/ui/data-table";
 import { useFormat } from "@/hooks/use-format";
 import type { Layer } from "@/types/api";
@@ -31,7 +32,9 @@ export function BuildSteps({ layers }: { layers: Layer[] }) {
       header: t("step"),
       kind: "main",
       cell: ({ command }) => (
-        <code className="font-code text-[12.5px] wrap-anywhere">{command}</code>
+        <code className="font-code text-[12.5px] wrap-anywhere">
+          <CodeWords>{command}</CodeWords>
+        </code>
       ),
     },
     {

@@ -2,8 +2,11 @@ import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { CommandBox } from "@/components/ui/command-box";
 import { useMe } from "@/features/auth/queries";
+import { usePullContext } from "@/features/repo/use-pull-context";
 import { useFormat } from "@/hooks/use-format";
-import type { ImageDetail } from "@/types/api";
+import { shortDigest } from "@/lib/format";
+import type { ImageDetail, ImagePlatform } from "@/types/api";
+import { platformLabel } from "./config";
 
 const APPROXIMATE = "~";
 
@@ -11,12 +14,18 @@ type ImageHeaderProps = {
   name: string;
   tag: string;
   image: ImageDetail | undefined;
+  platform: ImagePlatform | undefined;
 };
 
-export function ImageHeader({ name, tag, image }: ImageHeaderProps) {
+export function ImageHeader({ name, tag, image, platform }: ImageHeaderProps) {
   const t = useTranslations("image");
   const format = useFormat();
   const { data: me } = useMe();
+  const context = usePullContext();
+  const command =
+    platform &&
+    me &&
+    `docker pull --platform ${platformLabel(platform)} ${me.registryHost}/${name}@${platform.digest}`;
   const others = image?.tags.filter((other) => other !== tag) ?? [];
 
   function meta({ pushedAt, approximate, pushedBy, pullCount }: ImageDetail) {
@@ -52,12 +61,21 @@ export function ImageHeader({ name, tag, image }: ImageHeaderProps) {
         )}
       </div>
       {image && <p className="text-muted-foreground">{meta(image)}</p>}
-      {image && me && (
+      {platform && command && (
         <CommandBox
-          value={`docker pull ${me.registryHost}/${name}@${image.digest}`}
+          value={command}
+          shown={command.replace(
+            platform.digest,
+            `sha256:${shortDigest(platform.digest)}…`,
+          )}
           copyLabel={t("copyPull")}
           className="w-fit"
         />
+      )}
+      {platform && (
+        <p className="-mt-1 text-muted-foreground text-xs">
+          {context([platform])}
+        </p>
       )}
     </div>
   );

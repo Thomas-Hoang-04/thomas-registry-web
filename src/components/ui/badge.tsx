@@ -16,6 +16,7 @@ const badgeVariants = cva(
         info: "border-info-line bg-info-soft text-info",
         muted: "border-border bg-muted text-muted-foreground",
         action: "border-action-line bg-action-soft text-action",
+        arm: "border-platform-arm-line bg-platform-arm text-platform-arm-text",
       },
     },
     defaultVariants: { variant: "outline" },

@@ -3,11 +3,17 @@ import { cn } from "@/lib/utils";
 
 type CommandBoxProps = {
   value: string;
+  shown?: string;
   copyLabel?: string;
   className?: string;
 };
 
-export function CommandBox({ value, copyLabel, className }: CommandBoxProps) {
+export function CommandBox({
+  value,
+  shown,
+  copyLabel,
+  className,
+}: CommandBoxProps) {
   return (
     <div
       className={cn(
@@ -16,7 +22,7 @@ export function CommandBox({ value, copyLabel, className }: CommandBoxProps) {
       )}
     >
       <code className="min-w-0 flex-1 truncate font-code text-[12.5px]">
-        {value}
+        {shown ?? value}
       </code>
       <CopyButton value={value} label={copyLabel} />
     </div>

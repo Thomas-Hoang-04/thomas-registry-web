@@ -128,7 +128,7 @@ export function Samples() {
           onValueChange={setTagSort}
           options={[
             { value: "newest", label: t("repo.sort.newest") },
-            { value: "name", label: t("repo.sort.name") },
+            { value: "tag", label: t("repo.sort.tag") },
           ]}
         />
         <LevelPills
@@ -147,7 +147,7 @@ export function Samples() {
         {t("error.signedOut")}
       </Alert>
       <Card className="flex flex-col gap-3">
-        <span className="font-medium text-[11px] text-muted-foreground uppercase tracking-[0.05em]">
+        <span className="font-medium text-[11px] text-muted-foreground uppercase tracking-wider">
           {t("overview.used")}
         </span>
         <span className="font-bold font-numbers text-[28px] tabular-nums tracking-[-0.02em]">

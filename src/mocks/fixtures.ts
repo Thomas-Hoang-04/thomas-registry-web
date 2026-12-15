@@ -413,6 +413,9 @@ const IMAGE_CONFIG: ImageConfig = {
     "JAVA_HOME=/opt/java/openjdk",
     "TZ=Asia/Ho_Chi_Minh",
     "APP_ENV=production",
+    "JAVA_TOOL_OPTIONS=-XX:MaxRAMPercentage=75 -XX:+UseZGC -Dfile.encoding=UTF-8 -Dspring.profiles.active=production,metrics -Duser.timezone=Asia/Ho_Chi_Minh",
+    "DB_PASSWORD=n0tiguide-db-2026",
+    "SMTP_TOKEN=sg_live_4f9c2e71",
   ],
   labels: {
     "org.opencontainers.image.version": "2.3.0",

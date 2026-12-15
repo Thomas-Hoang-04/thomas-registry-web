@@ -7,7 +7,7 @@ const ESCAPED = /\\([_*])/g;
 const en = {};
 const vi = {};
 let count = 0;
-for (const line of readFileSync(COPY, "utf8").split("\n")) {
+for (const line of readFileSync(COPY, { encoding: "utf8" }).split("\n")) {
   const row = line.match(ROW);
   if (!row) continue;
   const groups = row[1].split(".");

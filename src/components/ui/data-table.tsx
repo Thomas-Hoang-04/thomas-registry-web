@@ -24,6 +24,7 @@ type DataTableProps<T> = {
   tabletMinWidth?: number;
   empty: ReactNode;
   compact?: boolean;
+  rowClassName?: (row: T) => string | undefined;
 };
 
 export function DataTable<T>({
@@ -34,6 +35,7 @@ export function DataTable<T>({
   tabletMinWidth,
   empty,
   compact,
+  rowClassName,
 }: DataTableProps<T>) {
   return (
     <>
@@ -72,7 +74,10 @@ export function DataTable<T>({
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr key={rowKey(row)} className="border-b last:border-b-0">
+              <tr
+                key={rowKey(row)}
+                className={cn("border-b last:border-b-0", rowClassName?.(row))}
+              >
                 {columns.map((column) => (
                   <td
                     key={column.key}
@@ -105,6 +110,7 @@ export function DataTable<T>({
         rowKey={rowKey}
         empty={empty}
         compact={compact}
+        rowClassName={rowClassName}
         className="md:hidden"
       />
     </>

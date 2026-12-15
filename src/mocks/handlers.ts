@@ -45,6 +45,7 @@ const GC_FAILED_USER = "gcfailed";
 const CHANGED_USER = "changed";
 const NEW_TAG = "stable";
 const TAGS_PATH = "/api/tags/";
+const SYSTEM_USER = "hub-bot";
 
 const GC_BY_USER: Record<string, Overview["gc"]> = {
   [DRY_RUN_USER]: gcDryRun,
@@ -87,6 +88,16 @@ function notFound() {
   );
 }
 
+function systemAccount() {
+  return HttpResponse.json(
+    {
+      code: "system_account",
+      message: "System accounts can't sign in to the hub",
+    },
+    { status: 403 },
+  );
+}
+
 function wrong() {
   return HttpResponse.json(
     { code: "wrong_credentials", message: "Wrong username or password" },
@@ -104,6 +115,7 @@ function wrongPassword() {
 export const handlers = [
   http.post("/api/auth/login", async ({ request }) => {
     const { username, password } = (await request.json()) as LoginRequest;
+    if (username === SYSTEM_USER) return systemAccount();
     return (LOGIN[password] ?? wrong)(username);
   }),
   http.post("/api/auth/logout", async () => {

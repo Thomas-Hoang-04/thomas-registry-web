@@ -76,6 +76,10 @@
   --color-code-bg: var(--code-bg);
   --color-row: var(--row);
   --color-row-line: var(--row-line);
+  --color-platform-arm: var(--platform-arm);
+  --color-platform-arm-line: var(--platform-arm-line);
+  --color-platform-arm-text: var(--platform-arm-text);
+  --color-platform-row: var(--platform-row);
   --color-tooltip: var(--tooltip);
   --color-tooltip-foreground: var(--tooltip-foreground);
   --shadow-card: var(--card-shadow);
@@ -172,6 +176,10 @@
   --code-bg: rgba(196, 221, 229, 0.45);
   --row: rgba(255, 255, 255, 0.45);
   --row-line: rgba(160, 196, 208, 0.4);
+  --platform-arm: rgba(124, 58, 237, 0.1);
+  --platform-arm-line: rgba(124, 58, 237, 0.32);
+  --platform-arm-text: #6d28d9;
+  --platform-row: rgba(225, 237, 241, 0.45);
   --tooltip: var(--primary);
   --tooltip-foreground: var(--primary-foreground);
   --scrollbar: rgba(8, 51, 68, 0.22);
@@ -256,6 +264,10 @@
   --code-bg: rgba(0, 10, 14, 0.35);
   --row: rgba(255, 255, 255, 0.03);
   --row-line: rgba(150, 225, 245, 0.08);
+  --platform-arm: rgba(167, 139, 250, 0.14);
+  --platform-arm-line: rgba(167, 139, 250, 0.38);
+  --platform-arm-text: #c4b5fd;
+  --platform-row: rgba(2, 24, 31, 0.35);
   --tooltip: var(--primary);
   --tooltip-foreground: var(--primary-foreground);
   --scrollbar: rgba(150, 225, 245, 0.24);

@@ -59,7 +59,23 @@
     "wrong": "Wrong username or password",
     "tooMany": "Too many tries. Wait a minute and try again.",
     "passkeyFailed": "Couldn't sign in with your passkey",
-    "blocked": "Too many wrong passwords from your network. Try again in an hour."
+    "blocked": "Too many wrong passwords from your network. Try again in an hour.",
+    "systemAccount": "System accounts can't sign in to the hub",
+    "mfa": {
+      "codeTitle": "Enter the 6-digit code from your authenticator app",
+      "code": "Code",
+      "verify": "Verify",
+      "useCode": "Use your authenticator app",
+      "usePasskey": "Use a passkey",
+      "useRecovery": "Use a recovery code",
+      "passkeyTitle": "Confirm with your passkey",
+      "passkeyButton": "Use passkey",
+      "recoveryTitle": "Enter one of your recovery codes",
+      "wrong": "That code didn't work. Try again.",
+      "expired": "Sign in again to continue.",
+      "back": "Back",
+      "required": "Admins need two-step sign-in. Set it up to use the hub."
+    }
   },
   "overview": {
     "title": "Overview",
@@ -122,6 +138,7 @@
     "summary": "{tags, plural, one {# tag} other {# tags}} · {size} · {pulls, plural, one {# pull} other {# pulls}}",
     "copyPull": "Copy pull command",
     "tab": {
+      "overview": "Overview",
       "tags": "Tags",
       "activity": "Activity",
       "cleanup": {
@@ -132,7 +149,9 @@
     "filter": "Filter tags",
     "sort": {
       "newest": "Newest",
-      "name": "Name"
+      "tag": "Tag",
+      "pulls": "Pulls",
+      "size": "Size"
     },
     "col": {
       "tag": "Tag",
@@ -143,7 +162,22 @@
       "security": "Security",
       "pushed": "Pushed"
     },
-    "sameAs": "same as {tag}",
+    "platformFilter": {
+      "label": "Platform",
+      "all": "All platforms"
+    },
+    "pusherFilter": {
+      "label": "Pushed by",
+      "all": "Anyone",
+      "unknown": "Unknown"
+    },
+    "platforms": "{count, plural, one {# platform} other {# platforms}}",
+    "approxTip": "First seen by the hub. Pushed before the hub could record it.",
+    "copyTip": {
+      "single": "Runs on {platform} only",
+      "multi": "Docker picks the platform for your machine",
+      "copied": "Copied. Run docker login {host} once first"
+    },
     "artifact": "Artifact",
     "removeTag": {
       "label": "Remove tag",
@@ -163,13 +197,20 @@
     "sortTags": "Sort tags",
     "copyPullFor": "Copy pull command for {tag}",
     "deleteOptions": "Delete options for {tag}",
-    "securityLabel": "Security: {badges}"
+    "securityLabel": "Security: {badges}",
+    "showPlatforms": "Show platforms for {tag}",
+    "checkAgain": "Check {tag} again"
+  },
+  "digest": {
+    "copyHash": "Copy hash",
+    "copy": "Copy digest {short}"
   },
   "security": {
     "critical": "{count} critical",
     "high": "{count} high",
     "ok": "No known issues",
     "notChecked": "Not checked yet",
+    "failed": "Checks failed",
     "intro": "New images are checked after each push, and every image is checked again each night.",
     "scanner": "Scanner",
     "running": "Running",
@@ -200,13 +241,43 @@
     "checking": "Checking…",
     "waiting": "Waiting",
     "recent": "Recent checks",
-    "failed": "Failed",
     "tooLong": "Took too long",
     "scannerDown": "Scanner wasn't running",
     "pullFailed": "Couldn't read the image",
     "checkFailed": "Check stopped with an error",
     "queued": "Added to the queue",
     "coverageLabel": "{checked} of {total, plural, one {# image} other {# images}} checked"
+  },
+  "readme": {
+    "updated": "Updated {time} by {user}",
+    "summary": {
+      "lastPush": "Last push",
+      "lastPushValue": "{when} by {user}"
+    },
+    "empty": {
+      "title": "No README yet",
+      "body": "Write what this repository is for, how to run it and what each tag means."
+    },
+    "write": "Write README",
+    "upload": "Upload .md",
+    "tab": {
+      "write": "Write",
+      "preview": "Preview"
+    },
+    "addImage": "Add image",
+    "drop": "Drop to add the image",
+    "uploading": "Uploading {name}…",
+    "externalImages": "{count, plural, one {# image links} other {# images link}} to other sites and won't show. Add them with Add image.",
+    "unsaved": "Unsaved changes",
+    "saved": "README saved",
+    "leave": {
+      "title": "Leave without saving?",
+      "body": "Your changes to the README will be lost.",
+      "stay": "Stay",
+      "confirm": "Leave"
+    },
+    "fileTooBig": "That file is too big. A README can be up to 1 MB.",
+    "text": "README text"
   },
   "image": {
     "alsoTagged": "also tagged",
@@ -241,6 +312,31 @@
     },
     "noFix": "No fix yet",
     "pickLevel": "Pick a level to see issues",
+    "envValue": {
+      "show": "Show value",
+      "hide": "Hide value",
+      "showAll": "Show all",
+      "hideAll": "Hide all",
+      "tip": "Hidden so it isn't read over your shoulder. Anyone who can pull this image can read it.",
+      "about": "About hidden values"
+    },
+    "checkedWithData": "Checked {time} · security data from {date}",
+    "failedReason": "Checks failed · {reason}",
+    "hasFix": "Has a fix",
+    "filterPackage": "Filter by package",
+    "detail": {
+      "score": "Score",
+      "published": "Published",
+      "fixStatus": "Fix status",
+      "foundIn": "Found in"
+    },
+    "osPackage": "OS package",
+    "fixStatus": {
+      "fixed": "Fixed in {version}",
+      "affected": "Affected",
+      "willNotFix": "Won't be fixed"
+    },
+    "noIssuesAtLevels": "No issues at these levels",
     "layers": "Layers",
     "vulnerabilities": "Vulnerabilities"
   },
@@ -304,7 +400,8 @@
       "role": "Role",
       "passkeys": "Passkeys",
       "images": "Images",
-      "lastSignIn": "Last sign-in"
+      "lastSignIn": "Last sign-in",
+      "twoStep": "Two-step"
     },
     "you": "You",
     "never": "Never",
@@ -319,7 +416,8 @@
       "self": "Change your own password in Settings",
       "admin": "Admins can't be removed",
       "system": "Used by the hub itself",
-      "reset": "Sign {username} out and give them a new password"
+      "reset": "Sign {username} out and give them a new password",
+      "resetMfa": "Remove their authenticator app and recovery codes"
     },
     "nameTaken": "That username is taken",
     "nameInvalid": "Use 3–32 lowercase letters, numbers, - or _",
@@ -334,11 +432,76 @@
       "title": "Reset {username}'s password?",
       "body": "{username} will be signed out, and the old password will stop working.",
       "passkeys": "Also remove their passkeys",
-      "submit": "Reset"
+      "submit": "Reset",
+      "tokens": "Also remove their access tokens"
     },
     "added": "Added {username}",
     "passwordReset": "Password reset",
-    "removed": "Removed {username}"
+    "removed": "Removed {username}",
+    "people": "People",
+    "twoStep": {
+      "on": "On",
+      "off": "Off",
+      "required": "Required"
+    },
+    "resetMfa": {
+      "title": "Reset {username}'s two-step sign-in?",
+      "body": "They'll be signed out and can set it up again at their next sign-in.",
+      "done": "Two-step sign-in reset",
+      "label": "Reset two-step sign-in for {username}"
+    }
+  },
+  "system": {
+    "title": "System accounts",
+    "intro": "Accounts for CI and other machines. They push and pull with a secret and can't sign in to the hub.",
+    "add": {
+      "label": "Add system account",
+      "description": "Description",
+      "optional": "Optional"
+    },
+    "builtIn": "Built in",
+    "col": {
+      "name": "Name",
+      "scopes": "Scopes",
+      "lastUsed": "Last used",
+      "createdBy": "Created by"
+    },
+    "never": "Never",
+    "scopes": {
+      "pattern": "Repository, e.g. aibox/*",
+      "hint": "Use * to match anything",
+      "pull": "Pull",
+      "push": "Push",
+      "add": "Add scope",
+      "invalid": "Add at least one repository pattern",
+      "remove": "Remove this scope"
+    },
+    "scopeChip": "{pattern} · {access}",
+    "nameTaken": "That name is taken",
+    "secret": {
+      "title": "{name}'s secret",
+      "once": "You won't see this again. Copy it into your CI settings now.",
+      "copied": "I've copied it",
+      "copy": "Copy secret"
+    },
+    "edit": {
+      "title": "Edit {name}",
+      "label": "Edit scopes for {name}"
+    },
+    "rotate": {
+      "title": "Make a new secret for {name}?",
+      "body": "The old secret stops working right away. Update your CI settings with the new one.",
+      "confirm": "Make new secret",
+      "label": "Make a new secret for {name}"
+    },
+    "remove": {
+      "title": "Remove {name}?",
+      "body": "Anything using its secret stops working right away. Its images stay.",
+      "label": "Remove {name}"
+    },
+    "added": "Added {name}",
+    "removed": "Removed {name}",
+    "rotated": "New secret made"
   },
   "settings": {
     "title": "Settings",
@@ -350,6 +513,14 @@
     "security": {
       "label": "Security checks",
       "short": "Security"
+    },
+    "signIn": {
+      "label": "Sign-in",
+      "short": "Sign-in"
+    },
+    "tokens": {
+      "label": "Access tokens",
+      "short": "Tokens"
     },
     "sections": "Settings sections"
   },
@@ -400,6 +571,98 @@
     "renamed": "Passkey renamed",
     "removed": "Passkey removed",
     "cancelled": "Passkey wasn't added"
+  },
+  "mfa": {
+    "on": "Two-step sign-in is on",
+    "off": "Two-step sign-in is off",
+    "intro": "After your password, the hub asks for a code from your authenticator app or a passkey.",
+    "requiredForAdmins": "Required for admins",
+    "turnOff": {
+      "label": "Turn off",
+      "title": "Turn off two-step sign-in?",
+      "body": "Your password alone will open the hub and work with docker login again."
+    },
+    "confirmBody": "Confirm it's you before changing two-step sign-in.",
+    "app": {
+      "title": "Authenticator app",
+      "notSet": "Not set up",
+      "setUp": "Set up",
+      "since": "Set up {date}",
+      "remove": {
+        "title": "Remove the authenticator app?",
+        "body": "Codes from it will stop working."
+      },
+      "scan": "Scan this code with your authenticator app",
+      "cantScan": "Can't scan it? Enter this key:",
+      "enterCode": "Enter the code it shows",
+      "turnOn": "Turn on",
+      "wrong": "That code didn't work",
+      "qr": "QR code for your authenticator app"
+    },
+    "codes": {
+      "title": "Recovery codes",
+      "left": "{count} of 10 left",
+      "low": "{count, plural, one {You have only # recovery code left. Make new ones.} other {You have only # recovery codes left. Make new ones.}}",
+      "generate": "Generate new codes",
+      "confirmTitle": "Make new recovery codes?",
+      "confirmBody": "Your old codes will stop working.",
+      "confirm": "Make new codes",
+      "save": {
+        "title": "Save your recovery codes",
+        "body": "Each code works once. Keep them somewhere safe, away from this device.",
+        "download": "Download .txt",
+        "saved": "I've saved them"
+      },
+      "copy": "Copy recovery codes"
+    }
+  },
+  "tokens": {
+    "title": "Access tokens",
+    "intro": "Use a token as your password with docker login. Each one works until it expires or you revoke it.",
+    "new": "New token",
+    "mfaAlert": "Your password no longer works with docker login. Use a token instead.",
+    "col": {
+      "name": "Name",
+      "access": "Access",
+      "created": "Created",
+      "expires": "Expires",
+      "lastUsed": "Last used"
+    },
+    "read": "Read",
+    "write": "Read and write",
+    "readHint": "Pull images",
+    "writeHint": "Pull and push images",
+    "noExpiry": "Never",
+    "neverUsed": "Never",
+    "soon": "Expires soon",
+    "expired": "Expired",
+    "empty": "No tokens yet",
+    "name": {
+      "label": "Name",
+      "placeholder": "e.g. Workstation"
+    },
+    "nameTaken": "You already have a token with this name",
+    "nameInvalid": "Use 1–64 characters",
+    "expires": {
+      "label": "Expires",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "none": "No expiry",
+      "noneWarn": "A token with no expiry works until you revoke it."
+    },
+    "create": "Create",
+    "confirmBody": "Confirm it's you before creating a token.",
+    "ready": "{name} is ready",
+    "once": "You won't see this token again. Copy it now.",
+    "paste": "Paste the token when Docker asks for a password.",
+    "copied": "I've copied the token",
+    "revoke": {
+      "title": "Revoke {name}?",
+      "body": "Anything signed in with this token stops working right away.",
+      "confirm": "Revoke",
+      "label": "Revoke {name}"
+    },
+    "revoked": "Token revoked",
+    "copy": "Copy token"
   },
   "cleanup": {
     "intro": "Old tags are removed every night at 02:30.",
@@ -481,7 +744,12 @@
     "changed": "The list just changed. Check it again.",
     "busy": "The registry is busy. Try again in a moment.",
     "tooMany": "Too many requests. Wait a minute.",
-    "signedOut": "You've been signed out. Sign in again."
+    "signedOut": "You've been signed out. Sign in again.",
+    "readmeTooLarge": "The README is too long. It can be up to 1 MB.",
+    "imageType": "Use a PNG, JPEG, GIF or WebP image.",
+    "imageTooLarge": "That image is too big. Images can be up to 2 MB.",
+    "imageQuota": "This repository's README images are full (20 MB). Remove some first.",
+    "mfaRequired": "Admins need two-step sign-in. Add a passkey first."
   },
   "state": {
     "outdated": "Showing data from {time}",

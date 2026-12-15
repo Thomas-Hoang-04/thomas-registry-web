@@ -5,18 +5,24 @@ import { CommandBox } from "@/components/ui/command-box";
 import { type NavTab, SegmentedNav } from "@/components/ui/segmented-nav";
 import { useMe } from "@/features/auth/queries";
 import { useFormat } from "@/hooks/use-format";
-import type { RepoSummary } from "@/types/api";
+import type { RepoDetail } from "@/types/api";
+import { usePullContext } from "./use-pull-context";
+
+const LATEST = "latest";
 
 type RepoHeaderProps = {
   name: string;
-  summary: RepoSummary | undefined;
+  summary: RepoDetail | undefined;
 };
 
 export function RepoHeader({ name, summary }: RepoHeaderProps) {
   const t = useTranslations();
   const format = useFormat();
   const { data: me } = useMe();
+  const context = usePullContext();
   const base = `/r/${name}`;
+  const latest = summary?.tags.find(({ tag }) => tag === LATEST);
+  const line = latest && context(latest.platforms);
 
   const tabs: NavTab[] = [
     { href: base, label: t("repo.tab.tags"), icon: Tag },
@@ -58,6 +64,11 @@ export function RepoHeader({ name, summary }: RepoHeaderProps) {
             value={`docker pull ${me.registryHost}/${name}`}
             copyLabel={t("repo.copyPull")}
           />
+        )}
+        {line && (
+          <p className="-mt-2.5 basis-full text-right text-muted-foreground text-xs">
+            {line}
+          </p>
         )}
       </div>
       <SegmentedNav label={t("repo.sections")} tabs={tabs} />

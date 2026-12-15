@@ -1,13 +1,13 @@
 import { useTranslations } from "next-intl";
 import { Card } from "@/components/ui/card";
-import { CodePill } from "@/components/ui/code-pill";
+import { CodePill, CodeWords, PILL_WRAP } from "@/components/ui/code-pill";
 import { KeyValue } from "@/components/ui/key-value";
 import type { ImageConfig } from "@/types/api";
 import { labelLines, startCommand } from "./config";
+import { EnvHelp } from "./env-help";
+import { EnvList } from "./env-list";
 
 const NONE = "—";
-const PILL_WRAP =
-  "max-md:inline-block max-md:max-w-full max-md:whitespace-normal max-md:wrap-anywhere";
 
 function Pills({ values }: { values: (string | null)[] }) {
   const shown = values.filter((value) => value !== null);
@@ -17,7 +17,7 @@ function Pills({ values }: { values: (string | null)[] }) {
     <div className="flex flex-col items-start gap-1">
       {shown.map((value) => (
         <CodePill key={value} className={PILL_WRAP}>
-          {value}
+          <CodeWords>{value}</CodeWords>
         </CodePill>
       ))}
     </div>
@@ -39,7 +39,16 @@ export function DetailsCard({ config }: { config: ImageConfig }) {
           { term: t("runsAs"), value: <Pills values={[config.user]} /> },
           { term: t("folder"), value: <Pills values={[config.workingDir]} /> },
           { term: t("ports"), value: <Pills values={config.ports} /> },
-          { term: t("env"), value: <Pills values={config.env} /> },
+          {
+            term: t("env"),
+            aside: <EnvHelp />,
+            value:
+              config.env.length > 0 ? (
+                <EnvList env={config.env} />
+              ) : (
+                <Pills values={[]} />
+              ),
+          },
           { term: t("labels"), value: <Pills values={labelLines(config)} /> },
         ]}
       />

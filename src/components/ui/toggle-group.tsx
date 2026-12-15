@@ -1,11 +1,12 @@
 import { Toggle } from "@base-ui/react/toggle";
 import { ToggleGroup as BaseToggleGroup } from "@base-ui/react/toggle-group";
+import type { ReactNode } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { Panel } from "@/components/ui/panel";
 
 type ToggleOption<T extends string> = {
   value: T;
-  label: string;
+  label: ReactNode;
 };
 
 type ToggleGroupProps<T extends string> = {

@@ -1,39 +1,51 @@
 "use client";
 
 import { notFound } from "next/navigation";
-import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { StaleAlert } from "@/components/layout/stale-alert";
-import { SearchField } from "@/components/ui/search-field";
-import { ToggleGroup } from "@/components/ui/toggle-group";
 import { useMe } from "@/features/auth/queries";
 import { isNotFound } from "@/lib/not-found";
 import { DeleteImageDialog } from "./delete-image-dialog";
 import { useRepo } from "./queries";
 import { RemoveTagDialog } from "./remove-tag-dialog";
 import { RepoHeader } from "./repo-header";
-import { imageTags, type TagSort, visibleTags } from "./tags";
+import {
+  ALL,
+  imageTags,
+  type TagFilters,
+  type TagSort,
+  tagRows,
+  visibleTags,
+} from "./tags";
 import { TagsTable } from "./tags-table";
+import { TagsToolbar } from "./tags-toolbar";
 
 type Open =
   | { kind: "remove"; tag: string }
   | { kind: "delete"; digest: string; tags: string[] };
 
 export function RepoPage({ name }: { name: string }) {
-  const t = useTranslations("repo");
   const { data, error } = useRepo(name);
   const { data: me } = useMe();
-  const [q, setQ] = useState("");
+  const [filters, setFilters] = useState<TagFilters>({
+    q: "",
+    platform: ALL,
+    pusher: ALL,
+  });
   const [sort, setSort] = useState<TagSort>("newest");
+  const [opened, setOpened] = useState(new Set<string>());
   const [open, setOpen] = useState<Open | null>(null);
   const close = () => setOpen(null);
 
   if (isNotFound(error)) notFound();
 
-  const sorts = [
-    { value: "newest", label: t("sort.newest") },
-    { value: "name", label: t("sort.name") },
-  ] as const;
+  function toggle(tag: string) {
+    setOpened((prev) =>
+      prev.has(tag)
+        ? new Set([...prev].filter((other) => other !== tag))
+        : new Set([...prev, tag]),
+    );
+  }
 
   return (
     <div className="flex flex-col gap-5 max-md:gap-4">
@@ -41,25 +53,23 @@ export function RepoPage({ name }: { name: string }) {
       <RepoHeader name={name} summary={data} />
       {data && me && (
         <>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <SearchField
-              label={t("filter")}
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              className="flex-[0_1_280px]"
-            />
-            <ToggleGroup
-              label={t("sortTags")}
-              value={sort}
-              onValueChange={setSort}
-              options={sorts}
-            />
-          </div>
+          <TagsToolbar
+            tags={data.tags}
+            filters={filters}
+            onFiltersChange={setFilters}
+            sort={sort}
+            onSortChange={setSort}
+          />
           <TagsTable
             name={name}
             host={me.registryHost}
-            tags={data.tags}
-            shown={visibleTags(data.tags, q, sort)}
+            rows={tagRows(
+              visibleTags(data.tags, filters, sort),
+              opened,
+              filters.platform,
+            )}
+            opened={opened}
+            onToggle={toggle}
             onRemoveTag={({ tag }) => setOpen({ kind: "remove", tag })}
             onDeleteImage={({ digest }) =>
               setOpen({

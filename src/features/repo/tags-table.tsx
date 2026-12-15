@@ -1,15 +1,18 @@
 import { useTranslations } from "next-intl";
-import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { CodePill } from "@/components/ui/code-pill";
 import { CopyButton } from "@/components/ui/copy-button";
 import { type Column, DataTable } from "@/components/ui/data-table";
+import { PlatformChip } from "@/components/ui/platform-chip";
 import { RowMenu } from "@/components/ui/row-menu";
 import { Tooltip } from "@/components/ui/tooltip";
+import { platformLabel } from "@/features/image/config";
 import { useFormat } from "@/hooks/use-format";
+import { cn } from "@/lib/utils";
 import type { RepoTag } from "@/types/api";
+import { PlatformToggle } from "./platform-toggle";
 import { SecurityBadges, TagName } from "./tag-cells";
-import { sameAs } from "./tags";
+import type { TagRowItem } from "./tags";
 
 const APPROXIMATE = "~";
 const NONE = "—";
@@ -17,8 +20,9 @@ const NONE = "—";
 type TagsTableProps = {
   name: string;
   host: string;
-  tags: RepoTag[];
-  shown: RepoTag[];
+  rows: TagRowItem[];
+  opened: Set<string>;
+  onToggle: (tag: string) => void;
   onRemoveTag: (row: RepoTag) => void;
   onDeleteImage: (row: RepoTag) => void;
 };
@@ -26,8 +30,9 @@ type TagsTableProps = {
 export function TagsTable({
   name,
   host,
-  tags,
-  shown,
+  rows,
+  opened,
+  onToggle,
   onRemoveTag,
   onDeleteImage,
 }: TagsTableProps) {
@@ -38,84 +43,113 @@ export function TagsTable({
     return `/r/${name}/-/tags/${tag}`;
   }
 
-  const columns: Column<RepoTag>[] = [
+  function pullCommand({ tag, platform }: TagRowItem) {
+    return platform
+      ? `docker pull --platform ${platformLabel(platform)} ${host}/${name}@${platform.digest}`
+      : `docker pull ${host}/${name}:${tag.tag}`;
+  }
+
+  const columns: Column<TagRowItem>[] = [
     {
       key: "tag",
       header: t("repo.col.tag"),
       kind: "main",
-      cell: (row) => <TagName row={row} href={imageHref(row.tag)} />,
+      cell: ({ tag, platform }) =>
+        platform ? (
+          <span className="inline-flex items-center pl-8.5 max-md:pl-3">
+            <PlatformChip arch={platform.arch}>
+              {platformLabel(platform)}
+            </PlatformChip>
+          </span>
+        ) : (
+          <span className="inline-flex items-center gap-1.5">
+            <PlatformToggle
+              tag={tag.tag}
+              count={tag.platforms.length}
+              open={opened.has(tag.tag)}
+              onToggle={() => onToggle(tag.tag)}
+            />
+            <TagName row={tag} href={imageHref(tag.tag)} />
+            {tag.platforms.length > 1 && (
+              <span className="text-muted-foreground text-xs md:hidden">
+                {t("repo.platforms", { count: tag.platforms.length })}
+              </span>
+            )}
+          </span>
+        ),
     },
     {
       key: "id",
       header: t("repo.col.id"),
-      cell: (row) => {
-        const also = sameAs(tags, row);
-        return (
-          <>
-            <CodePill>{row.digest}</CodePill>
-            {also && (
-              <div className="mt-1 text-muted-foreground text-xs">
-                {t("repo.sameAs", { tag: also })}
-              </div>
-            )}
-          </>
-        );
-      },
+      cell: ({ tag, platform }) => (
+        <CodePill>{platform ? platform.digest : tag.digest}</CodePill>
+      ),
     },
     {
       key: "platforms",
       header: t("repo.col.platforms"),
-      cell: ({ kind, platforms }) =>
-        kind === "artifact" ? (
-          <span className="text-muted-foreground">{NONE}</span>
-        ) : (
+      cell: ({ tag, platform }) => {
+        if (platform) return null;
+        if (tag.kind === "artifact")
+          return <span className="text-muted-foreground">{NONE}</span>;
+        return (
           <span className="inline-flex flex-wrap gap-1.5">
-            {platforms.map(({ os, arch, variant }) => (
-              <Badge key={`${os}/${arch}/${variant}`} variant="primary">
+            {tag.platforms.map(({ arch, digest }) => (
+              <PlatformChip key={digest} arch={arch}>
                 {arch}
-              </Badge>
+              </PlatformChip>
             ))}
           </span>
-        ),
+        );
+      },
     },
     {
       key: "size",
       header: t("repo.col.size"),
       numeric: true,
-      cell: ({ sizeBytes }) => format.size(sizeBytes),
+      cell: ({ tag, platform }) => format.size((platform ?? tag).sizeBytes),
     },
     {
       key: "pulls",
       header: t("repo.col.pulls"),
       numeric: true,
-      cell: ({ pullCount }) => pullCount,
+      cell: ({ tag, platform }) => (platform ? null : tag.pullCount),
     },
     {
       key: "security",
       header: t("repo.col.security"),
-      cell: ({ tag, vulns }) =>
-        vulns ? (
-          <SecurityBadges vulns={vulns} href={imageHref(tag)} />
+      cell: ({ tag, platform }) => {
+        const vulns = (platform ?? tag).vulns;
+        return vulns ? (
+          <SecurityBadges vulns={vulns} href={imageHref(tag.tag)} />
         ) : (
           <span className="text-muted-foreground">{NONE}</span>
-        ),
+        );
+      },
     },
     {
       key: "pushed",
       header: t("repo.col.pushed"),
-      cell: ({ pushedAt, pushedBy, approximate }) => (
-        <div className="whitespace-nowrap">
-          <Tooltip content={format.dateTime(new Date(pushedAt))}>
-            {approximate && APPROXIMATE}
-            {format.relative(new Date(pushedAt))}
-          </Tooltip>
-          {pushedBy && (
-            <div className="text-muted-foreground text-xs">
-              {t("repos.by", { user: pushedBy })}
-            </div>
-          )}
-        </div>
-      ),
+      cell: ({ tag, platform }) =>
+        platform ? null : (
+          <div className="whitespace-nowrap">
+            <Tooltip
+              content={
+                tag.approximate
+                  ? t("repo.approxTip")
+                  : format.dateTime(new Date(tag.pushedAt))
+              }
+            >
+              {tag.approximate && APPROXIMATE}
+              {format.relative(new Date(tag.pushedAt))}
+            </Tooltip>
+            {tag.pushedBy && (
+              <div className="text-muted-foreground text-xs">
+                {t("repos.by", { user: tag.pushedBy })}
+              </div>
+            )}
+          </div>
+        ),
     },
     {
       key: "actions",
@@ -124,20 +158,27 @@ export function TagsTable({
       cell: (row) => (
         <span className="inline-flex gap-1">
           <CopyButton
-            value={`docker pull ${host}/${name}:${row.tag}`}
-            label={t("repo.copyPullFor", { tag: row.tag })}
+            value={pullCommand(row)}
+            label={t("repo.copyPullFor", { tag: row.tag.tag })}
+            tip={{
+              idle: t("repo.copyPull"),
+              copied: t("repo.copyTip.copied", { host }),
+            }}
           />
-          {(row.canRemoveTag || row.canDeleteImage) && (
-            <RowMenu
-              label={t("repo.deleteOptions", { tag: row.tag })}
-              onRemoveTag={
-                row.canRemoveTag ? () => onRemoveTag(row) : undefined
-              }
-              onDeleteImage={
-                row.canDeleteImage ? () => onDeleteImage(row) : undefined
-              }
-            />
-          )}
+          {!row.platform &&
+            (row.tag.canRemoveTag || row.tag.canDeleteImage) && (
+              <RowMenu
+                label={t("repo.deleteOptions", { tag: row.tag.tag })}
+                onRemoveTag={
+                  row.tag.canRemoveTag ? () => onRemoveTag(row.tag) : undefined
+                }
+                onDeleteImage={
+                  row.tag.canDeleteImage
+                    ? () => onDeleteImage(row.tag)
+                    : undefined
+                }
+              />
+            )}
         </span>
       ),
     },
@@ -147,9 +188,12 @@ export function TagsTable({
     <Card className="p-0">
       <DataTable
         columns={columns}
-        rows={shown}
-        rowKey={({ tag }) => tag}
-        minWidth={940}
+        rows={rows}
+        rowKey={({ tag, platform }) =>
+          platform ? `${tag.tag}/${platform.digest}` : tag.tag
+        }
+        rowClassName={({ platform }) => cn(platform && "bg-platform-row")}
+        minWidth={980}
         empty={t("repo.noTags")}
       />
     </Card>

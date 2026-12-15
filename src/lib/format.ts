@@ -23,9 +23,10 @@ function dayNumber(date: Date) {
   return Date.parse(CALENDAR_DAY.format(date)) / DAY;
 }
 
+const SHORT_DIGEST = 7;
+
 export function shortDigest(digest: string) {
-  const hex = digest.slice(digest.indexOf(":") + 1);
-  return `sha256:${hex.slice(0, 4)}…${hex.slice(-4)}`;
+  return digest.slice(digest.indexOf(":") + 1).slice(0, SHORT_DIGEST);
 }
 
 export function createFormat(locale: Locale, t: TimeWords, now: Date) {

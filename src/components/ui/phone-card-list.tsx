@@ -10,6 +10,7 @@ type PhoneCardListProps<T> = {
   empty: ReactNode;
   compact?: boolean;
   className?: string;
+  rowClassName?: (row: T) => string | undefined;
 };
 
 export function PhoneCardList<T>({
@@ -19,6 +20,7 @@ export function PhoneCardList<T>({
   empty,
   compact,
   className,
+  rowClassName,
 }: PhoneCardListProps<T>) {
   const shown = columns.filter((column) => !column.hideSm);
   const hasAction = shown.some((column) => column.kind === "act");
@@ -28,7 +30,10 @@ export function PhoneCardList<T>({
       {rows.map((row) => (
         <li
           key={rowKey(row)}
-          className="relative grid grid-cols-2 gap-x-4 gap-y-2.5 border-b px-4 py-3.5 last:border-b-0"
+          className={cn(
+            "relative grid grid-cols-2 gap-x-4 gap-y-2.5 border-b px-4 py-3.5 last:border-b-0",
+            rowClassName?.(row),
+          )}
         >
           {shown.map((column) => (
             <div

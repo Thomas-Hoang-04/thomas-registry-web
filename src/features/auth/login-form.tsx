@@ -24,6 +24,11 @@ const ALERTS = {
   wrong: { tone: "danger", icon: CircleAlert, text: "auth.wrong" },
   tooMany: { tone: "strong", icon: TriangleAlert, text: "auth.tooMany" },
   blocked: { tone: "danger", icon: ShieldAlert, text: "auth.blocked" },
+  systemAccount: {
+    tone: "danger",
+    icon: CircleAlert,
+    text: "auth.systemAccount",
+  },
   signedOut: { tone: "strong", icon: LogOut, text: "error.signedOut" },
   passkeyFailed: {
     tone: "danger",
