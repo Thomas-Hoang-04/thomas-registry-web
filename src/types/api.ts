@@ -73,11 +73,18 @@ export type Vulns = {
   high: number;
 };
 
+export type RepoPlatform = Platform & {
+  digest: string;
+  sizeBytes: number;
+  vulns: Vulns | null;
+  canCheck: boolean;
+};
+
 export type RepoTag = {
   tag: string;
   digest: string;
   kind: "image" | "artifact";
-  platforms: Platform[];
+  platforms: RepoPlatform[];
   sizeBytes: number;
   pullCount: number;
   createdAt: string | null;
@@ -87,6 +94,7 @@ export type RepoTag = {
   vulns: Vulns | null;
   canRemoveTag: boolean;
   canDeleteImage: boolean;
+  canCheck: boolean;
 };
 
 export type RepoDetail = RepoSummary & {

@@ -14,9 +14,11 @@ import type {
   Platform,
   RepoDetail,
   RepoPage,
+  RepoPlatform,
   RepoSummary,
   RepoTag,
   TagsChanged,
+  Vulns,
 } from "@/types/api";
 
 export const FIXTURE_NOW = new Date("2026-10-26T16:30:00+07:00");
@@ -253,7 +255,45 @@ export const olderRepos: RepoSummary[] = [
 const AMD64: Platform = { os: "linux", arch: "amd64", variant: null };
 const ARM64: Platform = { os: "linux", arch: "arm64", variant: "v8" };
 
-const ADMIN_RIGHTS = { canRemoveTag: true, canDeleteImage: true };
+const ADMIN_RIGHTS = {
+  canRemoveTag: true,
+  canDeleteImage: true,
+  canCheck: true,
+};
+
+function onPlatforms(
+  vulns: Vulns,
+  ...platforms: [Platform, string, number][]
+): RepoPlatform[] {
+  return platforms.map(([platform, digest, sizeBytes]) => ({
+    ...platform,
+    digest,
+    sizeBytes,
+    vulns,
+    canCheck: true,
+  }));
+}
+
+const CURRENT = onPlatforms(
+  { status: "done", critical: 1, high: 2 },
+  [AMD64, sha256("a91e", "44c0"), 168 * MB],
+  [ARM64, sha256("7d02", "be31"), 166.9 * MB],
+);
+const DEV = onPlatforms({ status: "none", critical: 0, high: 0 }, [
+  ARM64,
+  sha256("0b6c", "5d18"),
+  171 * MB,
+]);
+const PREVIOUS = onPlatforms(
+  { status: "done", critical: 0, high: 0 },
+  [AMD64, sha256("c2e8", "71a9"), 166 * MB],
+  [ARM64, sha256("5f43", "0d6e"), 165.2 * MB],
+);
+const OLD = onPlatforms({ status: "failed", critical: 0, high: 0 }, [
+  AMD64,
+  sha256("44f0", "e7b2"),
+  158 * MB,
+]);
 
 export const repo: RepoDetail = {
   ...repos.items[0],
@@ -262,7 +302,7 @@ export const repo: RepoDetail = {
       tag: "latest",
       digest: sha256("3f2a", "9c1e"),
       kind: "image",
-      platforms: [AMD64, ARM64],
+      platforms: CURRENT,
       sizeBytes: 168 * MB,
       pullCount: 41,
       createdAt: ago(3 * HOUR + 12 * MINUTE),
@@ -276,7 +316,7 @@ export const repo: RepoDetail = {
       tag: "2.3.0",
       digest: sha256("3f2a", "9c1e"),
       kind: "image",
-      platforms: [AMD64, ARM64],
+      platforms: CURRENT,
       sizeBytes: 168 * MB,
       pullCount: 12,
       createdAt: ago(3 * HOUR + 12 * MINUTE),
@@ -290,7 +330,7 @@ export const repo: RepoDetail = {
       tag: "dev-7f3c2a1",
       digest: sha256("0b6c", "5d18"),
       kind: "image",
-      platforms: [ARM64],
+      platforms: DEV,
       sizeBytes: 171 * MB,
       pullCount: 4,
       createdAt: ago(26 * HOUR + 9 * MINUTE),
@@ -304,7 +344,7 @@ export const repo: RepoDetail = {
       tag: "2.2.1",
       digest: sha256("8d17", "a4c3"),
       kind: "image",
-      platforms: [AMD64, ARM64],
+      platforms: PREVIOUS,
       sizeBytes: 166 * MB,
       pullCount: 37,
       createdAt: ago(6 * DAY + 14 * MINUTE),
@@ -318,7 +358,7 @@ export const repo: RepoDetail = {
       tag: "2.2.0",
       digest: sha256("8d17", "a4c3"),
       kind: "image",
-      platforms: [AMD64, ARM64],
+      platforms: PREVIOUS,
       sizeBytes: 166 * MB,
       pullCount: 19,
       createdAt: ago(6 * DAY + 14 * MINUTE),
@@ -332,7 +372,7 @@ export const repo: RepoDetail = {
       tag: "2.1.4",
       digest: sha256("44f0", "e7b2"),
       kind: "image",
-      platforms: [AMD64],
+      platforms: OLD,
       sizeBytes: 158 * MB,
       pullCount: 14,
       createdAt: ago(60 * DAY + 11 * MINUTE),
@@ -359,6 +399,7 @@ export const signature: RepoTag = {
   approximate: false,
   vulns: null,
   ...ADMIN_RIGHTS,
+  canCheck: false,
 };
 
 const IMAGE_CONFIG: ImageConfig = {
@@ -574,6 +615,11 @@ export const memberRepo: RepoDetail = {
     ...row,
     canRemoveTag: row.pushedBy === member.username,
     canDeleteImage: false,
+    canCheck: false,
+    platforms: row.platforms.map((platform) => ({
+      ...platform,
+      canCheck: false,
+    })),
   })),
 };
 
