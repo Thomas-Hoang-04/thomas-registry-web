@@ -47,6 +47,7 @@ export function Topbar() {
           variant="ghost"
           size="icon"
           aria-label={t("nav.signOut")}
+          data-leaves
           onClick={() => signOut.mutate()}
           className="text-destructive-text hover:text-destructive-text"
         >

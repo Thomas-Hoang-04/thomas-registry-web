@@ -109,6 +109,12 @@ export type Readme = {
   canEdit: boolean;
 };
 
+export type ReadmeImage = {
+  id: string;
+  url: string;
+  sizeBytes: number;
+};
+
 export type ImageConfig = {
   created: string | null;
   entrypoint: string[] | null;

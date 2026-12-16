@@ -1,11 +1,15 @@
 import { isValidElement, type ReactNode } from "react";
-import ReactMarkdown, { type Components } from "react-markdown";
+import ReactMarkdown, {
+  type Components,
+  defaultUrlTransform,
+} from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { cn } from "@/lib/utils";
 
 const TASK_LIST = "contains-task-list";
 const TASK_ITEM = "task-list-item";
 const PLUGINS = [remarkGfm];
+const IMAGE_DATA = "data:image/";
 
 export function textOf(children: ReactNode): string {
   if (typeof children === "string" || typeof children === "number")
@@ -22,6 +26,12 @@ export function slug(text: string) {
     .trim()
     .replace(/[^\p{L}\p{N}\s-]/gu, "")
     .replace(/\s+/g, "-");
+}
+
+export function safeUrl(url: string, key: string) {
+  return key === "src" && url.startsWith(IMAGE_DATA)
+    ? url
+    : defaultUrlTransform(url);
 }
 
 const COMPONENTS: Components = {
@@ -98,7 +108,7 @@ const COMPONENTS: Components = {
   ),
   img: ({ src, alt }) => (
     <img
-      src={src}
+      src={src || undefined}
       alt={alt}
       className="mt-2 mb-3 block max-w-full rounded-md"
     />
@@ -108,7 +118,12 @@ const COMPONENTS: Components = {
 export function Markdown({ children }: { children: string }) {
   return (
     <div className="max-w-190 text-sm leading-[1.6]">
-      <ReactMarkdown remarkPlugins={PLUGINS} components={COMPONENTS} skipHtml>
+      <ReactMarkdown
+        remarkPlugins={PLUGINS}
+        components={COMPONENTS}
+        urlTransform={safeUrl}
+        skipHtml
+      >
         {children}
       </ReactMarkdown>
     </div>

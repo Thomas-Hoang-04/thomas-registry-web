@@ -8,6 +8,7 @@ import {
   overview,
   passkeys,
   readme,
+  readmeImage,
   repo,
   repos,
   tagsChanged,
@@ -23,6 +24,7 @@ const FIXTURES = {
   accounts,
   passkeys,
   readme,
+  "readme-image": readmeImage,
   "tags-changed": tagsChanged,
 };
 const MAPS = new Set(["labels"]);

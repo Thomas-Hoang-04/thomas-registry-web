@@ -21,10 +21,11 @@ export async function api<T = void>(
   path: string,
   { method = "GET", body }: Options = {},
 ): Promise<T> {
+  const json = body !== undefined && !(body instanceof Blob);
   const response = await fetch(path, {
     method,
-    headers: body === undefined ? undefined : { "Content-Type": JSON_TYPE },
-    body: body === undefined ? undefined : JSON.stringify(body),
+    headers: json ? { "Content-Type": JSON_TYPE } : undefined,
+    body: json ? JSON.stringify(body) : body,
   }).catch(() => {
     throw new NetworkError();
   });

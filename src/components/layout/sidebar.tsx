@@ -66,6 +66,7 @@ export function Sidebar() {
         <div className="mt-auto border-sidebar-border border-t pt-3">
           <button
             type="button"
+            data-leaves
             onClick={() => signOut.mutate()}
             className={cn(link, "text-destructive-text")}
           >

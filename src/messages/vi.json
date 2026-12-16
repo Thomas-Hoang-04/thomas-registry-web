@@ -266,7 +266,8 @@
       "preview": "Xem trước"
     },
     "addImage": "Thêm ảnh",
-    "drop": "Thả vào để thêm ảnh",
+    "drop": "Thả ảnh hoặc tệp .md vào đây",
+    "dropReadme": "Thả tệp .md vào đây",
     "uploading": "Đang tải lên {name}…",
     "externalImages": "{count} ảnh liên kết tới trang khác sẽ không hiển thị. Hãy thêm lại bằng nút Thêm ảnh.",
     "unsaved": "Chưa lưu thay đổi",
@@ -278,7 +279,9 @@
       "confirm": "Rời đi"
     },
     "fileTooBig": "Tệp quá lớn. README tối đa 1 MB.",
+    "notMarkdown": "Hãy dùng tệp .md.",
     "text": "Nội dung README",
+    "editor": "Trình soạn README",
     "label": "README"
   },
   "image": {

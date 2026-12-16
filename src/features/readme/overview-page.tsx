@@ -20,7 +20,7 @@ export function OverviewPage({ name }: { name: string }) {
       <StaleAlert stale={repo?.stale} />
       <RepoHeader name={name} summary={repo} />
       <div className="flex flex-wrap items-start gap-5">
-        {readme && <ReadmeCard readme={readme} />}
+        {readme && <ReadmeCard name={name} readme={readme} />}
         {repo && <SummaryCard name={name} repo={repo} />}
       </div>
     </div>

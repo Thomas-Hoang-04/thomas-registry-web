@@ -1,14 +1,17 @@
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { Card } from "@/components/ui/card";
-import { Markdown } from "@/components/ui/markdown";
-import { useFormat } from "@/hooks/use-format";
 import type { Readme } from "@/types/api";
+import { ReadmeEditor } from "./readme-editor";
 import { ReadmeEmpty } from "./readme-empty";
+import { ReadmeView } from "./readme-view";
 
-export function ReadmeCard({ readme }: { readme: Readme }) {
+type ReadmeCardProps = { name: string; readme: Readme };
+
+export function ReadmeCard({ name, readme }: ReadmeCardProps) {
   const t = useTranslations("readme");
-  const format = useFormat();
-  const { markdown, updatedAt, updatedBy } = readme;
+  const [draft, setDraft] = useState<string | null>(null);
+  const { markdown, canEdit } = readme;
 
   return (
     <Card
@@ -16,20 +19,21 @@ export function ReadmeCard({ readme }: { readme: Readme }) {
       aria-label={t("label")}
       className="min-w-0 flex-[3_1_560px]"
     >
-      {markdown === null ? (
-        <ReadmeEmpty />
+      {draft !== null ? (
+        <ReadmeEditor
+          name={name}
+          markdown={markdown ?? ""}
+          draft={draft}
+          onClose={() => setDraft(null)}
+        />
+      ) : markdown === null ? (
+        <ReadmeEmpty canEdit={canEdit} onStart={setDraft} />
       ) : (
-        <>
-          <Markdown>{markdown}</Markdown>
-          {updatedAt && updatedBy && (
-            <p className="mt-4 text-muted-foreground text-xs">
-              {t("updated", {
-                time: format.relative(new Date(updatedAt)),
-                user: updatedBy,
-              })}
-            </p>
-          )}
-        </>
+        <ReadmeView
+          readme={readme}
+          markdown={markdown}
+          onEdit={() => setDraft(markdown)}
+        />
       )}
     </Card>
   );

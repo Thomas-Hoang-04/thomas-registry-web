@@ -20,6 +20,7 @@ export function LanguageButton({ className }: { className?: string }) {
       variant="ghost"
       size="sm"
       aria-label={t("language")}
+      data-leaves
       className={className}
       onClick={() => router.replace(pathname, { locale: OTHER[locale] })}
     >

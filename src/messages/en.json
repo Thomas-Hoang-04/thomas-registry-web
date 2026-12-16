@@ -266,7 +266,8 @@
       "preview": "Preview"
     },
     "addImage": "Add image",
-    "drop": "Drop to add the image",
+    "drop": "Drop an image or a .md file",
+    "dropReadme": "Drop a .md file",
     "uploading": "Uploading {name}…",
     "externalImages": "{count, plural, one {# image links} other {# images link}} to other sites and won't show. Add them with Add image.",
     "unsaved": "Unsaved changes",
@@ -278,7 +279,9 @@
       "confirm": "Leave"
     },
     "fileTooBig": "That file is too big. A README can be up to 1 MB.",
+    "notMarkdown": "Use a .md file.",
     "text": "README text",
+    "editor": "README editor",
     "label": "README"
   },
   "image": {

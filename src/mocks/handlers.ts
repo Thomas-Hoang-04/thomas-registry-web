@@ -21,6 +21,7 @@ import {
   passkeyAdded,
   passkeys,
   readme,
+  readmeImage,
   readmeImageSvg,
   repo,
   repos,
@@ -53,6 +54,10 @@ const SYSTEM_USER = "hub-bot";
 const README_PATH = "/api/readme/";
 const README_IMAGES_PATH = "/api/readme-images/";
 const NO_README_USER = "noreadme";
+const FULL_USER = "full";
+const UPLOAD_MS = 1_500;
+const IMAGE_TYPES = ["image/png", "image/jpeg", "image/gif", "image/webp"];
+const IMAGE_MAX_BYTES = 2_000_000;
 
 const GC_BY_USER: Record<string, Overview["gc"]> = {
   [DRY_RUN_USER]: gcDryRun,
@@ -103,6 +108,10 @@ function systemAccount() {
     },
     { status: 403 },
   );
+}
+
+function refused(status: number, code: string, message: string) {
+  return HttpResponse.json({ code, message }, { status });
 }
 
 function wrong() {
@@ -178,6 +187,19 @@ export const handlers = [
     if (user === member.username) return HttpResponse.json(memberNoReadme);
     if (user === NO_README_USER) return HttpResponse.json(noReadme);
     return HttpResponse.json(readme);
+  }),
+  http.put(`${README_PATH}*`, () => new HttpResponse(null, { status: 204 })),
+  http.delete(`${README_PATH}*`, () => new HttpResponse(null, { status: 204 })),
+  http.post(`${README_IMAGES_PATH}*`, async ({ request, cookies }) => {
+    const { type, size } = await request.blob();
+    await delay(UPLOAD_MS);
+    if (!IMAGE_TYPES.includes(type))
+      return refused(400, "image_type", "Use a PNG, JPEG, GIF or WebP image");
+    if (size > IMAGE_MAX_BYTES)
+      return refused(400, "image_too_large", "An image can be up to 2 MB");
+    if (cookies[SESSION_COOKIE] === FULL_USER)
+      return refused(409, "image_quota", "This repository's images are full");
+    return HttpResponse.json(readmeImage, { status: 201 });
   }),
   http.get(
     `${README_IMAGES_PATH}*`,

@@ -39,6 +39,16 @@ test("a write sends JSON, and 204 returns nothing", async () => {
   });
 });
 
+test("a file is sent as it is, with its own type", async () => {
+  const fetch = answer('{"id":"7c1e"}', 201, JSON_HEADERS);
+  const body = new File(["png"], "flow.png", { type: "image/png" });
+  await api("/api/readme-images/team/tool", { method: "POST", body });
+  expect(fetch).toHaveBeenCalledWith("/api/readme-images/team/tool", {
+    method: "POST",
+    body,
+  });
+});
+
 test("an API error carries its status, code and message", async () => {
   answer(
     '{"code":"wrong_credentials","message":"Wrong username or password"}',

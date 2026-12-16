@@ -13,6 +13,7 @@ import type {
   PasskeyAdded,
   Platform,
   Readme,
+  ReadmeImage,
   RepoDetail,
   RepoPage,
   RepoPlatform,
@@ -688,3 +689,9 @@ export const readmeImageSvg = [
   '<path d="M190 100h55M395 100h55" stroke="#526075" stroke-width="3"/>',
   "</svg>",
 ].join("");
+
+export const readmeImage: ReadmeImage = {
+  id: README_IMAGE.slice(README_IMAGE.lastIndexOf("/") + 1),
+  url: README_IMAGE,
+  sizeBytes: 48_213,
+};
