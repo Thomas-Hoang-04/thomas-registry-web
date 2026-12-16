@@ -102,6 +102,13 @@ export type RepoDetail = RepoSummary & {
   stale: boolean;
 };
 
+export type Readme = {
+  markdown: string | null;
+  updatedBy: string | null;
+  updatedAt: string | null;
+  canEdit: boolean;
+};
+
 export type ImageConfig = {
   created: string | null;
   entrypoint: string[] | null;

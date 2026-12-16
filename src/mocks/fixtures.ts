@@ -12,6 +12,7 @@ import type {
   Passkey,
   PasskeyAdded,
   Platform,
+  Readme,
   RepoDetail,
   RepoPage,
   RepoPlatform,
@@ -631,3 +632,59 @@ export const tagsChanged: TagsChanged = {
   message: "The tags on this image changed",
   tags: ["latest", "2.3.0", "stable"],
 };
+
+export const README_IMAGE =
+  "/api/readme-images/7c1e0b9a4f2d4e61a0c3b8d5e9f1a270";
+
+export const readme: Readme = {
+  markdown: [
+    "# notiguide/backend",
+    "",
+    "The API behind Notiguide: notification rules, delivery and the admin endpoints. Built for `linux/amd64` and `linux/arm64` (Jetson Orin).",
+    "",
+    "## Run it",
+    "",
+    "```",
+    "docker run -d -p 8080:8080 \\",
+    "  -e DATABASE_URL=postgres://… \\",
+    "  registry.tom-box.stream/notiguide/backend:2.3.0",
+    "```",
+    "",
+    "## Tags",
+    "",
+    "| Tag | Meaning |",
+    "| --- | --- |",
+    "| `latest` | The newest release |",
+    "| `2.x.y` | Releases, never overwritten |",
+    "| `dev-*` | Builds from `main`, for testing |",
+    "",
+    `![How a notification flows: rule, queue, delivery](${README_IMAGE})`,
+    "",
+    "## Before you deploy",
+    "",
+    "- [x] Run the migrations",
+    "- [ ] Set `SMTP_HOST`",
+  ].join("\n"),
+  updatedBy: "thomas",
+  updatedAt: ago(2 * DAY),
+  canEdit: true,
+};
+
+export const noReadme: Readme = {
+  markdown: null,
+  updatedBy: null,
+  updatedAt: null,
+  canEdit: true,
+};
+
+export const memberNoReadme: Readme = { ...noReadme, canEdit: false };
+
+export const readmeImageSvg = [
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200">',
+  '<rect width="640" height="200" rx="12" fill="#e1edf1"/>',
+  '<rect x="40" y="60" width="150" height="80" rx="10" fill="#00b8db"/>',
+  '<rect x="245" y="60" width="150" height="80" rx="10" fill="#6d28d9" fill-opacity="0.7"/>',
+  '<rect x="450" y="60" width="150" height="80" rx="10" fill="#047857" fill-opacity="0.7"/>',
+  '<path d="M190 100h55M395 100h55" stroke="#526075" stroke-width="3"/>',
+  "</svg>",
+].join("");

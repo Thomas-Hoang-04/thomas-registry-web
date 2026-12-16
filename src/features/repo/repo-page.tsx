@@ -6,6 +6,7 @@ import { StaleAlert } from "@/components/layout/stale-alert";
 import { useMe } from "@/features/auth/queries";
 import { isNotFound } from "@/lib/not-found";
 import { DeleteImageDialog } from "./delete-image-dialog";
+import { PullBox } from "./pull-box";
 import { useRepo } from "./queries";
 import { RemoveTagDialog } from "./remove-tag-dialog";
 import { RepoHeader } from "./repo-header";
@@ -50,7 +51,17 @@ export function RepoPage({ name }: { name: string }) {
   return (
     <div className="flex flex-col gap-5 max-md:gap-4">
       <StaleAlert stale={data?.stale} />
-      <RepoHeader name={name} summary={data} />
+      <RepoHeader
+        name={name}
+        summary={data}
+        aside={
+          <PullBox
+            name={name}
+            repo={data}
+            lineClassName="-mt-2.5 basis-full text-right text-muted-foreground text-xs"
+          />
+        }
+      />
       {data && me && (
         <>
           <TagsToolbar

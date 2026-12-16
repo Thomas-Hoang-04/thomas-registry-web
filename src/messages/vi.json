@@ -252,7 +252,8 @@
     "updated": "Cập nhật {time} bởi {user}",
     "summary": {
       "lastPush": "Lần đẩy gần nhất",
-      "lastPushValue": "{when} bởi {user}"
+      "lastPushValue": "{when} bởi {user}",
+      "label": "Tóm tắt"
     },
     "empty": {
       "title": "Chưa có README",
@@ -277,7 +278,8 @@
       "confirm": "Rời đi"
     },
     "fileTooBig": "Tệp quá lớn. README tối đa 1 MB.",
-    "text": "Nội dung README"
+    "text": "Nội dung README",
+    "label": "README"
   },
   "image": {
     "alsoTagged": "còn có tag",

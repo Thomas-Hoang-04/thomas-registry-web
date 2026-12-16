@@ -1,31 +1,27 @@
-import { Activity, RotateCcwClock, Tag } from "lucide-react";
+import { Activity, FileText, RotateCcwClock, Tag } from "lucide-react";
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 import { Breadcrumb } from "@/components/layout/breadcrumb";
-import { CommandBox } from "@/components/ui/command-box";
 import { type NavTab, SegmentedNav } from "@/components/ui/segmented-nav";
 import { useMe } from "@/features/auth/queries";
 import { useFormat } from "@/hooks/use-format";
-import type { RepoDetail } from "@/types/api";
-import { usePullContext } from "./use-pull-context";
-
-const LATEST = "latest";
+import type { RepoSummary } from "@/types/api";
 
 type RepoHeaderProps = {
   name: string;
-  summary: RepoDetail | undefined;
+  summary: RepoSummary | undefined;
+  aside?: ReactNode;
 };
 
-export function RepoHeader({ name, summary }: RepoHeaderProps) {
+export function RepoHeader({ name, summary, aside }: RepoHeaderProps) {
   const t = useTranslations();
   const format = useFormat();
   const { data: me } = useMe();
-  const context = usePullContext();
   const base = `/r/${name}`;
-  const latest = summary?.tags.find(({ tag }) => tag === LATEST);
-  const line = latest && context(latest.platforms);
 
   const tabs: NavTab[] = [
-    { href: base, label: t("repo.tab.tags"), icon: Tag },
+    { href: base, label: t("repo.tab.overview"), icon: FileText },
+    { href: `${base}/-/tags`, label: t("repo.tab.tags"), icon: Tag },
     {
       href: `${base}/-/activity`,
       label: t("repo.tab.activity"),
@@ -59,17 +55,7 @@ export function RepoHeader({ name, summary }: RepoHeaderProps) {
             </p>
           )}
         </div>
-        {me && (
-          <CommandBox
-            value={`docker pull ${me.registryHost}/${name}`}
-            copyLabel={t("repo.copyPull")}
-          />
-        )}
-        {line && (
-          <p className="-mt-2.5 basis-full text-right text-muted-foreground text-xs">
-            {line}
-          </p>
-        )}
+        {aside}
       </div>
       <SegmentedNav label={t("repo.sections")} tabs={tabs} />
     </>

@@ -252,7 +252,8 @@
     "updated": "Updated {time} by {user}",
     "summary": {
       "lastPush": "Last push",
-      "lastPushValue": "{when} by {user}"
+      "lastPushValue": "{when} by {user}",
+      "label": "Summary"
     },
     "empty": {
       "title": "No README yet",
@@ -277,7 +278,8 @@
       "confirm": "Leave"
     },
     "fileTooBig": "That file is too big. A README can be up to 1 MB.",
-    "text": "README text"
+    "text": "README text",
+    "label": "README"
   },
   "image": {
     "alsoTagged": "also tagged",

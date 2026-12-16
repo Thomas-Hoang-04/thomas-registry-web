@@ -11,13 +11,17 @@ import {
   image,
   me,
   member,
+  memberNoReadme,
   memberPasskeys,
   memberRepo,
   NEW_PASSWORD,
+  noReadme,
   olderRepos,
   overview,
   passkeyAdded,
   passkeys,
+  readme,
+  readmeImageSvg,
   repo,
   repos,
   requestOptions,
@@ -46,6 +50,9 @@ const CHANGED_USER = "changed";
 const NEW_TAG = "stable";
 const TAGS_PATH = "/api/tags/";
 const SYSTEM_USER = "hub-bot";
+const README_PATH = "/api/readme/";
+const README_IMAGES_PATH = "/api/readme-images/";
+const NO_README_USER = "noreadme";
 
 const GC_BY_USER: Record<string, Overview["gc"]> = {
   [DRY_RUN_USER]: gcDryRun,
@@ -164,6 +171,21 @@ export const handlers = [
       stale: user === OFFLINE_USER,
     });
   }),
+  http.get(`${README_PATH}*`, ({ request, cookies }) => {
+    const name = new URL(request.url).pathname.slice(README_PATH.length);
+    if (name !== repo.name) return notFound();
+    const user = cookies[SESSION_COOKIE];
+    if (user === member.username) return HttpResponse.json(memberNoReadme);
+    if (user === NO_README_USER) return HttpResponse.json(noReadme);
+    return HttpResponse.json(readme);
+  }),
+  http.get(
+    `${README_IMAGES_PATH}*`,
+    () =>
+      new HttpResponse(readmeImageSvg, {
+        headers: { "Content-Type": "image/svg+xml" },
+      }),
+  ),
   http.get(`${IMAGE_PATH}*`, ({ request, cookies }) => {
     const url = new URL(request.url);
     const name = url.pathname.slice(IMAGE_PATH.length);

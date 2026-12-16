@@ -30,7 +30,7 @@ export function ImagePage({ name, tag }: { name: string; tag: string }) {
       <Breadcrumb
         trail={[
           { label: t("repositories"), href: "/repos" },
-          { label: name, href: `/r/${name}` },
+          { label: name, href: `/r/${name}/-/tags` },
         ]}
         current={tag}
       />
