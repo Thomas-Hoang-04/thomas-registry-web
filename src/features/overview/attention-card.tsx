@@ -11,12 +11,18 @@ export function AttentionCard({ images }: { images: Images }) {
   const t = useTranslations();
 
   return (
-    <Card>
+    <Card className="flex flex-1 flex-col">
       <h2 className="flex items-center gap-2 font-semibold text-sm">
         <ShieldAlert aria-hidden className="size-4 text-destructive-text" />
         {t("overview.attention.label")}
       </h2>
-      <p className="mt-0.5 mb-3 text-muted-foreground text-xs">
+      <p
+        className={
+          images.length === 0
+            ? "m-auto py-6 text-center text-[13px] text-muted-foreground"
+            : "mt-0.5 mb-3 text-muted-foreground text-xs"
+        }
+      >
         {t("overview.attention.text", { count: images.length })}
       </p>
       <ul className="flex flex-col gap-2.5">
