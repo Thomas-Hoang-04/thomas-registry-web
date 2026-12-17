@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Breadcrumb } from "@/components/layout/breadcrumb";
 import { StaleAlert } from "@/components/layout/stale-alert";
+import { TagActivity } from "@/features/activity/tag-activity";
 import { isNotFound } from "@/lib/not-found";
 import { BuildSteps } from "./build-steps";
 import { DetailsCard } from "./details-card";
@@ -47,6 +48,7 @@ export function ImagePage({ name, tag }: { name: string; tag: string }) {
             <DetailsCard config={platform.config} />
             <PlatformCard platform={platform} />
           </div>
+          <TagActivity name={name} tag={tag} />
           <BuildSteps layers={platform.layers} />
         </>
       )}

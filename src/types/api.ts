@@ -154,6 +154,29 @@ export type ImageDetail = {
   stale: boolean;
 };
 
+export type ActivityClient =
+  | { type: "tool"; label: string }
+  | { type: "hub" }
+  | { type: "rule"; rule: "general" | "custom" };
+
+export type ActivityRow = {
+  id: number;
+  at: string;
+  action: "push" | "pull" | "delete" | "cleanup";
+  repo: string;
+  tag: string | null;
+  digest: string | null;
+  actor: string | null;
+  client: ActivityClient | null;
+  tagExists: boolean;
+  unexpected: "address" | "client" | "request" | "timing" | null;
+};
+
+export type ActivityFeed = {
+  items: ActivityRow[];
+  next: string | null;
+};
+
 export type Account = {
   username: string;
   role: "admin" | "member" | "system";

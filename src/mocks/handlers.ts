@@ -1,8 +1,9 @@
 import { delay, HttpResponse, http } from "msw";
 import type { LoginRequest } from "@/features/auth/api";
-import type { Account, Overview, RepoSummary } from "@/types/api";
+import type { Account, ActivityRow, Overview, RepoSummary } from "@/types/api";
 import {
   accounts,
+  activity,
   creationOptions,
   gcDryRun,
   gcFailed,
@@ -50,6 +51,7 @@ const GC_FAILED_USER = "gcfailed";
 const CHANGED_USER = "changed";
 const NEW_TAG = "stable";
 const TAGS_PATH = "/api/tags/";
+const ACTIVITY_PAGE = 11;
 const SYSTEM_USER = "hub-bot";
 const README_PATH = "/api/readme/";
 const README_IMAGES_PATH = "/api/readme-images/";
@@ -112,6 +114,10 @@ function systemAccount() {
 
 function refused(status: number, code: string, message: string) {
   return HttpResponse.json({ code, message }, { status });
+}
+
+function hidePuller({ action, actor }: ActivityRow) {
+  return action === "pull" ? null : actor;
 }
 
 function wrong() {
@@ -212,10 +218,35 @@ export const handlers = [
     const url = new URL(request.url);
     const name = url.pathname.slice(IMAGE_PATH.length);
     const { ref } = Object.fromEntries(url.searchParams);
-    if (name !== repo.name || !image.tags.includes(ref)) return notFound();
+    if (name !== repo.name || ![image.digest, ...image.tags].includes(ref))
+      return notFound();
     return HttpResponse.json({
       ...image,
       stale: cookies[SESSION_COOKIE] === OFFLINE_USER,
+    });
+  }),
+  http.get("/api/activity", ({ request, cookies }) => {
+    const query = Object.fromEntries(new URL(request.url).searchParams);
+    const user = cookies[SESSION_COOKIE];
+    const start = Number(query.before ?? 0);
+    const end = start + ACTIVITY_PAGE;
+    const rows = activity.items.filter(
+      ({ repo: name, tag, digest, action }) =>
+        user !== EMPTY_USER &&
+        name.includes(query.q.toLowerCase()) &&
+        (!query.repo || name === query.repo) &&
+        (!query.tag || (tag ? tag === query.tag : digest === image.digest)) &&
+        (!query.action || action === query.action),
+    );
+    return HttpResponse.json({
+      items: rows
+        .slice(start, end)
+        .map((row) =>
+          user === member.username
+            ? { ...row, actor: hidePuller(row), unexpected: null }
+            : row,
+        ),
+      next: end < rows.length ? String(end) : null,
     });
   }),
   http.get(ACCOUNTS_PATH, async ({ cookies }) => {

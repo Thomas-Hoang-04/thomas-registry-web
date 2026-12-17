@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 import {
   accounts,
+  activity,
   health,
   image,
   me,
@@ -22,6 +23,7 @@ const FIXTURES = {
   repo,
   image,
   accounts,
+  activity,
   passkeys,
   readme,
   "readme-image": readmeImage,

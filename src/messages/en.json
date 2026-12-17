@@ -174,7 +174,7 @@
     "platforms": "{count, plural, one {# platform} other {# platforms}}",
     "approxTip": "First seen by the hub. Pushed before the hub could record it.",
     "copyTip": {
-      "single": "Runs on {platform} only",
+      "single": "Runs on {arch, select, amd64 {Intel/AMD platform} arm64 {ARM platforms (Apple Silicon, Qualcomm Snapdragon X, NVIDIA RTX Spark, etc.)} other {{platform}}} only",
       "multi": "Docker picks the platform for your machine",
       "copied": "Copied. Run docker login {host} once first"
     },
@@ -366,13 +366,13 @@
       "time": "Time",
       "action": "Action",
       "image": "Image",
-      "by": "By",
+      "by": "Executor",
       "tool": "Tool"
     },
     "tool": {
       "hub": "Thomas' Hub",
-      "general": "General rule",
-      "custom": "Custom rule"
+      "general": "General cleanup",
+      "custom": "Custom cleanup"
     },
     "pushed": "Pushed",
     "pulled": "Pulled",
@@ -387,7 +387,7 @@
       "request": "A request the hub never makes",
       "timing": "No security check was running"
     },
-    "auto": "Automatic",
+    "auto": "System",
     "empty": "No activity yet",
     "noMatch": "Nothing matches these filters",
     "showActions": "Show actions"

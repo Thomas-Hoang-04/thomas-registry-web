@@ -4,6 +4,9 @@ import type {
 } from "@simplewebauthn/browser";
 import type {
   Account,
+  ActivityClient,
+  ActivityFeed,
+  ActivityRow,
   Health,
   ImageConfig,
   ImageDetail,
@@ -694,4 +697,121 @@ export const readmeImage: ReadmeImage = {
   id: README_IMAGE.slice(README_IMAGE.lastIndexOf("/") + 1),
   url: README_IMAGE,
   sizeBytes: 48_213,
+};
+
+const BUILDX = "buildx 0.19 · linux/amd64";
+const DOCKER = "docker 27.3 · linux/arm64";
+const HUB: ActivityClient = { type: "hub" };
+const GENERAL: ActivityClient = { type: "rule", rule: "general" };
+const CUSTOM: ActivityClient = { type: "rule", rule: "custom" };
+const GONE = { tagExists: false };
+
+function event(
+  age: number,
+  action: ActivityRow["action"],
+  ref: string,
+  actor: string,
+  client: string | ActivityClient,
+  more: Partial<ActivityRow> = {},
+): ActivityRow {
+  const [name, tag = null] = ref.split(":");
+  return {
+    id: -age,
+    at: ago(age),
+    action,
+    repo: name,
+    tag,
+    digest: image.digest,
+    actor,
+    client:
+      typeof client === "string" ? { type: "tool", label: client } : client,
+    tagExists: true,
+    unexpected: null,
+    ...more,
+  };
+}
+
+export const activity: ActivityFeed = {
+  items: [
+    event(3 * MINUTE, "pull", "notiguide/backend:latest", "lan", DOCKER),
+    event(
+      42 * MINUTE,
+      "pull",
+      "hub/web",
+      "thomas",
+      "docker compose 2.31 · linux/arm64",
+      { digest: sha256("6e1b", "f27a") },
+    ),
+    event(
+      HOUR,
+      "pull",
+      "notiguide/backend:2.3.0",
+      "hub-bot",
+      "docker 27.3 · linux/amd64",
+      { unexpected: "address" },
+    ),
+    event(
+      2 * HOUR,
+      "push",
+      "notiguide/backend:dev-7f3c2a1",
+      "ci-bot",
+      "buildx 0.19 · linux/arm64",
+    ),
+    event(3 * HOUR, "push", "notiguide/backend:latest", "thomas", BUILDX),
+    event(
+      3 * HOUR + MINUTE,
+      "push",
+      "notiguide/backend:2.3.0",
+      "thomas",
+      BUILDX,
+    ),
+    event(
+      5 * HOUR,
+      "pull",
+      "jetson/edge-agent:0.6.1",
+      "lan",
+      "containerd 1.7 · linux/arm64",
+    ),
+    event(25 * HOUR, "delete", "notiguide/backend:2.0.3", "thomas", HUB, GONE),
+    event(26 * HOUR, "push", "notiguide/backend:dev-7f3c2a1", "thomas", BUILDX),
+    event(
+      27 * HOUR,
+      "cleanup",
+      "notiguide/backend:dev-1a9e0c4",
+      "retention",
+      GENERAL,
+      GONE,
+    ),
+    event(
+      2 * DAY,
+      "cleanup",
+      "jetson/edge-agent:0.4.9",
+      "retention",
+      CUSTOM,
+      GONE,
+    ),
+    event(2 * DAY + HOUR, "push", "notiguide/client-web:0.9.4", "minh", DOCKER),
+    event(
+      2 * DAY + 2 * HOUR,
+      "pull",
+      "notiguide/backend:2.2.1",
+      "minh",
+      DOCKER,
+    ),
+    event(4 * DAY, "push", "hub/api:1.0.0", "thomas", BUILDX),
+    event(
+      4 * DAY + HOUR,
+      "pull",
+      "notiguide/backend",
+      "lan",
+      "containerd 1.7 · linux/arm64",
+    ),
+    event(5 * DAY, "delete", "notiguide/backend", "thomas", HUB, {
+      ...GONE,
+      digest: sha256("b04d", "92fe"),
+    }),
+    event(6 * DAY, "push", "notiguide/backend:2.2.1", "thomas", BUILDX),
+    event(21 * DAY, "push", "notiguide/backend:2.2.0", "minh", DOCKER),
+  ],
+  next: null,
 };

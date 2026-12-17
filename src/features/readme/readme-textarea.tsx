@@ -29,7 +29,7 @@ export function ReadmeTextarea({
 
   function take(files: File[]) {
     const markdown = files.find(isMarkdown);
-    if (markdown) read(markdown);
+    if (markdown) void read(markdown);
     else if (ref.current) onImages(ref.current, files);
   }
 

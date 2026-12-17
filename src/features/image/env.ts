@@ -1,5 +1,6 @@
+import { MASK } from "@/lib/format";
+
 const SECRET = /(PASS|SECRET|TOKEN|KEY|CREDENTIAL|AUTH|PRIVATE|CERT)/i;
-const MASK = "••••••••";
 
 function nameOf(line: string) {
   return line.slice(0, line.indexOf("="));

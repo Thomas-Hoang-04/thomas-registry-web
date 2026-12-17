@@ -3,6 +3,10 @@ import type { Column } from "@/components/ui/data-table";
 import { emptyText } from "@/components/ui/empty-row";
 import { cn } from "@/lib/utils";
 
+function isPinned({ kind }: { kind?: string }) {
+  return kind === "act" || kind === "pin";
+}
+
 type PhoneCardListProps<T> = {
   columns: Column<T>[];
   rows: T[];
@@ -23,7 +27,7 @@ export function PhoneCardList<T>({
   rowClassName,
 }: PhoneCardListProps<T>) {
   const shown = columns.filter((column) => !column.hideSm);
-  const hasAction = shown.some((column) => column.kind === "act");
+  const hasAction = shown.some(isPinned);
 
   return (
     <ul className={cn("m-0 list-none p-0 text-sm", className)}>
@@ -44,10 +48,10 @@ export function PhoneCardList<T>({
                 column.kind === "main" && "order-first col-span-full",
                 column.kind === "main" && hasAction && "pr-24",
                 column.kind === "wide" && "col-span-full",
-                column.kind === "act" && "absolute top-3 right-3",
+                isPinned(column) && "absolute top-3 right-3",
               )}
             >
-              {column.kind !== "main" && column.kind !== "act" && (
+              {column.kind !== "main" && !isPinned(column) && (
                 <span className="mb-0.5 block font-normal font-sans text-muted-foreground text-xs">
                   {column.header}
                 </span>

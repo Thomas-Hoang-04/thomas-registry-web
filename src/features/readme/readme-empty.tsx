@@ -20,7 +20,7 @@ export function ReadmeEmpty({ canEdit, onStart }: ReadmeEmptyProps) {
 
   function take(files: File[]) {
     const markdown = files.find(isMarkdown);
-    if (markdown) read(markdown);
+    if (markdown) void read(markdown);
     else toast.error(t("notMarkdown"));
   }
 

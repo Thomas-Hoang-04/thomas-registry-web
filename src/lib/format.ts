@@ -1,6 +1,7 @@
 import { createFormatter, type Locale } from "next-intl";
 
 export const TIME_ZONE = "Asia/Ho_Chi_Minh";
+export const MASK = "••••••••";
 
 const INTL_LOCALE = { en: "en-GB", vi: "vi" };
 const MINUTE = 60_000;

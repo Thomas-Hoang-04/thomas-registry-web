@@ -7,7 +7,7 @@ export type Column<T> = {
   key: string;
   header: string;
   cell: (row: T) => ReactNode;
-  kind?: "main" | "act" | "wide";
+  kind?: "main" | "act" | "pin" | "wide";
   numeric?: boolean;
   inset?: boolean;
   nowrap?: boolean;

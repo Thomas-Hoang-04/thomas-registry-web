@@ -174,7 +174,7 @@
     "platforms": "{count} nền tảng",
     "approxTip": "Thời điểm hub thấy lần đầu. Tag được đẩy lên trước khi hub kịp ghi nhận.",
     "copyTip": {
-      "single": "Chỉ chạy trên {platform}",
+      "single": "Chỉ chạy trên {arch, select, amd64 {nền tảng Intel/AMD} arm64 {nền tảng ARM (Apple Silicon, Qualcomm Snapdragon X, NVIDIA RTX Spark, v.v.)} other {{platform}}}",
       "multi": "Docker tự chọn nền tảng phù hợp với máy của bạn",
       "copied": "Đã sao chép. Nhớ chạy docker login {host} một lần trước"
     },
@@ -371,8 +371,8 @@
     },
     "tool": {
       "hub": "Thomas' Hub",
-      "general": "Quy tắc chung",
-      "custom": "Quy tắc riêng"
+      "general": "Dọn tag chung",
+      "custom": "Dọn tag riêng"
     },
     "pushed": "Đẩy lên",
     "pulled": "Tải về",
@@ -387,7 +387,7 @@
       "request": "Yêu cầu mà hub không bao giờ gửi",
       "timing": "Không có lượt kiểm tra bảo mật nào đang chạy"
     },
-    "auto": "Tự động",
+    "auto": "Hệ thống",
     "empty": "Chưa có hoạt động nào",
     "noMatch": "Không có hoạt động nào khớp bộ lọc",
     "showActions": "Hiển thị thao tác"

@@ -8,6 +8,10 @@ export function usePullContext() {
   return (platforms: Platform[]) => {
     if (platforms.length === 0) return null;
     if (platforms.length > 1) return t("multi");
-    return t("single", { platform: platformLabel(platforms[0]) });
+    const [platform] = platforms;
+    return t("single", {
+      arch: platform.arch,
+      platform: platformLabel(platform),
+    });
   };
 }

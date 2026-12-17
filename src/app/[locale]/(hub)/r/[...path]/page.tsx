@@ -1,10 +1,14 @@
 import { notFound } from "next/navigation";
+import { RepoActivityPage } from "@/features/activity/repo-activity-page";
+import { ImageByDigest } from "@/features/image/image-by-digest";
 import { ImagePage } from "@/features/image/image-page";
 import { OverviewPage } from "@/features/readme/overview-page";
 import { splitRepoPath } from "@/features/repo/path";
 import { RepoPage } from "@/features/repo/repo-page";
 
 const TAGS_SECTION = "tags";
+const IMAGES_SECTION = "images";
+const ACTIVITY_SECTION = "activity";
 
 export default async function Repository({
   params,
@@ -16,5 +20,9 @@ export default async function Repository({
   if (kind === TAGS_SECTION && !ref) return <RepoPage name={name} />;
   if (kind === TAGS_SECTION && rest.length === 0)
     return <ImagePage name={name} tag={ref} />;
+  if (kind === IMAGES_SECTION && ref && rest.length === 0)
+    return <ImageByDigest name={name} digest={decodeURIComponent(ref)} />;
+  if (kind === ACTIVITY_SECTION && !ref)
+    return <RepoActivityPage name={name} />;
   notFound();
 }

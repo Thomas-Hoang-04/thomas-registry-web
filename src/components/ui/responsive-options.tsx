@@ -1,8 +1,10 @@
+import { Select } from "@base-ui/react/select";
 import { ChevronDown } from "lucide-react";
 import {
   SegmentedControl,
   type SegmentedItem,
 } from "@/components/ui/segmented-control";
+import { SelectList } from "@/components/ui/select-list";
 
 type ResponsiveOptionsProps<T extends string> = {
   label: string;
@@ -29,30 +31,24 @@ export function ResponsiveOptions<T extends string>({
         items={options}
         className="hidden md:inline-flex"
       />
-      <label className="relative flex h-9 w-full items-center gap-2 rounded-lg border border-input bg-surface pl-3 text-foreground text-sm focus-within:outline-3 focus-within:outline-ring focus-within:outline-offset-1 md:hidden">
-        <span className="whitespace-nowrap text-[13px] text-muted-foreground">
-          {label}
-        </span>
-        <select
-          value={value}
-          onChange={(e) => onValueChange(e.target.value as T)}
-          className="h-8.5 min-w-0 flex-1 appearance-none border-0 bg-transparent pr-8 font-semibold text-foreground text-sm outline-none"
+      <Select.Root
+        items={options}
+        value={value}
+        onValueChange={(next) => onValueChange(next as T)}
+      >
+        <Select.Trigger
+          aria-label={label}
+          className="flex h-9 w-full cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg border border-input bg-surface pr-2 pl-3 text-foreground text-sm outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-1 md:hidden"
         >
-          {options.map((option) => (
-            <option
-              key={option.value}
-              value={option.value}
-              className="bg-surface text-foreground"
-            >
-              {option.label}
-            </option>
-          ))}
-        </select>
-        <ChevronDown
-          aria-hidden
-          className="pointer-events-none absolute right-2 size-4 text-muted-foreground"
-        />
-      </label>
+          <span className="text-[13px] text-muted-foreground">{label}</span>
+          <Select.Value className="truncate font-semibold" />
+          <ChevronDown
+            aria-hidden
+            className="ml-auto size-4 shrink-0 text-muted-foreground"
+          />
+        </Select.Trigger>
+        <SelectList options={options} />
+      </Select.Root>
     </>
   );
 }
