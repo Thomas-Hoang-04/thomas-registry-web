@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    .f-top { fill: #53eafd; }
+    .f-front { fill: #008eb3; }
+    .f-side { fill: #00b8db; }
+    .ink { stroke: #053345; }
+    @media (prefers-color-scheme: dark) {
+      .f-top { fill: #7ef2ff; }
+      .f-front { fill: #009bc2; }
+      .f-side { fill: #00d3f2; }
+      .ink { stroke: #04232c; }
+    }
+  </style>
+  <defs>
+    <clipPath id="c">
+      <path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z"/>
+    </clipPath>
+  </defs>
+  <g transform="translate(0.16 0.16) scale(1.32)">
+    <g clip-path="url(#c)">
+      <polygon class="f-top" fill="#53eafd" points="0,7.8 0,0 24,0 24,5.88 10,14"/>
+      <polygon class="f-front" fill="#008eb3" points="0,7.8 10,14 10,24 0,24"/>
+      <polygon class="f-side" fill="#00b8db" points="10,14 24,5.88 24,24 10,24"/>
+    </g>
+    <path class="ink" stroke="#053345" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z"/>
+    <g class="ink" stroke="#053345" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 21.9V14L2.1 9.1"/>
+      <path d="M10 14l11.9-6.9"/>
+      <path d="M14 19.8v-8.1"/>
+      <path d="M18 17.5V9.4"/>
+    </g>
+  </g>
+</svg>
