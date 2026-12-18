@@ -3,6 +3,8 @@ export type Me = {
   admin: boolean;
   passkeyCount: number;
   registryHost: string;
+  mfaSetupRequired: boolean;
+  twoStep: boolean;
 };
 
 export type Health = {

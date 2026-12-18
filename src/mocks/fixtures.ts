@@ -48,6 +48,8 @@ export const me: Me = {
   admin: true,
   passkeyCount: 3,
   registryHost: "registry.tom-box.stream",
+  mfaSetupRequired: false,
+  twoStep: true,
 };
 
 export const member: Me = {
@@ -55,6 +57,8 @@ export const member: Me = {
   admin: false,
   passkeyCount: 1,
   registryHost: "registry.tom-box.stream",
+  mfaSetupRequired: false,
+  twoStep: false,
 };
 
 export const health: Health = {
