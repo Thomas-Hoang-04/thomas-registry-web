@@ -179,9 +179,19 @@ export type ActivityFeed = {
   next: string | null;
 };
 
+export type Scope = {
+  pattern: string;
+  access: "pull" | "push";
+};
+
 export type Account = {
   username: string;
   role: "admin" | "member" | "system";
+  twoStep: "on" | "off" | "required" | null;
+  description: string | null;
+  scopes: Scope[] | null;
+  lastUsedAt: string | null;
+  createdBy: string | null;
   passkeyCount: number;
   imageCount: number;
   lastSignInAt: string | null;

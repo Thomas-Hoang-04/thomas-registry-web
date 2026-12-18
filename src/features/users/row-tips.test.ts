@@ -5,6 +5,11 @@ import { removeTip, resetTip } from "./row-tips";
 const ROW: Account = {
   username: "x",
   role: "member",
+  twoStep: "off",
+  description: null,
+  scopes: null,
+  lastUsedAt: null,
+  createdBy: null,
   passkeyCount: 0,
   imageCount: 0,
   lastSignInAt: null,
