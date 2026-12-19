@@ -595,8 +595,10 @@
       "title": "Ứng dụng xác thực",
       "notSet": "Chưa thiết lập",
       "setUp": "Thiết lập",
+      "setupTitle": "Thiết lập ứng dụng xác thực",
       "since": "Thiết lập ngày {date}",
       "remove": {
+        "label": "Xóa",
         "title": "Xóa ứng dụng xác thực?",
         "body": "Mã từ ứng dụng này sẽ không dùng được nữa."
       },
@@ -607,8 +609,16 @@
       "wrong": "Mã không đúng",
       "qr": "Mã QR cho ứng dụng xác thực"
     },
+    "default": {
+      "title": "Phương thức mặc định",
+      "intro": "Hub sẽ hỏi phương thức này trước. Bạn vẫn có thể chọn cách khác.",
+      "passkey": "Khóa truy cập",
+      "changed": "Đã đổi phương thức mặc định"
+    },
     "codes": {
       "title": "Mã khôi phục",
+      "intro": "Dùng khi bạn mất thiết bị. Mỗi mã chỉ dùng được một lần.",
+      "none": "Chưa có",
       "left": "Còn {count}/10 mã",
       "low": "Chỉ còn {count} mã khôi phục. Hãy tạo mã mới.",
       "generate": "Tạo mã mới",
@@ -622,7 +632,8 @@
         "saved": "Tôi đã lưu các mã"
       },
       "copy": "Sao chép mã khôi phục"
-    }
+    },
+    "switch": "Xác thực hai bước"
   },
   "tokens": {
     "title": "Token truy cập",

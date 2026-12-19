@@ -10,6 +10,7 @@ import { confirmPassword } from "./api";
 import { Field } from "./field";
 
 type ConfirmDialogProps = {
+  body: string;
   onClose: () => void;
   onConfirmed: () => void;
 };
@@ -18,7 +19,11 @@ function wrongPassword(error: Error | null) {
   return error instanceof ApiError && error.code === "wrong_password";
 }
 
-export function ConfirmDialog({ onClose, onConfirmed }: ConfirmDialogProps) {
+export function ConfirmDialog({
+  body,
+  onClose,
+  onConfirmed,
+}: ConfirmDialogProps) {
   const t = useTranslations();
   const id = useId();
   const [password, setPassword] = useState("");
@@ -57,9 +62,7 @@ export function ConfirmDialog({ onClose, onConfirmed }: ConfirmDialogProps) {
         </>
       }
     >
-      <p className="m-0 text-muted-foreground text-sm">
-        {t("passkeys.confirm.body")}
-      </p>
+      <p className="m-0 text-muted-foreground text-sm">{body}</p>
       <form id={`${id}-form`} onSubmit={submit}>
         <Field
           label={t("auth.password")}

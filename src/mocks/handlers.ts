@@ -1,9 +1,18 @@
 import { delay, HttpResponse, http } from "msw";
 import type { LoginRequest } from "@/features/auth/api";
-import type { Account, ActivityRow, Overview, RepoSummary } from "@/types/api";
+import type {
+  Account,
+  ActivityRow,
+  Me,
+  Mfa,
+  Overview,
+  Passkey,
+  RepoSummary,
+} from "@/types/api";
 import {
   accounts,
   activity,
+  appMfa,
   creationOptions,
   gcDryRun,
   gcFailed,
@@ -12,9 +21,11 @@ import {
   image,
   me,
   member,
+  memberMfa,
   memberNoReadme,
   memberPasskeys,
   memberRepo,
+  mfa,
   mfaLogin,
   NEW_PASSWORD,
   noReadme,
@@ -25,11 +36,13 @@ import {
   readme,
   readmeImage,
   readmeImageSvg,
+  recoveryCodes,
   repo,
   repos,
   requestOptions,
   signature,
   tagsChanged,
+  totpSetup,
 } from "./fixtures";
 
 const SESSION_COOKIE = "__Host-session";
@@ -66,6 +79,64 @@ const MFA_PATH = "/api/auth/mfa";
 const RIGHT_CODES: Record<string, string> = {
   totp: "123456",
   recovery: "7k2mq-9xw4p",
+};
+
+const MEMBER_ON_USER = "lan";
+const NO_PASSKEY_USER = "nopasskey";
+const SETUP_USER = "setup";
+const LOW_USER = "low";
+const APP_USER = "app";
+const TWO_STEP_COOKIE = "hub-two-step";
+
+const ME_BY_USER: Record<string, (setUp: boolean) => Me> = {
+  [member.username]: (setUp) => ({ ...member, twoStep: setUp }),
+  [MEMBER_ON_USER]: () => ({
+    ...member,
+    username: MEMBER_ON_USER,
+    twoStep: true,
+  }),
+  [NO_PASSKEY_USER]: (setUp) => ({
+    ...member,
+    username: NO_PASSKEY_USER,
+    passkeyCount: 0,
+    twoStep: setUp,
+  }),
+  [SETUP_USER]: (setUp) => ({
+    ...me,
+    mfaSetupRequired: !setUp,
+    twoStep: setUp,
+  }),
+};
+
+const memberMfaOn: Mfa = {
+  ...memberMfa,
+  enabled: true,
+  recoveryCodesLeft: 10,
+  defaultMethod: "passkey",
+};
+
+const MFA_BY_USER: Record<string, (setUp: boolean) => Mfa> = {
+  [member.username]: (setUp) => (setUp ? memberMfaOn : memberMfa),
+  [MEMBER_ON_USER]: () => memberMfaOn,
+  [NO_PASSKEY_USER]: (setUp) => ({
+    ...(setUp ? memberMfaOn : memberMfa),
+    totpSince: setUp ? appMfa.totpSince : null,
+    passkeyCount: 0,
+    defaultMethod: setUp ? "totp" : null,
+  }),
+  [LOW_USER]: () => ({ ...mfa, recoveryCodesLeft: 2 }),
+  [APP_USER]: () => appMfa,
+  [SETUP_USER]: (setUp) => ({
+    ...mfa,
+    enabled: setUp,
+    recoveryCodesLeft: setUp ? 10 : 0,
+    defaultMethod: setUp ? "passkey" : null,
+  }),
+};
+
+const PASSKEYS_BY_USER: Record<string, Passkey[]> = {
+  [member.username]: memberPasskeys,
+  [NO_PASSKEY_USER]: [],
 };
 
 const GC_BY_USER: Record<string, Overview["gc"]> = {
@@ -142,6 +213,29 @@ async function secondStep(username: string | undefined, right: boolean) {
   return LOGIN[RIGHT_PASSWORD](username);
 }
 
+function meOf(cookies: Record<string, string>) {
+  const user = ME_BY_USER[cookies[SESSION_COOKIE]];
+  return user ? user(Boolean(cookies[TWO_STEP_COOKIE])) : me;
+}
+
+function mfaOf(cookies: Record<string, string>) {
+  const user = MFA_BY_USER[cookies[SESSION_COOKIE]];
+  return user ? user(Boolean(cookies[TWO_STEP_COOKIE])) : mfa;
+}
+
+function passwordFirst() {
+  return refused(403, "password_required", "Enter your password first");
+}
+
+async function newCodes(codes: string[] | null) {
+  await cookieStore.set({
+    name: TWO_STEP_COOKIE,
+    value: "1",
+    sameSite: "strict",
+  });
+  return HttpResponse.json({ recoveryCodes: codes });
+}
+
 function wrong() {
   return HttpResponse.json(
     { code: "wrong_credentials", message: "Wrong username or password" },
@@ -162,6 +256,40 @@ export const handlers = [
     if (username === SYSTEM_USER) return systemAccount();
     return (LOGIN[password] ?? wrong)(username);
   }),
+  http.get(MFA_PATH, ({ cookies }) => HttpResponse.json(mfaOf(cookies))),
+  http.delete(MFA_PATH, async ({ cookies }) => {
+    if (!cookies[CONFIRMED_COOKIE]) return passwordFirst();
+    if (mfaOf(cookies).required)
+      return refused(
+        403,
+        "mfa_required",
+        "Admins need multi-factor authentication",
+      );
+    await cookieStore.delete(TWO_STEP_COOKIE);
+    return new HttpResponse(null, { status: 204 });
+  }),
+  http.put(
+    `${MFA_PATH}/default`,
+    () => new HttpResponse(null, { status: 204 }),
+  ),
+  http.post(`${MFA_PATH}/totp/setup`, ({ cookies }) =>
+    cookies[CONFIRMED_COOKIE] ? HttpResponse.json(totpSetup) : passwordFirst(),
+  ),
+  http.post(`${MFA_PATH}/totp/enable`, async ({ request, cookies }) => {
+    if (!cookies[CONFIRMED_COOKIE]) return passwordFirst();
+    const { code } = (await request.json()) as { code: string };
+    if (code !== RIGHT_CODES.totp)
+      return refused(400, "mfa_failed", "That code didn't work");
+    return newCodes(mfaOf(cookies).enabled ? null : recoveryCodes);
+  }),
+  http.delete(`${MFA_PATH}/totp`, ({ cookies }) =>
+    cookies[CONFIRMED_COOKIE]
+      ? new HttpResponse(null, { status: 204 })
+      : passwordFirst(),
+  ),
+  http.post(`${MFA_PATH}/recovery-codes`, ({ cookies }) =>
+    cookies[CONFIRMED_COOKIE] ? newCodes(recoveryCodes) : passwordFirst(),
+  ),
   http.post(`${MFA_PATH}/passkey/options`, ({ cookies }) =>
     cookies[MFA_COOKIE]
       ? HttpResponse.json(requestOptions)
@@ -179,13 +307,10 @@ export const handlers = [
   }),
   http.post("/api/auth/logout", async () => {
     await cookieStore.delete(SESSION_COOKIE);
+    await cookieStore.delete(TWO_STEP_COOKIE);
     return new HttpResponse(null, { status: 204 });
   }),
-  http.get("/api/auth/me", ({ cookies }) =>
-    HttpResponse.json(
-      cookies[SESSION_COOKIE] === member.username ? member : me,
-    ),
-  ),
+  http.get("/api/auth/me", ({ cookies }) => HttpResponse.json(meOf(cookies))),
   http.get("/api/system/health", ({ cookies }) =>
     HttpResponse.json(
       cookies[SESSION_COOKIE] === OFFLINE_USER ? healthDown : health,
@@ -348,9 +473,7 @@ export const handlers = [
   ),
   http.post(`${PASSKEY_PATH}/login`, () => LOGIN[RIGHT_PASSWORD](me.username)),
   http.get(PASSKEYS_PATH, ({ cookies }) =>
-    HttpResponse.json(
-      cookies[SESSION_COOKIE] === member.username ? memberPasskeys : passkeys,
-    ),
+    HttpResponse.json(PASSKEYS_BY_USER[cookies[SESSION_COOKIE]] ?? passkeys),
   ),
   http.patch(
     `${PASSKEYS_PATH}/:id`,

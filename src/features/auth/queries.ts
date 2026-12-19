@@ -12,9 +12,11 @@ export function useMe() {
 }
 
 export function useHealth() {
+  const { data: me } = useMe();
   return useQuery({
     queryKey: ["health"],
     queryFn: () => api<Health>("/api/system/health"),
     refetchInterval: HEALTH_POLL_MS,
+    enabled: me?.mfaSetupRequired === false,
   });
 }

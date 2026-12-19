@@ -22,7 +22,7 @@ export const itemVariants = cva(
   {
     variants: {
       variant: {
-        full: "h-8.5 px-4 text-sm max-md:min-w-0 max-md:flex-1 max-md:gap-1.5 max-md:px-1.5 max-md:text-[13px]",
+        full: "h-8.5 px-4 text-sm max-md:h-12 max-md:flex-auto max-md:flex-col max-md:gap-0.5 max-md:px-0 max-md:text-[11px]",
         sm: "h-7 px-3 text-[13px]",
       },
       active: {

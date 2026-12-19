@@ -77,7 +77,7 @@
       "wrong": "That code didn't work. Try again.",
       "expired": "Sign in again to continue.",
       "back": "Back",
-      "required": "Admins need two-step sign-in. Set it up to use the hub."
+      "required": "Admins need multi-factor authentication. Set it up to use the hub."
     }
   },
   "overview": {
@@ -409,7 +409,7 @@
       "passkeys": "Passkeys",
       "images": "Images",
       "lastSignIn": "Last sign-in",
-      "twoStep": "Two-step"
+      "twoStep": "MFA"
     },
     "you": "You",
     "never": "Never",
@@ -453,10 +453,10 @@
       "required": "Required"
     },
     "resetMfa": {
-      "title": "Reset {username}'s two-step sign-in?",
+      "title": "Reset {username}'s multi-factor authentication?",
       "body": "They'll be signed out and can set it up again at their next sign-in.",
-      "done": "Two-step sign-in reset",
-      "label": "Reset two-step sign-in for {username}"
+      "done": "Multi-factor authentication reset",
+      "label": "Reset multi-factor authentication for {username}"
     }
   },
   "system": {
@@ -581,22 +581,24 @@
     "cancelled": "Passkey wasn't added"
   },
   "mfa": {
-    "on": "Two-step sign-in is on",
-    "off": "Two-step sign-in is off",
+    "on": "Multi-factor authentication is on",
+    "off": "Multi-factor authentication is off",
     "intro": "After your password, the hub asks for a code from your authenticator app or a passkey.",
     "requiredForAdmins": "Required for admins",
     "turnOff": {
       "label": "Turn off",
-      "title": "Turn off two-step sign-in?",
+      "title": "Turn off multi-factor authentication?",
       "body": "Your password alone will open the hub and work with docker login again."
     },
-    "confirmBody": "Confirm it's you before changing two-step sign-in.",
+    "confirmBody": "Confirm it's you before changing multi-factor authentication.",
     "app": {
       "title": "Authenticator app",
       "notSet": "Not set up",
       "setUp": "Set up",
+      "setupTitle": "Set up an authenticator app",
       "since": "Set up {date}",
       "remove": {
+        "label": "Remove",
         "title": "Remove the authenticator app?",
         "body": "Codes from it will stop working."
       },
@@ -607,8 +609,16 @@
       "wrong": "That code didn't work",
       "qr": "QR code for your authenticator app"
     },
+    "default": {
+      "title": "Default method",
+      "intro": "The hub asks for this one first. You can still pick another.",
+      "passkey": "Passkey",
+      "changed": "Default method changed"
+    },
     "codes": {
       "title": "Recovery codes",
+      "intro": "Use one if you lose your device. Each code works once.",
+      "none": "None yet",
       "left": "{count} of 10 left",
       "low": "{count, plural, one {You have only # recovery code left. Make new ones.} other {You have only # recovery codes left. Make new ones.}}",
       "generate": "Generate new codes",
@@ -622,7 +632,8 @@
         "saved": "I've saved them"
       },
       "copy": "Copy recovery codes"
-    }
+    },
+    "switch": "Multi-factor authentication"
   },
   "tokens": {
     "title": "Access tokens",
@@ -757,7 +768,7 @@
     "imageType": "Use a PNG, JPEG, GIF or WebP image.",
     "imageTooLarge": "That image is too big. Images can be up to 2 MB.",
     "imageQuota": "This repository's README images are full (20 MB). Remove some first.",
-    "mfaRequired": "Admins need two-step sign-in. Add a passkey first."
+    "mfaRequired": "Admins need multi-factor authentication. Add a passkey first."
   },
   "state": {
     "outdated": "Showing data from {time}",

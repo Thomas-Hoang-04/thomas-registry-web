@@ -12,6 +12,7 @@ const KEY_BY_CODE = {
   image_type: "imageType",
   image_too_large: "imageTooLarge",
   image_quota: "imageQuota",
+  mfa_required: "mfaRequired",
 } as const;
 
 type Code = keyof typeof KEY_BY_CODE;

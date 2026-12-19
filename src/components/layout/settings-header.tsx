@@ -1,6 +1,6 @@
 "use client";
 
-import { RotateCcwClock, ScanSearch, User } from "lucide-react";
+import { RotateCcwClock, ScanSearch, ShieldCheck, User } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { type NavTab, SegmentedNav } from "@/components/ui/segmented-nav";
 import { useMe } from "@/features/auth/queries";
@@ -10,6 +10,12 @@ export function SettingsHeader() {
   const { data: me } = useMe();
   const tabs: NavTab[] = [
     { href: "/settings/account", label: t("account"), icon: User },
+    {
+      href: "/settings/sign-in",
+      label: t("signIn.label"),
+      shortLabel: t("signIn.short"),
+      icon: ShieldCheck,
+    },
   ];
   if (me?.admin)
     tabs.push(

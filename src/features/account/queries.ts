@@ -1,8 +1,10 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
-import type { Passkey } from "@/types/api";
+import type { Mfa, Passkey } from "@/types/api";
 
 const PASSKEYS_KEY = ["passkeys"];
+const MFA_KEY = ["mfa"];
+const ME_KEY = ["me"];
 
 export function usePasskeys() {
   return useQuery({
@@ -12,7 +14,25 @@ export function usePasskeys() {
   });
 }
 
-export function useRefreshPasskeys() {
+export function useMfa() {
+  return useQuery({
+    queryKey: MFA_KEY,
+    queryFn: () => api<Mfa>("/api/auth/mfa"),
+  });
+}
+
+function useRefresh(keys: string[][]) {
   const queryClient = useQueryClient();
-  return () => queryClient.invalidateQueries({ queryKey: PASSKEYS_KEY });
+  return () =>
+    Promise.all(
+      keys.map((queryKey) => queryClient.invalidateQueries({ queryKey })),
+    );
+}
+
+export function useRefreshPasskeys() {
+  return useRefresh([PASSKEYS_KEY, MFA_KEY, ME_KEY]);
+}
+
+export function useRefreshTwoStep() {
+  return useRefresh([MFA_KEY, ME_KEY]);
 }

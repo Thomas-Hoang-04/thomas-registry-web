@@ -12,6 +12,7 @@ import type {
   ImageDetail,
   LoginNext,
   Me,
+  Mfa,
   Overview,
   Passkey,
   PasskeyAdded,
@@ -24,6 +25,7 @@ import type {
   RepoSummary,
   RepoTag,
   TagsChanged,
+  TotpSetup,
   Vulns,
 } from "@/types/api";
 
@@ -66,6 +68,48 @@ export const mfaLogin: LoginNext = {
   next: "mfa",
   methods: ["totp", "passkey", "recovery"],
 };
+
+export const mfa: Mfa = {
+  enabled: true,
+  required: true,
+  totpSince: null,
+  passkeyCount: 3,
+  recoveryCodesLeft: 10,
+  defaultMethod: "passkey",
+};
+
+export const appMfa: Mfa = {
+  ...mfa,
+  totpSince: ago(12 * DAY),
+  defaultMethod: "totp",
+};
+
+export const memberMfa: Mfa = {
+  enabled: false,
+  required: false,
+  totpSince: null,
+  passkeyCount: 1,
+  recoveryCodesLeft: 0,
+  defaultMethod: null,
+};
+
+export const totpSetup: TotpSetup = {
+  secret: "JBSWY3DPEHPK3PXP4QZEWM7K",
+  uri: "otpauth://totp/Thomas'%20Hub:thomas?secret=JBSWY3DPEHPK3PXP4QZEWM7K&issuer=Thomas'%20Hub",
+};
+
+export const recoveryCodes = [
+  "7kq2m-x9d4f",
+  "h3rz8-pl6wn",
+  "b5tc1-qj7ve",
+  "m8nys-4kd2a",
+  "w2fg6-r9hxt",
+  "c4pvj-1zb8q",
+  "t7ek3-n5mry",
+  "a9wd2-g6xqp",
+  "r1hb7-v3tzk",
+  "n6qx4-e8jcf",
+];
 
 export const health: Health = {
   registry: "up",

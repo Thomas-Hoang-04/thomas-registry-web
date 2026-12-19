@@ -14,6 +14,26 @@ export type LoginNext = {
   methods: MfaMethod[];
 };
 
+export type DefaultMethod = Exclude<MfaMethod, "recovery">;
+
+export type Mfa = {
+  enabled: boolean;
+  required: boolean;
+  totpSince: string | null;
+  passkeyCount: number;
+  recoveryCodesLeft: number;
+  defaultMethod: DefaultMethod | null;
+};
+
+export type TotpSetup = {
+  secret: string;
+  uri: string;
+};
+
+export type NewCodes = {
+  recoveryCodes: string[] | null;
+};
+
 export type Health = {
   registry: "up" | "down";
   lastSyncAt: string | null;

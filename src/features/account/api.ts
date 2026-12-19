@@ -3,7 +3,12 @@ import {
   startRegistration,
 } from "@simplewebauthn/browser";
 import { api } from "@/lib/api";
-import type { PasskeyAdded } from "@/types/api";
+import type {
+  DefaultMethod,
+  NewCodes,
+  PasskeyAdded,
+  TotpSetup,
+} from "@/types/api";
 
 export type PasswordChange = {
   currentPassword: string;
@@ -39,4 +44,31 @@ export function renamePasskey(id: string, nickname: string) {
 
 export function removePasskey(id: string) {
   return api(`/api/auth/passkeys/${id}`, { method: "DELETE" });
+}
+
+export function setUpTotp() {
+  return api<TotpSetup>("/api/auth/mfa/totp/setup", { method: "POST" });
+}
+
+export function enableTotp(code: string) {
+  return api<NewCodes>("/api/auth/mfa/totp/enable", {
+    method: "POST",
+    body: { code },
+  });
+}
+
+export function removeTotp() {
+  return api("/api/auth/mfa/totp", { method: "DELETE" });
+}
+
+export function newRecoveryCodes() {
+  return api<NewCodes>("/api/auth/mfa/recovery-codes", { method: "POST" });
+}
+
+export function turnOffTwoStep() {
+  return api("/api/auth/mfa", { method: "DELETE" });
+}
+
+export function setDefaultMethod(method: DefaultMethod) {
+  return api("/api/auth/mfa/default", { method: "PUT", body: { method } });
 }

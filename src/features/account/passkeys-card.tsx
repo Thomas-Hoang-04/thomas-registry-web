@@ -134,6 +134,7 @@ export function PasskeysCard() {
         ))}
       {open?.kind === "confirm" && (
         <ConfirmDialog
+          body={t("passkeys.confirm.body")}
           onClose={close}
           onConfirmed={() => {
             close();
