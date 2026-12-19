@@ -87,12 +87,14 @@ test("an error page from Caddy or Cloudflare is told apart by status", async () 
   });
 });
 
-test("a request that never arrives is a NetworkError", async () => {
+test("a request that never arrives, or an answer cut off, is a NetworkError", async () => {
   vi.stubGlobal(
     "fetch",
     vi.fn(async () => {
       throw new TypeError("fetch failed");
     }),
   );
+  await expect(api("/api/auth/me")).rejects.toBeInstanceOf(NetworkError);
+  answer('{"code":"mfa_', 401, JSON_HEADERS);
   await expect(api("/api/auth/me")).rejects.toBeInstanceOf(NetworkError);
 });

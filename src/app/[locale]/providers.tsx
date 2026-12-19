@@ -36,7 +36,10 @@ export function Providers({ nonce, children }: ProvidersProps) {
       new QueryClient({
         defaultOptions: { queries: { retry } },
         queryCache: new QueryCache({ onError: toSignIn }),
-        mutationCache: new MutationCache({ onError: toSignIn }),
+        mutationCache: new MutationCache({
+          onError: (error, _variables, _result, { meta }) =>
+            meta?.pendingSignIn || toSignIn(error),
+        }),
       }),
   );
   return (

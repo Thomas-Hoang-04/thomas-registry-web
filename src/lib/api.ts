@@ -17,6 +17,10 @@ export class ApiError extends Error {
 
 export class NetworkError extends Error {}
 
+function unreachable(): never {
+  throw new NetworkError();
+}
+
 export async function api<T = void>(
   path: string,
   { method = "GET", body }: Options = {},
@@ -26,11 +30,9 @@ export async function api<T = void>(
     method,
     headers: json ? { "Content-Type": JSON_TYPE } : undefined,
     body: json ? JSON.stringify(body) : body,
-  }).catch(() => {
-    throw new NetworkError();
-  });
+  }).catch(unreachable);
   const isJson = response.headers.get("Content-Type")?.startsWith(JSON_TYPE);
-  const data = isJson ? await response.json() : undefined;
+  const data = isJson ? await response.json().catch(unreachable) : undefined;
   if (response.ok) return data;
   throw new ApiError(
     response.status,

@@ -1,46 +1,29 @@
-"use client";
-
 import { browserSupportsWebAuthnAutofill } from "@simplewebauthn/browser";
 import { useMutation } from "@tanstack/react-query";
-import {
-  CircleAlert,
-  Eye,
-  FingerprintPattern,
-  LogOut,
-  ShieldAlert,
-  TriangleAlert,
-} from "lucide-react";
+import { Eye, FingerprintPattern } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { type SubmitEvent, useEffect, useId, useState } from "react";
 import { toast } from "sonner";
-import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "@/i18n/navigation";
 import { errorKey } from "@/lib/errors";
+import type { MfaMethod } from "@/types/api";
 import { cancelPasskeyLogin, login, passkeyLogin } from "./api";
 import { loginAlert } from "./login-alert";
+import { OrDivider } from "./or-divider";
+import { SignInAlert } from "./sign-in-alert";
 
-const ALERTS = {
-  wrong: { tone: "danger", icon: CircleAlert, text: "auth.wrong" },
-  tooMany: { tone: "strong", icon: TriangleAlert, text: "auth.tooMany" },
-  blocked: { tone: "danger", icon: ShieldAlert, text: "auth.blocked" },
-  systemAccount: {
-    tone: "danger",
-    icon: CircleAlert,
-    text: "auth.systemAccount",
-  },
-  signedOut: { tone: "strong", icon: LogOut, text: "error.signedOut" },
-  passkeyFailed: {
-    tone: "danger",
-    icon: CircleAlert,
-    text: "auth.passkeyFailed",
-  },
-} as const;
+export type Notice = "signedOut" | "expired" | undefined;
+
+type LoginFormProps = {
+  notice: Notice;
+  onTwoStep: (methods: MfaMethod[]) => void;
+};
 
 const field =
   "h-10 w-full min-w-0 rounded-lg border border-input bg-surface px-3 text-foreground text-sm outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-1";
 
-export function LoginForm({ signedOut }: { signedOut: boolean }) {
+export function LoginForm({ notice, onTwoStep }: LoginFormProps) {
   const t = useTranslations();
   const router = useRouter();
   const id = useId();
@@ -48,7 +31,7 @@ export function LoginForm({ signedOut }: { signedOut: boolean }) {
   const [failure, setFailure] = useState<Error | null>(null);
   const signIn = useMutation({
     mutationFn: login,
-    onSuccess: () => router.replace("/"),
+    onSuccess: (next) => (next ? onTwoStep(next.methods) : router.replace("/")),
     onError: (error) => {
       if (!loginAlert(error)) toast.error(t(`error.${errorKey(error)}`));
     },
@@ -62,9 +45,7 @@ export function LoginForm({ signedOut }: { signedOut: boolean }) {
     },
   });
   const startPasskey = passkey.mutate;
-  const shown =
-    (failure && loginAlert(failure)) || (signedOut ? "signedOut" : undefined);
-  const alert = shown && ALERTS[shown];
+  const shown = (failure && loginAlert(failure)) || notice;
 
   useEffect(() => {
     browserSupportsWebAuthnAutofill().then((supported) => {
@@ -88,11 +69,7 @@ export function LoginForm({ signedOut }: { signedOut: boolean }) {
 
   return (
     <>
-      {alert && (
-        <Alert tone={alert.tone} icon={alert.icon}>
-          {t(alert.text)}
-        </Alert>
-      )}
+      <SignInAlert kind={shown} />
       <form onSubmit={submit} className="flex flex-col gap-4">
         <div className="flex flex-col gap-2">
           <label htmlFor={`${id}-username`} className="font-medium text-sm">
@@ -139,11 +116,7 @@ export function LoginForm({ signedOut }: { signedOut: boolean }) {
           {t("auth.submit")}
         </Button>
       </form>
-      <div className="flex items-center gap-3 text-muted-foreground text-xs">
-        <span aria-hidden className="h-px flex-1 bg-border" />
-        {t("auth.or")}
-        <span aria-hidden className="h-px flex-1 bg-border" />
-      </div>
+      <OrDivider />
       <div className="flex flex-col gap-2">
         <Button
           disabled={passkey.isPending && !passkey.variables}

@@ -6,6 +6,7 @@ import {
   health,
   image,
   me,
+  mfaLogin,
   overview,
   passkeys,
   readme,
@@ -17,6 +18,7 @@ import {
 
 const FIXTURES = {
   me,
+  "mfa-login": mfaLogin,
   health,
   overview,
   repos,

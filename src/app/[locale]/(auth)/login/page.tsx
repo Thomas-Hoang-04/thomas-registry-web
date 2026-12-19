@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { LanguageButton } from "@/components/layout/language-button";
 import { ThemeMenu } from "@/components/layout/theme-menu";
 import { Card } from "@/components/ui/card";
-import { LoginForm } from "@/features/auth/login-form";
+import { SignIn } from "@/features/auth/sign-in";
 
 export default async function Login({
   searchParams,
@@ -30,7 +30,7 @@ export default async function Login({
               {t("app.name")}
             </span>
           </div>
-          <LoginForm signedOut={signedOut !== undefined} />
+          <SignIn signedOut={signedOut !== undefined} />
         </Card>
       </main>
     </div>

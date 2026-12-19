@@ -1,5 +1,3 @@
-"use client";
-
 import { type ReactNode, useEffect, useState } from "react";
 
 const MOCKED = process.env.NODE_ENV === "development";

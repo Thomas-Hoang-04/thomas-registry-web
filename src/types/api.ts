@@ -7,6 +7,13 @@ export type Me = {
   twoStep: boolean;
 };
 
+export type MfaMethod = "totp" | "passkey" | "recovery";
+
+export type LoginNext = {
+  next: "mfa";
+  methods: MfaMethod[];
+};
+
 export type Health = {
   registry: "up" | "down";
   lastSyncAt: string | null;

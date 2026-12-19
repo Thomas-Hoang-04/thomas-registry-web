@@ -15,6 +15,7 @@ import {
   memberNoReadme,
   memberPasskeys,
   memberRepo,
+  mfaLogin,
   NEW_PASSWORD,
   noReadme,
   olderRepos,
@@ -60,6 +61,12 @@ const FULL_USER = "full";
 const UPLOAD_MS = 1_500;
 const IMAGE_TYPES = ["image/png", "image/jpeg", "image/gif", "image/webp"];
 const IMAGE_MAX_BYTES = 2_000_000;
+const MFA_COOKIE = "__Host-mfa";
+const MFA_PATH = "/api/auth/mfa";
+const RIGHT_CODES: Record<string, string> = {
+  totp: "123456",
+  recovery: "7k2mq-9xw4p",
+};
 
 const GC_BY_USER: Record<string, Overview["gc"]> = {
   [DRY_RUN_USER]: gcDryRun,
@@ -91,6 +98,14 @@ const LOGIN: Record<
     });
     return new HttpResponse(null, { status: 204 });
   },
+  twostep: async (username) => {
+    await cookieStore.set({
+      name: MFA_COOKIE,
+      value: username,
+      sameSite: "strict",
+    });
+    return HttpResponse.json(mfaLogin);
+  },
   limited: () => new HttpResponse(null, { status: 429 }),
   blocked: () => HttpResponse.text("error code: 1006", { status: 403 }),
 };
@@ -120,6 +135,13 @@ function hidePuller({ action, actor }: ActivityRow) {
   return action === "pull" ? null : actor;
 }
 
+async function secondStep(username: string | undefined, right: boolean) {
+  if (!username) return refused(401, "not_signed_in", "Sign in first");
+  if (!right) return refused(401, "mfa_failed", "That code didn't work");
+  await cookieStore.delete(MFA_COOKIE);
+  return LOGIN[RIGHT_PASSWORD](username);
+}
+
 function wrong() {
   return HttpResponse.json(
     { code: "wrong_credentials", message: "Wrong username or password" },
@@ -139,6 +161,21 @@ export const handlers = [
     const { username, password } = (await request.json()) as LoginRequest;
     if (username === SYSTEM_USER) return systemAccount();
     return (LOGIN[password] ?? wrong)(username);
+  }),
+  http.post(`${MFA_PATH}/passkey/options`, ({ cookies }) =>
+    cookies[MFA_COOKIE]
+      ? HttpResponse.json(requestOptions)
+      : refused(401, "not_signed_in", "Sign in first"),
+  ),
+  http.post(`${MFA_PATH}/passkey`, ({ cookies }) =>
+    secondStep(cookies[MFA_COOKIE], true),
+  ),
+  http.post(`${MFA_PATH}/:method`, async ({ params, request, cookies }) => {
+    const { code } = (await request.json()) as { code: string };
+    return secondStep(
+      cookies[MFA_COOKIE],
+      code === RIGHT_CODES[String(params.method)],
+    );
   }),
   http.post("/api/auth/logout", async () => {
     await cookieStore.delete(SESSION_COOKIE);

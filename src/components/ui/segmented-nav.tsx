@@ -1,5 +1,3 @@
-"use client";
-
 import type { LucideIcon } from "lucide-react";
 import { itemVariants, trackVariants } from "@/components/ui/segmented-control";
 import { Link, usePathname } from "@/i18n/navigation";

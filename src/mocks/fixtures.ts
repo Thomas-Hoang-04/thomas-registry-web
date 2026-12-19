@@ -10,6 +10,7 @@ import type {
   Health,
   ImageConfig,
   ImageDetail,
+  LoginNext,
   Me,
   Overview,
   Passkey,
@@ -59,6 +60,11 @@ export const member: Me = {
   registryHost: "registry.tom-box.stream",
   mfaSetupRequired: false,
   twoStep: false,
+};
+
+export const mfaLogin: LoginNext = {
+  next: "mfa",
+  methods: ["totp", "passkey", "recovery"],
 };
 
 export const health: Health = {

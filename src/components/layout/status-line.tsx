@@ -1,5 +1,3 @@
-"use client";
-
 import { useLocale, useNow, useTranslations } from "next-intl";
 import { HEALTH_POLL_MS, useHealth } from "@/features/auth/queries";
 import { createFormat } from "@/lib/format";

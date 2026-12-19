@@ -4,6 +4,7 @@ import {
   WebAuthnAbortService,
 } from "@simplewebauthn/browser";
 import { api } from "@/lib/api";
+import type { LoginNext, MfaMethod } from "@/types/api";
 
 let latest = 0;
 
@@ -13,7 +14,23 @@ export type LoginRequest = {
 };
 
 export function login(body: LoginRequest) {
-  return api("/api/auth/login", { method: "POST", body });
+  return api<LoginNext | undefined>("/api/auth/login", {
+    method: "POST",
+    body,
+  });
+}
+
+export function codeStep(method: MfaMethod, code: string) {
+  return api(`/api/auth/mfa/${method}`, { method: "POST", body: { code } });
+}
+
+export async function passkeyStep() {
+  const optionsJSON = await api<PublicKeyCredentialRequestOptionsJSON>(
+    "/api/auth/mfa/passkey/options",
+    { method: "POST" },
+  );
+  const response = await startAuthentication({ optionsJSON });
+  return api("/api/auth/mfa/passkey", { method: "POST", body: response });
 }
 
 export function logout() {
