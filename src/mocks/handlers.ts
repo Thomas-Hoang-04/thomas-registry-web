@@ -31,6 +31,7 @@ import {
   mfa,
   mfaLogin,
   NEW_PASSWORD,
+  NEW_SECRET,
   NEW_TOKEN,
   noReadme,
   olderRepos,
@@ -61,6 +62,7 @@ const IMAGE_PATH = "/api/images/";
 const SLOW_USER = "slow";
 const BROKEN_USER = "broken";
 const ACCOUNTS_PATH = "/api/accounts";
+const SYSTEM_PATH = "/api/system-accounts";
 const RIGHT_PASSWORD = "right";
 const CONFIRMED_COOKIE = "hub-confirmed";
 const CONFIRM_MS = 5 * 60_000;
@@ -476,6 +478,27 @@ export const handlers = [
   ),
   http.delete(
     `${ACCOUNTS_PATH}/:username`,
+    () => new HttpResponse(null, { status: 204 }),
+  ),
+  http.post(
+    `${ACCOUNTS_PATH}/:username/mfa-reset`,
+    () => new HttpResponse(null, { status: 204 }),
+  ),
+  http.post(SYSTEM_PATH, async ({ request }) => {
+    const { username } = (await request.json()) as Pick<Account, "username">;
+    if (accounts.some((account) => account.username === username))
+      return refused(409, "username_taken", "That username is taken");
+    return HttpResponse.json({ username, secret: NEW_SECRET }, { status: 201 });
+  }),
+  http.put(
+    `${SYSTEM_PATH}/:username`,
+    () => new HttpResponse(null, { status: 204 }),
+  ),
+  http.post(`${SYSTEM_PATH}/:username/secret`, ({ params }) =>
+    HttpResponse.json({ username: params.username, secret: NEW_SECRET }),
+  ),
+  http.delete(
+    `${SYSTEM_PATH}/:username`,
     () => new HttpResponse(null, { status: 204 }),
   ),
   http.get(TOKENS_PATH, async ({ cookies }) => {

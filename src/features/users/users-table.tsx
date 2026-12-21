@@ -1,4 +1,4 @@
-import { KeyRound, Trash } from "lucide-react";
+import { KeyRound, ShieldOff, Trash } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
@@ -8,7 +8,7 @@ import { type Column, DataTable } from "@/components/ui/data-table";
 import { Tooltip } from "@/components/ui/tooltip";
 import { useFormat } from "@/hooks/use-format";
 import type { Account } from "@/types/api";
-import { removeTip, resetTip } from "./row-tips";
+import { mfaResetTip, removeTip, resetTip } from "./row-tips";
 
 const SKELETON = [1, 2, 3];
 const ROLE_BADGES = {
@@ -16,12 +16,18 @@ const ROLE_BADGES = {
   member: "outline",
   system: "muted",
 } as const;
+const TWO_STEP_BADGES = {
+  on: "success",
+  off: "outline",
+  required: "warning",
+} as const;
 
 type Row = Account | number;
 
 type UsersTableProps = {
   accounts: Account[] | undefined;
   me: string;
+  onResetTwoStep: (account: Account) => void;
   onReset: (account: Account) => void;
   onRemove: (account: Account) => void;
 };
@@ -46,6 +52,7 @@ function WithTip({ tip, children }: { tip?: string; children: ReactNode }) {
 export function UsersTable({
   accounts,
   me,
+  onResetTwoStep,
   onReset,
   onRemove,
 }: UsersTableProps) {
@@ -55,8 +62,22 @@ export function UsersTable({
   function actions(account: Account) {
     const reset = resetTip(account);
     const remove = removeTip(account);
+    const mfaReset = mfaResetTip(account);
     return (
       <>
+        <Tooltip content={t(`users.tip.${mfaReset}`)}>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={t("users.resetMfa.label", {
+              username: account.username,
+            })}
+            disabled={mfaReset !== "resetMfa"}
+            onClick={() => onResetTwoStep(account)}
+          >
+            <ShieldOff />
+          </Button>
+        </Tooltip>
         <Tooltip
           content={t(`users.tip.${reset}`, { username: account.username })}
         >
@@ -93,7 +114,7 @@ export function UsersTable({
       key: "name",
       header: t("users.col.name"),
       kind: "main",
-      width: "30%",
+      width: "27%",
       cell: bone(96, ({ username }) => (
         <span className="inline-flex items-center gap-2">
           <span className="font-semibold">{username}</span>
@@ -104,7 +125,7 @@ export function UsersTable({
     {
       key: "role",
       header: t("users.col.role"),
-      width: "20%",
+      width: "18%",
       cell: bone(64, ({ role }) => (
         <Badge variant={ROLE_BADGES[role]}>{t(`role.${role}`)}</Badge>
       )),
@@ -114,8 +135,20 @@ export function UsersTable({
       header: t("users.col.passkeys"),
       numeric: true,
       inset: true,
-      width: "14%",
+      width: "12%",
       cell: bone(24, ({ passkeyCount }) => passkeyCount),
+    },
+    {
+      key: "twoStep",
+      header: t("users.col.twoStep"),
+      width: "11%",
+      cell: bone(40, ({ twoStep }) =>
+        twoStep ? (
+          <Badge variant={TWO_STEP_BADGES[twoStep]}>
+            {t(`users.twoStep.${twoStep}`)}
+          </Badge>
+        ) : null,
+      ),
     },
     {
       key: "images",
@@ -123,14 +156,14 @@ export function UsersTable({
       numeric: true,
       inset: true,
       hideMd: true,
-      width: "11%",
+      width: "10%",
       cell: bone(24, ({ imageCount }) => imageCount),
     },
     {
       key: "lastSignIn",
       header: t("users.col.lastSignIn"),
       hideMd: true,
-      width: "24%",
+      width: "21%",
       cell: bone(88, ({ lastSignInAt }) => (
         <span className="text-muted-foreground">
           {lastSignInAt ? (
@@ -154,6 +187,9 @@ export function UsersTable({
 
   return (
     <Card className="p-0">
+      <h2 className="px-4 pt-4 pb-1 font-semibold text-[15px]">
+        {t("users.people")}
+      </h2>
       <DataTable
         columns={columns}
         rows={accounts ?? SKELETON}

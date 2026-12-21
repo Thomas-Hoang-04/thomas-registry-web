@@ -425,7 +425,9 @@
       "admin": "Admins can't be removed",
       "system": "Used by the hub itself",
       "reset": "Sign {username} out and give them a new password",
-      "resetMfa": "Remove their authenticator app and recovery codes"
+      "resetMfa": "Remove their authenticator app and recovery codes",
+      "selfTwoStep": "Change your own in Settings",
+      "twoStepOff": "Multi-factor authentication is off"
     },
     "nameTaken": "That username is taken",
     "nameInvalid": "Use 3–32 lowercase letters, numbers, - or _",
@@ -509,7 +511,8 @@
     },
     "added": "Added {name}",
     "removed": "Removed {name}",
-    "rotated": "New secret made"
+    "rotated": "New secret made",
+    "saved": "Saved"
   },
   "settings": {
     "title": "Settings",

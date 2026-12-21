@@ -9,3 +9,8 @@ export function removeTip({ role, canRemove }: Account) {
   if (canRemove) return undefined;
   return role === "system" ? "system" : "admin";
 }
+
+export function mfaResetTip({ canReset, twoStep }: Account) {
+  if (!canReset) return "selfTwoStep";
+  return twoStep === "on" ? "resetMfa" : "twoStepOff";
+}

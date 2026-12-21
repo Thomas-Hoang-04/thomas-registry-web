@@ -7,18 +7,34 @@ import { Notice } from "@/components/layout/notice";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { useMe } from "@/features/auth/queries";
-import type { Account, AccountPassword, Me } from "@/types/api";
+import type { Account, AccountPassword, Me, SystemSecret } from "@/types/api";
 import { AddUserDialog } from "./add-user-dialog";
 import { PasswordDialog } from "./password-dialog";
 import { useAccounts } from "./queries";
 import { RemoveDialog } from "./remove-dialog";
+import { RemoveSystemDialog } from "./remove-system-dialog";
 import { ResetDialog } from "./reset-dialog";
+import { ResetTwoStepDialog } from "./reset-two-step-dialog";
+import { RotateDialog } from "./rotate-dialog";
+import { SecretDialog } from "./secret-dialog";
+import { SystemCard } from "./system-card";
+import { SystemDialog } from "./system-dialog";
 import { UsersTable } from "./users-table";
 
 type Open =
-  | { kind: "add" }
-  | { kind: "reset" | "remove"; account: Account }
-  | { kind: "password"; result: AccountPassword };
+  | { kind: "add" | "addSystem" }
+  | {
+      kind:
+        | "reset"
+        | "remove"
+        | "resetTwoStep"
+        | "editSystem"
+        | "rotate"
+        | "removeSystem";
+      account: Account;
+    }
+  | { kind: "password"; result: AccountPassword }
+  | { kind: "secret"; result: SystemSecret };
 
 export function UsersPage() {
   const { data: me } = useMe();
@@ -34,6 +50,10 @@ function Users({ me }: { me: Me }) {
   const close = () => setOpen(null);
   const showPassword = (result: AccountPassword) =>
     setOpen({ kind: "password", result });
+  const showSecret = (result: SystemSecret) =>
+    setOpen({ kind: "secret", result });
+  const people = data?.filter(({ role }) => role !== "system");
+  const machines = data?.filter(({ role }) => role === "system");
 
   return (
     <>
@@ -66,12 +86,24 @@ function Users({ me }: { me: Me }) {
           </span>
         </Alert>
       ) : (
-        <UsersTable
-          accounts={data}
-          me={me.username}
-          onReset={(account) => setOpen({ kind: "reset", account })}
-          onRemove={(account) => setOpen({ kind: "remove", account })}
-        />
+        <>
+          <UsersTable
+            accounts={people}
+            me={me.username}
+            onResetTwoStep={(account) =>
+              setOpen({ kind: "resetTwoStep", account })
+            }
+            onReset={(account) => setOpen({ kind: "reset", account })}
+            onRemove={(account) => setOpen({ kind: "remove", account })}
+          />
+          <SystemCard
+            accounts={machines}
+            onAdd={() => setOpen({ kind: "addSystem" })}
+            onEdit={(account) => setOpen({ kind: "editSystem", account })}
+            onRotate={(account) => setOpen({ kind: "rotate", account })}
+            onRemove={(account) => setOpen({ kind: "removeSystem", account })}
+          />
+        </>
       )}
       {open?.kind === "add" && (
         <AddUserDialog onClose={close} onAdded={showPassword} />
@@ -88,6 +120,36 @@ function Users({ me }: { me: Me }) {
       )}
       {open?.kind === "password" && (
         <PasswordDialog
+          result={open.result}
+          host={me.registryHost}
+          onDone={close}
+        />
+      )}
+      {open?.kind === "resetTwoStep" && (
+        <ResetTwoStepDialog account={open.account} onClose={close} />
+      )}
+      {open?.kind === "addSystem" && (
+        <SystemDialog onClose={close} onAdded={showSecret} />
+      )}
+      {open?.kind === "editSystem" && (
+        <SystemDialog
+          account={open.account}
+          onClose={close}
+          onAdded={showSecret}
+        />
+      )}
+      {open?.kind === "rotate" && (
+        <RotateDialog
+          account={open.account}
+          onClose={close}
+          onRotated={showSecret}
+        />
+      )}
+      {open?.kind === "removeSystem" && (
+        <RemoveSystemDialog account={open.account} onClose={close} />
+      )}
+      {open?.kind === "secret" && (
+        <SecretDialog
           result={open.result}
           host={me.registryHost}
           onDone={close}

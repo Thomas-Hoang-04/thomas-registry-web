@@ -47,6 +47,8 @@ function sha256(head: string, tail: string) {
   return `sha256:${head}${"0".repeat(56)}${tail}`;
 }
 
+const SYSTEM_ACCOUNTS = ["hub-bot", "ci-bot"];
+
 export const me: Me = {
   username: "thomas",
   admin: true,
@@ -54,6 +56,7 @@ export const me: Me = {
   registryHost: "registry.tom-box.stream",
   mfaSetupRequired: false,
   twoStep: true,
+  systemAccounts: SYSTEM_ACCOUNTS,
 };
 
 export const member: Me = {
@@ -63,6 +66,7 @@ export const member: Me = {
   registryHost: "registry.tom-box.stream",
   mfaSetupRequired: false,
   twoStep: false,
+  systemAccounts: SYSTEM_ACCOUNTS,
 };
 
 export const mfaLogin: LoginNext = {
@@ -651,9 +655,28 @@ export const accounts: Account[] = [
     canReset: false,
     canRemove: false,
   },
+  {
+    username: "ci-bot",
+    role: "system",
+    twoStep: null,
+    description: "GitHub Actions for notiguide",
+    scopes: [
+      { pattern: "notiguide/*", access: "push" },
+      { pattern: "jetson/*", access: "pull" },
+    ],
+    lastUsedAt: ago(2 * HOUR),
+    createdBy: "thomas",
+    passkeyCount: 0,
+    imageCount: 1,
+    lastSignInAt: null,
+    canReset: true,
+    canRemove: true,
+  },
 ];
 
 export const NEW_PASSWORD = "Xk7mPq2vRt9wNb4cHs6dJf8g";
+
+export const NEW_SECRET = "thub_sys_Q4m8Zx2Lr7Vb1Np9Tc5Hd3Wy6Fs0Ka2Je4U";
 
 export const passkeys: Passkey[] = [
   {

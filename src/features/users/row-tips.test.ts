@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import type { Account } from "@/types/api";
-import { removeTip, resetTip } from "./row-tips";
+import { mfaResetTip, removeTip, resetTip } from "./row-tips";
 
 const ROW: Account = {
   username: "x",
@@ -45,4 +45,17 @@ test.each([
 ] as const)("%s gets the Users screen's tooltips", (_, rights, reset, remove) => {
   const account = { ...ROW, ...rights };
   expect([resetTip(account), removeTip(account)]).toEqual([reset, remove]);
+});
+
+test.each([
+  ["your own row", { canReset: false, twoStep: "on" }, "selfTwoStep"],
+  ["someone with it on", { canReset: true, twoStep: "on" }, "resetMfa"],
+  ["someone with it off", { canReset: true, twoStep: "off" }, "twoStepOff"],
+  [
+    "an admin without it",
+    { canReset: true, twoStep: "required" },
+    "twoStepOff",
+  ],
+] as const)("%s gets the MFA reset's tooltip", (_, rights, tip) => {
+  expect(mfaResetTip({ ...ROW, ...rights })).toBe(tip);
 });

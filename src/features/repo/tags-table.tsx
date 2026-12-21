@@ -6,6 +6,7 @@ import { type Column, DataTable } from "@/components/ui/data-table";
 import { PlatformChip } from "@/components/ui/platform-chip";
 import { RowMenu } from "@/components/ui/row-menu";
 import { Tooltip } from "@/components/ui/tooltip";
+import { AccountName } from "@/features/auth/account-name";
 import { platformLabel } from "@/features/image/config";
 import { useFormat } from "@/hooks/use-format";
 import { cn } from "@/lib/utils";
@@ -145,7 +146,9 @@ export function TagsTable({
             </Tooltip>
             {tag.pushedBy && (
               <div className="text-muted-foreground text-xs">
-                {t("repos.by", { user: tag.pushedBy })}
+                <AccountName name={tag.pushedBy}>
+                  {t("repos.by", { user: tag.pushedBy })}
+                </AccountName>
               </div>
             )}
           </div>

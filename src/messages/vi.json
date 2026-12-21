@@ -425,7 +425,9 @@
       "admin": "Không thể xóa quản trị viên",
       "system": "Tài khoản hệ thống của Hub",
       "reset": "Đăng xuất {username} và cấp mật khẩu mới",
-      "resetMfa": "Xóa ứng dụng xác thực và mã khôi phục của người này"
+      "resetMfa": "Xóa ứng dụng xác thực và mã khôi phục của người này",
+      "selfTwoStep": "Đổi xác thực hai bước của bạn trong Cài đặt",
+      "twoStepOff": "Chưa bật xác thực hai bước"
     },
     "nameTaken": "Tên đăng nhập này đã có người dùng",
     "nameInvalid": "Chỉ dùng 3–32 ký tự: chữ thường, số, - hoặc _",
@@ -509,7 +511,8 @@
     },
     "added": "Đã thêm {name}",
     "removed": "Đã xóa {name}",
-    "rotated": "Đã tạo khóa mới"
+    "rotated": "Đã tạo khóa mới",
+    "saved": "Đã lưu"
   },
   "settings": {
     "title": "Cài đặt",

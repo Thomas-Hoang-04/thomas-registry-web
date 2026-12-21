@@ -23,8 +23,9 @@ export function ResetDialog({
   const t = useTranslations();
   const refresh = useRefreshAccounts();
   const [removePasskeys, setRemovePasskeys] = useState(true);
+  const [removeTokens, setRemoveTokens] = useState(true);
   const reset = useMutation({
-    mutationFn: () => resetPassword(username, removePasskeys),
+    mutationFn: () => resetPassword(username, removePasskeys, removeTokens),
     gcTime: 0,
     onSuccess: (result) => {
       toast.success(t("users.passwordReset"));
@@ -69,6 +70,15 @@ export function ResetDialog({
           {t("users.reset.passkeys", { username })}
         </label>
       )}
+      <label className="flex cursor-pointer items-center gap-2.5 font-medium text-sm">
+        <input
+          type="checkbox"
+          checked={removeTokens}
+          onChange={(event) => setRemoveTokens(event.target.checked)}
+          className="m-0 size-4 accent-primary"
+        />
+        {t("users.reset.tokens", { username })}
+      </label>
     </AlertDialog>
   );
 }

@@ -5,6 +5,7 @@ export type Me = {
   registryHost: string;
   mfaSetupRequired: boolean;
   twoStep: boolean;
+  systemAccounts: string[];
 };
 
 export type MfaMethod = "totp" | "passkey" | "recovery";
@@ -253,6 +254,16 @@ export type Account = {
 export type AccountPassword = {
   username: string;
   password: string;
+};
+
+export type SystemAccountBody = {
+  description: string | null;
+  scopes: Scope[];
+};
+
+export type SystemSecret = {
+  username: string;
+  secret: string;
 };
 
 export type Passkey = {

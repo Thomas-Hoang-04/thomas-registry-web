@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { type Column, DataTable } from "@/components/ui/data-table";
 import { Tooltip } from "@/components/ui/tooltip";
+import { AccountName } from "@/features/auth/account-name";
 import { useFormat } from "@/hooks/use-format";
 import { Link } from "@/i18n/navigation";
 import type { Overview } from "@/types/api";
@@ -34,7 +35,11 @@ export function RecentPushes({ pushes }: { pushes: Push[] }) {
         </>
       ),
     },
-    { key: "by", header: t("by"), cell: ({ pushedBy }) => pushedBy },
+    {
+      key: "by",
+      header: t("by"),
+      cell: ({ pushedBy }) => <AccountName name={pushedBy} />,
+    },
     {
       key: "when",
       header: t("when"),

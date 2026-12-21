@@ -2,6 +2,7 @@ import { TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Tooltip } from "@/components/ui/tooltip";
+import { AccountName } from "@/features/auth/account-name";
 import { useMe } from "@/features/auth/queries";
 import { MASK } from "@/lib/format";
 import type { ActivityRow } from "@/types/api";
@@ -26,7 +27,7 @@ export function ActorCell({ action, actor, unexpected }: ActivityRow) {
   if (!actor) return <span className="text-muted-foreground">{NONE}</span>;
   return (
     <span className="inline-flex flex-wrap items-center gap-2">
-      {actor}
+      <AccountName name={actor} />
       {unexpected && (
         <Tooltip content={t(`unexpected.${unexpected}`)}>
           <button
