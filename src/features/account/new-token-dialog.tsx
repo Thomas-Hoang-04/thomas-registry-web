@@ -1,6 +1,7 @@
 import { Select } from "@base-ui/react/select";
+import { addDays, differenceInCalendarDays } from "date-fns";
 import { ChevronDown } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useNow, useTranslations } from "next-intl";
 import { type SubmitEvent, useId, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogCancel } from "@/components/ui/dialog";
@@ -8,12 +9,14 @@ import { SelectList } from "@/components/ui/select-list";
 import { ApiError } from "@/lib/api";
 import type { CreatedToken, TokenScope } from "@/types/api";
 import { createToken } from "./api";
+import { ExpiryDateField } from "./expiry-date-field";
 import { Field } from "./field";
 import { usePasswordFirst } from "./use-password-first";
 
 const NAME_MAX = 64;
 const EXPIRY_DAYS = [30, 90, 365];
 const DEFAULT_EXPIRY = "90";
+const CUSTOM_EXPIRY = "custom";
 const NO_EXPIRY = "none";
 const SCOPES = [
   { scope: "read", label: "tokens.read", hint: "tokens.readHint" },
@@ -41,6 +44,8 @@ export function NewTokenDialog({ onClose, onCreated }: NewTokenDialogProps) {
   const [name, setName] = useState("");
   const [scope, setScope] = useState<TokenScope>("write");
   const [expires, setExpires] = useState(DEFAULT_EXPIRY);
+  const now = useNow();
+  const [date, setDate] = useState(() => addDays(now, Number(DEFAULT_EXPIRY)));
   const { mutation, confirm } = usePasswordFirst(
     createToken,
     onCreated,
@@ -53,15 +58,20 @@ export function NewTokenDialog({ onClose, onCreated }: NewTokenDialogProps) {
       value: String(days),
       label: t("tokens.expires.days", { count: days }),
     })),
+    { value: CUSTOM_EXPIRY, label: t("tokens.expires.custom") },
     { value: NO_EXPIRY, label: t("tokens.expires.none") },
   ];
 
   function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
+    const days =
+      expires === CUSTOM_EXPIRY
+        ? Math.max(1, differenceInCalendarDays(date, new Date()))
+        : Number(expires);
     mutation.mutate({
       name: name.trim(),
       scope,
-      expiresInDays: expires === NO_EXPIRY ? null : Number(expires),
+      expiresInDays: expires === NO_EXPIRY ? null : days,
     });
   }
 
@@ -146,6 +156,9 @@ export function NewTokenDialog({ onClose, onCreated }: NewTokenDialogProps) {
           </div>
           <SelectList options={options} />
         </Select.Root>
+        {expires === CUSTOM_EXPIRY && (
+          <ExpiryDateField today={now} value={date} onChange={setDate} />
+        )}
         {expires === NO_EXPIRY && (
           <span className="text-warning-strong text-xs">
             {t("tokens.expires.noneWarn")}

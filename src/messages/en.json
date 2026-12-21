@@ -559,7 +559,9 @@
     "empty": "No passkeys yet",
     "confirm": {
       "title": "Enter your password",
-      "body": "Confirm it's you before adding a passkey."
+      "body": "Confirm it's you before adding a passkey.",
+      "usePassword": "Use your password",
+      "failed": "Couldn't confirm with your passkey. Try again or use your password."
     },
     "name": {
       "title": "Name this passkey",
@@ -637,9 +639,9 @@
   },
   "tokens": {
     "title": "Access tokens",
-    "intro": "Use a token as your password with docker login. Each one works until it expires or you revoke it.",
+    "intro": "Set up access token for Docker CLI sign-in. Each token works until it expires or you revoke it.",
     "new": "New token",
-    "mfaAlert": "Your password no longer works with docker login. Use a token instead.",
+    "mfaAlert": "Multi-factor authentication is on. Docker CLI sign-in only accept access token now.",
     "col": {
       "name": "Name",
       "access": "Access",
@@ -665,8 +667,11 @@
     "expires": {
       "label": "Expires",
       "days": "{count, plural, one {# day} other {# days}}",
+      "custom": "Custom date",
       "none": "No expiry",
-      "noneWarn": "A token with no expiry works until you revoke it."
+      "noneWarn": "A token with no expiry works until you revoke it.",
+      "date": "Expiry date",
+      "dateHint": "Up to a year from today."
     },
     "create": "Create",
     "confirmBody": "Confirm it's you before creating a token.",

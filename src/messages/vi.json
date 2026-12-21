@@ -559,7 +559,9 @@
     "empty": "Chưa có khóa truy cập nào",
     "confirm": {
       "title": "Nhập mật khẩu",
-      "body": "Xác nhận danh tính trước khi thêm khóa truy cập."
+      "body": "Xác nhận danh tính trước khi thêm khóa truy cập.",
+      "usePassword": "Dùng mật khẩu",
+      "failed": "Không xác nhận được bằng khóa truy cập. Hãy thử lại hoặc dùng mật khẩu."
     },
     "name": {
       "title": "Đặt tên cho khóa truy cập",
@@ -637,9 +639,9 @@
   },
   "tokens": {
     "title": "Token truy cập",
-    "intro": "Dùng token thay mật khẩu khi chạy docker login. Mỗi token dùng được tới khi hết hạn hoặc bị thu hồi.",
+    "intro": "Cài đặt xác thực token cho Docker CLI. Token dùng được tới khi hết hạn hoặc bị thu hồi.",
     "new": "Tạo token",
-    "mfaAlert": "Mật khẩu không còn dùng được với docker login. Hãy dùng token.",
+    "mfaAlert": "Xác thực hai bước đang bật. Docker CLI giờ chỉ cho phép đăng nhập qua token.",
     "col": {
       "name": "Tên",
       "access": "Quyền",
@@ -665,8 +667,11 @@
     "expires": {
       "label": "Hết hạn",
       "days": "{count} ngày",
+      "custom": "Ngày tự chọn",
       "none": "Không hết hạn",
-      "noneWarn": "Token không hết hạn sẽ dùng được tới khi bạn thu hồi."
+      "noneWarn": "Token không hết hạn sẽ dùng được tới khi bạn thu hồi.",
+      "date": "Ngày hết hạn",
+      "dateHint": "Tối đa một năm kể từ hôm nay."
     },
     "create": "Tạo",
     "confirmBody": "Xác nhận danh tính trước khi tạo token.",

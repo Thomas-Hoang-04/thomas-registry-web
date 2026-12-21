@@ -33,8 +33,8 @@ import {
   NEW_PASSWORD,
   NEW_TOKEN,
   noReadme,
-  oldTokens,
   olderRepos,
+  oldTokens,
   overview,
   passkeyAdded,
   passkeys,
@@ -239,6 +239,16 @@ function mfaOf(cookies: Record<string, string>) {
 
 function passwordFirst() {
   return refused(403, "password_required", "Enter your password first");
+}
+
+async function confirmed() {
+  await cookieStore.set({
+    name: CONFIRMED_COOKIE,
+    value: "1",
+    expires: Date.now() + CONFIRM_MS,
+    sameSite: "strict",
+  });
+  return new HttpResponse(null, { status: 204 });
 }
 
 async function newCodes(codes: string[] | null) {
@@ -501,14 +511,12 @@ export const handlers = [
   http.post("/api/auth/confirm", async ({ request }) => {
     const { password } = (await request.json()) as { password: string };
     if (password !== RIGHT_PASSWORD) return wrongPassword();
-    await cookieStore.set({
-      name: CONFIRMED_COOKIE,
-      value: "1",
-      expires: Date.now() + CONFIRM_MS,
-      sameSite: "strict",
-    });
-    return new HttpResponse(null, { status: 204 });
+    return confirmed();
   }),
+  http.post("/api/auth/confirm/passkey/options", () =>
+    HttpResponse.json(requestOptions),
+  ),
+  http.post("/api/auth/confirm/passkey", () => confirmed()),
   http.post(`${PASSKEY_PATH}/register/options`, ({ cookies }) => {
     if (!cookies[CONFIRMED_COOKIE])
       return HttpResponse.json(

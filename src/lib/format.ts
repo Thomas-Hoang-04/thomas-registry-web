@@ -54,6 +54,11 @@ export function createFormat(locale: Locale, t: TimeWords, now: Date) {
     return format.relativeTime(date);
   }
 
+  function day(date: Date) {
+    const local = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+    return format.dateTime(local, { ...DATE, timeZone: "UTC" });
+  }
+
   function dateTime(date: Date) {
     return format.dateTime(date, { ...DATE, ...TIME });
   }
@@ -102,6 +107,7 @@ export function createFormat(locale: Locale, t: TimeWords, now: Date) {
   return {
     relative,
     until,
+    day,
     daysAgo,
     added,
     finished,

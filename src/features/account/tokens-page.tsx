@@ -43,7 +43,7 @@ export function TokensPage() {
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="m-0 max-w-155 text-muted-foreground">
+        <p className="m-0 min-w-0 flex-1 basis-80 text-pretty text-muted-foreground">
           {t("tokens.intro")}
         </p>
         {newToken}

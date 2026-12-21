@@ -44,6 +44,7 @@ function strings(locale: "en" | "vi", messages: typeof en) {
       "2026-10-25T23:40:00",
       "2026-10-24T04:07:00",
     ].map((time) => format.finished(at(time))),
+    day: format.day(new Date(2027, 0, 24)),
     dateTime: format.dateTime(at("2026-10-25T15:12:00")),
     clock: ["2026-10-26T03:00:00", "2026-10-25T15:12:00"].map((time) =>
       format.clock(at(time)),
@@ -76,6 +77,7 @@ test("English, in the forms the screens draw", () => {
       "23:40 yesterday",
       "24 Oct 2026, 04:07",
     ],
+    day: "24 Jan 2027",
     dateTime: "25 Oct 2026, 15:12",
     clock: ["03:00", "25 Oct 2026, 15:12"],
     schedule: "Sun 4 Oct, 03:00",
@@ -104,6 +106,7 @@ test("Vietnamese, with the same options", () => {
       "23:40 hôm qua",
       "04:07 24 thg 10, 2026",
     ],
+    day: "24 thg 1, 2027",
     dateTime: "15:12 25 thg 10, 2026",
     clock: ["03:00", "15:12 25 thg 10, 2026"],
     schedule: "03:00 CN, 4 thg 10",

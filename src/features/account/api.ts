@@ -1,5 +1,7 @@
 import {
   type PublicKeyCredentialCreationOptionsJSON,
+  type PublicKeyCredentialRequestOptionsJSON,
+  startAuthentication,
   startRegistration,
 } from "@simplewebauthn/browser";
 import { api } from "@/lib/api";
@@ -23,6 +25,15 @@ export function changePassword(body: PasswordChange) {
 
 export function confirmPassword(password: string) {
   return api("/api/auth/confirm", { method: "POST", body: { password } });
+}
+
+export async function confirmPasskey() {
+  const optionsJSON = await api<PublicKeyCredentialRequestOptionsJSON>(
+    "/api/auth/confirm/passkey/options",
+    { method: "POST" },
+  );
+  const response = await startAuthentication({ optionsJSON });
+  return api("/api/auth/confirm/passkey", { method: "POST", body: response });
 }
 
 export async function addPasskey() {
