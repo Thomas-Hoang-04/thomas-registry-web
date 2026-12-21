@@ -13,9 +13,11 @@ export function useTurnOn() {
   const refresh = useRefreshTwoStep();
   const [setup, setSetup] = useState<TotpSetup | null>(null);
   const [codes, setCodes] = useState<string[] | null>(null);
-  const app = usePasswordFirst(setUpTotp, setSetup);
-  const passkey = usePasswordFirst(newRecoveryCodes, ({ recoveryCodes }) =>
-    turnedOn(recoveryCodes),
+  const app = usePasswordFirst(setUpTotp, setSetup, t("mfa.confirmBody"));
+  const passkey = usePasswordFirst(
+    newRecoveryCodes,
+    ({ recoveryCodes }) => turnedOn(recoveryCodes),
+    t("mfa.confirmBody"),
   );
 
   function turnedOn(recoveryCodes: string[] | null) {

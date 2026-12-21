@@ -15,6 +15,7 @@ export function SelectList({ options }: SelectListProps) {
         align="start"
         sideOffset={LIST_GAP}
         alignItemWithTrigger={false}
+        className="z-50"
       >
         <Select.Popup className="flex max-h-(--available-height) min-w-(--anchor-width) flex-col gap-0.5 overflow-y-auto rounded-[12px] border border-border bg-surface p-1 text-foreground shadow-[0_16px_32px_-16px_rgba(2,8,23,0.35)] outline-none">
           {options.map(({ value, label }) => (

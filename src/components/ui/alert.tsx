@@ -12,6 +12,7 @@ const alertVariants = cva(
           "border-destructive-line bg-destructive-soft text-destructive-text",
         warning: "border-warning-line bg-warning-soft text-warning",
         strong: "border-warning-line bg-warning-soft text-warning-strong",
+        info: "border-info-line bg-info-soft text-info",
       },
     },
   },

@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { AlertDialog, DialogCancel } from "@/components/ui/dialog";
 import { usePasswordFirst } from "./use-password-first";
@@ -21,7 +22,12 @@ export function ActionDialog<T>({
   onDone,
   onClose,
 }: ActionDialogProps<T>) {
-  const { mutation, confirm } = usePasswordFirst(run, onDone);
+  const t = useTranslations();
+  const { mutation, confirm } = usePasswordFirst(
+    run,
+    onDone,
+    t("mfa.confirmBody"),
+  );
 
   return (
     <AlertDialog

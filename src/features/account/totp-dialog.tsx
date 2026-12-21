@@ -33,6 +33,7 @@ export function TotpDialog({ setup, onClose, onEnabled }: TotpDialogProps) {
   const { mutation, confirm } = usePasswordFirst(
     enableTotp,
     ({ recoveryCodes }) => onEnabled(recoveryCodes),
+    t("mfa.confirmBody"),
     wrongCode,
   );
 

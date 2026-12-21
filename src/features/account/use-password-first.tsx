@@ -13,6 +13,7 @@ function passwordRequired(error: Error) {
 export function usePasswordFirst<T, V = void>(
   run: (variables: V) => Promise<T>,
   onDone: (result: T) => void,
+  confirmBody: string,
   shownHere?: (error: Error) => boolean,
 ) {
   const t = useTranslations();
@@ -28,7 +29,7 @@ export function usePasswordFirst<T, V = void>(
   });
   const confirm = waiting && (
     <ConfirmDialog
-      body={t("mfa.confirmBody")}
+      body={confirmBody}
       onClose={() => setWaiting(null)}
       onConfirmed={() => {
         setWaiting(null);

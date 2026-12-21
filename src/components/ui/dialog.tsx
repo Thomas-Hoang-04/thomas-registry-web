@@ -10,6 +10,7 @@ const WIDTHS = {
   440: "max-w-110",
   460: "max-w-115",
   480: "max-w-120",
+  520: "max-w-130",
 } as const;
 
 type DialogProps = {

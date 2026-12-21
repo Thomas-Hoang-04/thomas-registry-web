@@ -50,6 +50,10 @@ export function createFormat(locale: Locale, t: TimeWords, now: Date) {
     return daysAgo(date);
   }
 
+  function until(date: Date) {
+    return format.relativeTime(date);
+  }
+
   function dateTime(date: Date) {
     return format.dateTime(date, { ...DATE, ...TIME });
   }
@@ -97,6 +101,7 @@ export function createFormat(locale: Locale, t: TimeWords, now: Date) {
 
   return {
     relative,
+    until,
     daysAgo,
     added,
     finished,

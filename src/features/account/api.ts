@@ -4,8 +4,10 @@ import {
 } from "@simplewebauthn/browser";
 import { api } from "@/lib/api";
 import type {
+  CreatedToken,
   DefaultMethod,
   NewCodes,
+  NewToken,
   PasskeyAdded,
   TotpSetup,
 } from "@/types/api";
@@ -71,4 +73,12 @@ export function turnOffTwoStep() {
 
 export function setDefaultMethod(method: DefaultMethod) {
   return api("/api/auth/mfa/default", { method: "PUT", body: { method } });
+}
+
+export function createToken(body: NewToken) {
+  return api<CreatedToken>("/api/tokens", { method: "POST", body });
+}
+
+export function revokeToken(id: string) {
+  return api(`/api/tokens/${id}`, { method: "DELETE" });
 }

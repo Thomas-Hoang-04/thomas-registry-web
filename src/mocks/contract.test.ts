@@ -15,6 +15,7 @@ import {
   repo,
   repos,
   tagsChanged,
+  tokens,
 } from "./fixtures";
 
 const FIXTURES = {
@@ -32,6 +33,7 @@ const FIXTURES = {
   readme,
   "readme-image": readmeImage,
   "tags-changed": tagsChanged,
+  tokens,
 };
 const MAPS = new Set(["labels"]);
 

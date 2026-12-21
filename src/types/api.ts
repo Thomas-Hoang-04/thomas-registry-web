@@ -34,6 +34,30 @@ export type NewCodes = {
   recoveryCodes: string[] | null;
 };
 
+export type TokenScope = "read" | "write";
+
+export type AccessToken = {
+  id: string;
+  name: string;
+  scope: TokenScope;
+  createdAt: string;
+  expiresAt: string | null;
+  lastUsedAt: string | null;
+  lastUsedAddr: string | null;
+};
+
+export type NewToken = {
+  name: string;
+  scope: TokenScope;
+  expiresInDays: number | null;
+};
+
+export type CreatedToken = {
+  id: string;
+  name: string;
+  token: string;
+};
+
 export type Health = {
   registry: "up" | "down";
   lastSyncAt: string | null;

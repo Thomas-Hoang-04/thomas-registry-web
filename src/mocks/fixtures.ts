@@ -3,6 +3,7 @@ import type {
   PublicKeyCredentialRequestOptionsJSON,
 } from "@simplewebauthn/browser";
 import type {
+  AccessToken,
   Account,
   ActivityClient,
   ActivityFeed,
@@ -97,6 +98,59 @@ export const totpSetup: TotpSetup = {
   secret: "JBSWY3DPEHPK3PXP4QZEWM7K",
   uri: "otpauth://totp/Thomas'%20Hub:thomas?secret=JBSWY3DPEHPK3PXP4QZEWM7K&issuer=Thomas'%20Hub",
 };
+
+export const tokens: AccessToken[] = [
+  {
+    id: "workstation",
+    name: "Workstation",
+    scope: "write",
+    createdAt: ago(61 * DAY),
+    expiresAt: ago(-35 * DAY),
+    lastUsedAt: ago(3 * HOUR),
+    lastUsedAddr: "113.161.42.7",
+  },
+  {
+    id: "jetson-orin",
+    name: "Jetson Orin",
+    scope: "read",
+    createdAt: ago(62 * DAY),
+    expiresAt: null,
+    lastUsedAt: ago(DAY),
+    lastUsedAddr: "27.72.98.110",
+  },
+  {
+    id: "github-actions",
+    name: "GitHub Actions",
+    scope: "write",
+    createdAt: ago(21 * DAY),
+    expiresAt: ago(-60 * DAY),
+    lastUsedAt: ago(20 * MINUTE),
+    lastUsedAddr: "140.82.112.3",
+  },
+];
+
+export const oldTokens: AccessToken[] = [
+  {
+    id: "old-laptop",
+    name: "Old laptop",
+    scope: "write",
+    createdAt: ago(90 * DAY),
+    expiresAt: ago(-3 * DAY),
+    lastUsedAt: ago(14 * DAY),
+    lastUsedAddr: "113.161.42.7",
+  },
+  {
+    id: "test-runner",
+    name: "Test runner",
+    scope: "read",
+    createdAt: ago(120 * DAY),
+    expiresAt: ago(5 * DAY),
+    lastUsedAt: ago(35 * DAY),
+    lastUsedAddr: "10.0.4.12",
+  },
+];
+
+export const NEW_TOKEN = "thub_8fK2mQ7xLr4Vb9Np1Tz6Hc3Wd5Ys0Ga2Je8UkQ7z";
 
 export const recoveryCodes = [
   "7kq2m-x9d4f",

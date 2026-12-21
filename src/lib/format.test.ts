@@ -25,6 +25,11 @@ function strings(locale: "en" | "vi", messages: typeof en) {
       "2026-10-19T09:00:00",
       "2026-08-20T09:00:00",
     ].map((time) => format.relative(at(time))),
+    until: [
+      "2026-10-29T16:30:00",
+      "2026-11-30T16:30:00",
+      "2026-12-25T16:30:00",
+    ].map((time) => format.until(at(time))),
     daysAgo: [
       "2026-10-26T01:00:00",
       "2026-10-25T23:00:00",
@@ -62,6 +67,7 @@ test("English, in the forms the screens draw", () => {
       "1 week ago",
       "2 months ago",
     ],
+    until: ["in 3 days", "in 1 month", "in 2 months"],
     daysAgo: ["today", "yesterday", "2 days ago"],
     added: ["today", "12 Oct 2026"],
     finished: [
@@ -89,6 +95,7 @@ test("Vietnamese, with the same options", () => {
       "1 tuần trước",
       "2 tháng trước",
     ],
+    until: ["sau 3 ngày nữa", "sau 1 tháng nữa", "sau 2 tháng nữa"],
     daysAgo: ["hôm nay", "hôm qua", "hôm kia"],
     added: ["hôm nay", "12 thg 10, 2026"],
     finished: [

@@ -1,6 +1,12 @@
 "use client";
 
-import { RotateCcwClock, ScanSearch, ShieldCheck, User } from "lucide-react";
+import {
+  KeyRound,
+  RotateCcwClock,
+  ScanSearch,
+  ShieldCheck,
+  User,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import { type NavTab, SegmentedNav } from "@/components/ui/segmented-nav";
 import { useMe } from "@/features/auth/queries";
@@ -15,6 +21,12 @@ export function SettingsHeader() {
       label: t("signIn.label"),
       shortLabel: t("signIn.short"),
       icon: ShieldCheck,
+    },
+    {
+      href: "/settings/tokens",
+      label: t("tokens.label"),
+      shortLabel: t("tokens.short"),
+      icon: KeyRound,
     },
   ];
   if (me?.admin)

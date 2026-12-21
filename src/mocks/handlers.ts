@@ -1,10 +1,12 @@
 import { delay, HttpResponse, http } from "msw";
 import type { LoginRequest } from "@/features/auth/api";
 import type {
+  AccessToken,
   Account,
   ActivityRow,
   Me,
   Mfa,
+  NewToken,
   Overview,
   Passkey,
   RepoSummary,
@@ -14,6 +16,7 @@ import {
   activity,
   appMfa,
   creationOptions,
+  FIXTURE_NOW,
   gcDryRun,
   gcFailed,
   health,
@@ -28,7 +31,9 @@ import {
   mfa,
   mfaLogin,
   NEW_PASSWORD,
+  NEW_TOKEN,
   noReadme,
+  oldTokens,
   olderRepos,
   overview,
   passkeyAdded,
@@ -42,6 +47,7 @@ import {
   requestOptions,
   signature,
   tagsChanged,
+  tokens,
   totpSetup,
 } from "./fixtures";
 
@@ -87,6 +93,14 @@ const SETUP_USER = "setup";
 const LOW_USER = "low";
 const APP_USER = "app";
 const TWO_STEP_COOKIE = "hub-two-step";
+const TOKENS_PATH = "/api/tokens";
+const EXPIRED_USER = "expired";
+const TOKEN_NAME_MAX = 64;
+
+const TOKENS_BY_USER: Record<string, AccessToken[]> = {
+  [EMPTY_USER]: [],
+  [EXPIRED_USER]: [...tokens, ...oldTokens],
+};
 
 const ME_BY_USER: Record<string, (setUp: boolean) => Me> = {
   [member.username]: (setUp) => ({ ...member, twoStep: setUp }),
@@ -234,6 +248,21 @@ async function newCodes(codes: string[] | null) {
     sameSite: "strict",
   });
   return HttpResponse.json({ recoveryCodes: codes });
+}
+
+function fromNow(date: string) {
+  return new Date(
+    Date.parse(date) + Date.now() - FIXTURE_NOW.getTime(),
+  ).toISOString();
+}
+
+function tokensNow(list: AccessToken[]) {
+  return list.map((token) => ({
+    ...token,
+    createdAt: fromNow(token.createdAt),
+    expiresAt: token.expiresAt && fromNow(token.expiresAt),
+    lastUsedAt: token.lastUsedAt && fromNow(token.lastUsedAt),
+  }));
 }
 
 function wrong() {
@@ -437,6 +466,29 @@ export const handlers = [
   ),
   http.delete(
     `${ACCOUNTS_PATH}/:username`,
+    () => new HttpResponse(null, { status: 204 }),
+  ),
+  http.get(TOKENS_PATH, async ({ cookies }) => {
+    const user = cookies[SESSION_COOKIE];
+    if (user === SLOW_USER) await delay("infinite");
+    if (user === BROKEN_USER)
+      return refused(500, "internal", "Something went wrong");
+    return HttpResponse.json(tokensNow(TOKENS_BY_USER[user] ?? tokens));
+  }),
+  http.post(TOKENS_PATH, async ({ request, cookies }) => {
+    const { name } = (await request.json()) as NewToken;
+    if (name.length === 0 || name.length > TOKEN_NAME_MAX)
+      return refused(400, "token_name_invalid", "Use 1–64 characters");
+    if (tokens.some((token) => token.name === name))
+      return refused(400, "token_name_taken", "That name is taken");
+    if (!cookies[CONFIRMED_COOKIE]) return passwordFirst();
+    return HttpResponse.json(
+      { id: "new", name, token: NEW_TOKEN },
+      { status: 201 },
+    );
+  }),
+  http.delete(
+    `${TOKENS_PATH}/:id`,
     () => new HttpResponse(null, { status: 204 }),
   ),
   http.post("/api/auth/password", async ({ request }) => {
