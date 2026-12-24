@@ -7,6 +7,10 @@ function isPinned({ kind }: { kind?: string }) {
   return kind === "act" || kind === "pin";
 }
 
+function isUnlabelled({ kind }: { kind?: string }) {
+  return kind === "main" || kind === "foot" || isPinned({ kind });
+}
+
 type PhoneCardListProps<T> = {
   columns: Column<T>[];
   rows: T[];
@@ -47,11 +51,12 @@ export function PhoneCardList<T>({
                 column.numeric && "font-numbers tabular-nums",
                 column.kind === "main" && "order-first col-span-full",
                 column.kind === "main" && hasAction && "pr-24",
-                column.kind === "wide" && "col-span-full",
+                (column.kind === "wide" || column.kind === "foot") &&
+                  "col-span-full",
                 isPinned(column) && "absolute top-3 right-3",
               )}
             >
-              {column.kind !== "main" && !isPinned(column) && (
+              {!isUnlabelled(column) && (
                 <span className="mb-0.5 block font-normal font-sans text-muted-foreground text-xs">
                   {column.header}
                 </span>

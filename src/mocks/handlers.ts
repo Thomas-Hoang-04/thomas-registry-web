@@ -9,7 +9,9 @@ import type {
   NewToken,
   Overview,
   Passkey,
+  RepoRule,
   RepoSummary,
+  RuleFields,
 } from "@/types/api";
 import {
   accounts,
@@ -46,11 +48,13 @@ import {
   repo,
   repos,
   requestOptions,
+  retention,
   signature,
   tagsChanged,
   tokens,
   totpSetup,
 } from "./fixtures";
+import { removals } from "./removals";
 
 const SESSION_COOKIE = "__Host-session";
 const OFFLINE_USER = "offline";
@@ -98,6 +102,14 @@ const TWO_STEP_COOKIE = "hub-two-step";
 const TOKENS_PATH = "/api/tokens";
 const EXPIRED_USER = "expired";
 const TOKEN_NAME_MAX = 64;
+const RETENTION_PATH = "/api/retention";
+const PREVIEW_PATH = "/api/retention-preview/";
+const LIVE_USER = "live";
+
+const CUSTOM_RULES_BY_USER: Record<string, RepoRule[]> = {
+  [EMPTY_USER]: [],
+  [LIVE_USER]: [...retention.repos, { ...retention.repos[0], name: repo.name }],
+};
 
 const TOKENS_BY_USER: Record<string, AccessToken[]> = {
   [EMPTY_USER]: [],
@@ -275,6 +287,10 @@ function tokensNow(list: AccessToken[]) {
     expiresAt: token.expiresAt && fromNow(token.expiresAt),
     lastUsedAt: token.lastUsedAt && fromNow(token.lastUsedAt),
   }));
+}
+
+function customRules(cookies: Record<string, string>) {
+  return CUSTOM_RULES_BY_USER[cookies[SESSION_COOKIE]] ?? retention.repos;
 }
 
 function wrong() {
@@ -524,6 +540,36 @@ export const handlers = [
     `${TOKENS_PATH}/:id`,
     () => new HttpResponse(null, { status: 204 }),
   ),
+  http.get(RETENTION_PATH, ({ cookies }) => {
+    const user = cookies[SESSION_COOKIE];
+    if (user === BROKEN_USER)
+      return refused(500, "internal", "Something went wrong");
+    return HttpResponse.json({
+      default: {
+        ...retention.default,
+        mode: user === LIVE_USER ? "live" : "preview",
+      },
+      repos: customRules(cookies),
+    });
+  }),
+  http.put(
+    `${RETENTION_PATH}/*`,
+    () => new HttpResponse(null, { status: 204 }),
+  ),
+  http.delete(
+    `${RETENTION_PATH}/*`,
+    () => new HttpResponse(null, { status: 204 }),
+  ),
+  http.post(`${PREVIEW_PATH}*`, async ({ request, cookies }) => {
+    const scope = new URL(request.url).pathname.slice(PREVIEW_PATH.length);
+    const rule = (await request.json()) as RuleFields;
+    return HttpResponse.json(
+      removals(scope, rule, customRules(cookies)).map((row) => ({
+        ...row,
+        pushedAt: fromNow(row.pushedAt),
+      })),
+    );
+  }),
   http.post("/api/auth/password", async ({ request }) => {
     const { currentPassword } = (await request.json()) as {
       currentPassword: string;

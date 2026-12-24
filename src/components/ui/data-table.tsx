@@ -7,7 +7,7 @@ export type Column<T> = {
   key: string;
   header: string;
   cell: (row: T) => ReactNode;
-  kind?: "main" | "act" | "pin" | "wide";
+  kind?: "main" | "act" | "pin" | "wide" | "foot";
   numeric?: boolean;
   inset?: boolean;
   nowrap?: boolean;
@@ -63,7 +63,7 @@ export function DataTable<T>({
                     column.hideMd && "md:max-xl:hidden",
                   )}
                 >
-                  {column.kind === "act" ? (
+                  {column.kind === "act" || column.kind === "foot" ? (
                     <span className="sr-only">{column.header}</span>
                   ) : (
                     column.header
@@ -89,6 +89,7 @@ export function DataTable<T>({
                       column.hideMd && "md:max-xl:hidden",
                       column.kind === "act" &&
                         "relative whitespace-nowrap text-right",
+                      column.kind === "foot" && "whitespace-nowrap text-right",
                     )}
                   >
                     {column.cell(row)}

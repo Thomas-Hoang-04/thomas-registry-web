@@ -211,7 +211,7 @@ export type ImageDetail = {
 export type ActivityClient =
   | { type: "tool"; label: string }
   | { type: "hub" }
-  | { type: "rule"; rule: "general" | "custom" };
+  | { type: "rule"; rule: RuleKind };
 
 export type ActivityRow = {
   id: number;
@@ -229,6 +229,37 @@ export type ActivityRow = {
 export type ActivityFeed = {
   items: ActivityRow[];
   next: string | null;
+};
+
+export type RuleMode = "preview" | "live";
+
+export type RuleFields = {
+  keepNewest: number;
+  olderThanDays: number | null;
+  protect: string[];
+};
+
+export type Rule = RuleFields & {
+  mode: RuleMode;
+  updatedBy: string | null;
+  updatedAt: string | null;
+};
+
+export type RepoRule = Rule & { name: string };
+
+export type Rules = {
+  default: Rule;
+  repos: RepoRule[];
+};
+
+export type RuleKind = "general" | "custom";
+
+export type Removal = {
+  repo: string;
+  tag: string;
+  pushedAt: string;
+  approximate: boolean;
+  rule: RuleKind;
 };
 
 export type Scope = {

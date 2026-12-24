@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { RepoActivityPage } from "@/features/activity/repo-activity-page";
+import { RepoCleanupPage } from "@/features/cleanup/repo-cleanup-page";
 import { ImageByDigest } from "@/features/image/image-by-digest";
 import { ImagePage } from "@/features/image/image-page";
 import { OverviewPage } from "@/features/readme/overview-page";
@@ -9,6 +10,7 @@ import { RepoPage } from "@/features/repo/repo-page";
 const TAGS_SECTION = "tags";
 const IMAGES_SECTION = "images";
 const ACTIVITY_SECTION = "activity";
+const CLEANUP_SECTION = "cleanup";
 
 export default async function Repository({
   params,
@@ -24,5 +26,6 @@ export default async function Repository({
     return <ImageByDigest name={name} digest={decodeURIComponent(ref)} />;
   if (kind === ACTIVITY_SECTION && !ref)
     return <RepoActivityPage name={name} />;
+  if (kind === CLEANUP_SECTION && !ref) return <RepoCleanupPage name={name} />;
   notFound();
 }

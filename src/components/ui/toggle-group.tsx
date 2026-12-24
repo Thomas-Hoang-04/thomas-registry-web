@@ -14,6 +14,7 @@ type ToggleGroupProps<T extends string> = {
   value: T;
   onValueChange: (value: T) => void;
   options: readonly ToggleOption<T>[];
+  disabled?: boolean;
 };
 
 export function ToggleGroup<T extends string>({
@@ -21,11 +22,13 @@ export function ToggleGroup<T extends string>({
   value,
   onValueChange,
   options,
+  disabled,
 }: ToggleGroupProps<T>) {
   return (
     <BaseToggleGroup
       aria-label={label}
       value={[value]}
+      disabled={disabled}
       onValueChange={(next) => {
         if (next[0]) onValueChange(next[0] as T);
       }}

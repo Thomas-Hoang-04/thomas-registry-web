@@ -25,6 +25,7 @@ import type {
   RepoPlatform,
   RepoSummary,
   RepoTag,
+  Rules,
   TagsChanged,
   TotpSetup,
   Vulns,
@@ -965,4 +966,26 @@ export const activity: ActivityFeed = {
     event(21 * DAY, "push", "notiguide/backend:2.2.0", "minh", DOCKER),
   ],
   next: null,
+};
+
+export const retention: Rules = {
+  default: {
+    mode: "preview",
+    keepNewest: 10,
+    olderThanDays: 30,
+    protect: ["latest", "v*"],
+    updatedBy: null,
+    updatedAt: null,
+  },
+  repos: [
+    {
+      name: "jetson/edge-agent",
+      mode: "live",
+      keepNewest: 3,
+      olderThanDays: 14,
+      protect: ["latest", "v*"],
+      updatedBy: "thomas",
+      updatedAt: ago(12 * DAY),
+    },
+  ],
 };
