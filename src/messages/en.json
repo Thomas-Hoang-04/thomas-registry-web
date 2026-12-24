@@ -39,6 +39,9 @@
     "retry": "Try again",
     "refresh": "Refresh",
     "showMore": "Show more",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {page}",
     "copyDockerLogin": "Copy docker login command"
   },
   "time": {
@@ -761,6 +764,7 @@
   "a11y": {
     "mainNav": "Main",
     "breadcrumb": "Breadcrumb",
+    "pages": "Pages",
     "actions": "Actions"
   },
   "error": {

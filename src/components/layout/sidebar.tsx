@@ -25,6 +25,7 @@ export function Sidebar() {
       <aside
         className={cn(
           "frost flex max-w-full flex-[1_1_224px] flex-col gap-6 bg-sidebar px-3 py-5 text-sidebar-foreground shadow-[inset_-1px_0_0_var(--sidebar-border)]",
+          "md:sticky md:top-0 md:h-dvh",
           "max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:z-70 max-md:w-64 max-md:max-w-[85vw] max-md:overflow-y-auto max-md:bg-sheet",
           !open && "max-md:hidden",
         )}

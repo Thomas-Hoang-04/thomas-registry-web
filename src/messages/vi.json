@@ -39,6 +39,9 @@
     "retry": "Thử lại",
     "refresh": "Làm mới",
     "showMore": "Xem thêm",
+    "previous": "Trước",
+    "next": "Sau",
+    "page": "Trang {page}",
     "copyDockerLogin": "Sao chép lệnh docker login"
   },
   "time": {
@@ -761,6 +764,7 @@
   "a11y": {
     "mainNav": "Menu chính",
     "breadcrumb": "Đường dẫn trang",
+    "pages": "Phân trang",
     "actions": "Thao tác"
   },
   "error": {

@@ -111,7 +111,7 @@ export function ActivityTable({
   ];
 
   return (
-    <Card className="p-0">
+    <Card className="p-0 max-md:overflow-y-auto">
       {header}
       <DataTable
         columns={columns}

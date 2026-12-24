@@ -18,7 +18,10 @@ export function ActivityPage() {
   const q = useDebounced(search.trim(), SEARCH_DEBOUNCE_MS);
 
   return (
-    <div className="flex flex-col gap-5 max-md:gap-4">
+    <div
+      data-fill
+      className="flex flex-col gap-5 max-md:min-h-120 max-md:flex-1 max-md:gap-4"
+    >
       <h1 className="font-bold text-2xl tracking-[-0.01em]">{t("title")}</h1>
       <Panel className="flex flex-wrap items-center justify-between gap-3 p-3">
         <ActionFilterOptions value={action} onValueChange={setAction} />
