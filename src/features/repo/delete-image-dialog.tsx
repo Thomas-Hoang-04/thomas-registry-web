@@ -11,7 +11,7 @@ import { ApiError } from "@/lib/api";
 import { errorKey } from "@/lib/errors";
 import type { TagsChanged } from "@/types/api";
 import { deleteImage } from "./api";
-import { useRefreshAfterDelete } from "./queries";
+import { useAfterDelete, useRefreshAfterDelete } from "./queries";
 
 const LATEST = "latest";
 
@@ -36,13 +36,13 @@ export function DeleteImageDialog({
 }: DeleteImageDialogProps) {
   const t = useTranslations();
   const refresh = useRefreshAfterDelete();
+  const finish = useAfterDelete(name);
   const [tags, setTags] = useState(shown);
   const [changed, setChanged] = useState(false);
   const remove = useMutation({
     mutationFn: () => deleteImage(name, digest, tags),
-    onSuccess: () => {
-      toast.success(t("repo.deleted"));
-      void refresh();
+    onSuccess: async () => {
+      await finish(t("repo.deleted"));
       onClose();
     },
     onError: (error) => {

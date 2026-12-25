@@ -198,6 +198,7 @@
     },
     "removed": "Đã gỡ tag {tag}",
     "deleted": "Đã xóa image",
+    "gone": "Đã xóa repo {name}",
     "noTags": "Không có tag nào khớp",
     "sections": "Các mục của kho",
     "sortTags": "Sắp xếp tag",

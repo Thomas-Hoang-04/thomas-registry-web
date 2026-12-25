@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { AlertDialog, DialogCancel } from "@/components/ui/dialog";
 import { errorKey } from "@/lib/errors";
 import { removeTag } from "./api";
-import { useRefreshAfterDelete } from "./queries";
+import { useAfterDelete, useRefreshAfterDelete } from "./queries";
 
 type RemoveTagDialogProps = {
   name: string;
@@ -16,14 +16,15 @@ type RemoveTagDialogProps = {
 export function RemoveTagDialog({ name, tag, onClose }: RemoveTagDialogProps) {
   const t = useTranslations();
   const refresh = useRefreshAfterDelete();
+  const finish = useAfterDelete(name);
   const remove = useMutation({
     mutationFn: () => removeTag(name, tag),
-    onSuccess: () => toast.success(t("repo.removed", { tag })),
-    onError: (error) => toast.error(t(`error.${errorKey(error)}`)),
-    onSettled: () => {
+    onSuccess: () => finish(t("repo.removed", { tag })),
+    onError: (error) => {
+      toast.error(t(`error.${errorKey(error)}`));
       void refresh();
-      onClose();
     },
+    onSettled: onClose,
   });
 
   return (

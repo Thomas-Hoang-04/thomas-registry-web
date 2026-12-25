@@ -198,6 +198,7 @@
     },
     "removed": "Removed {tag}",
     "deleted": "Image deleted",
+    "gone": "Repository {name} deleted",
     "noTags": "No tags match",
     "sections": "Repository sections",
     "sortTags": "Sort tags",
