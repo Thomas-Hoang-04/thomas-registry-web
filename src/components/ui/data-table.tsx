@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import { type CSSProperties, Fragment, type ReactNode } from "react";
 import { EmptyRow } from "@/components/ui/empty-row";
 import { PhoneCardList } from "@/components/ui/phone-card-list";
 import { cn } from "@/lib/utils";
@@ -7,7 +7,7 @@ export type Column<T> = {
   key: string;
   header: string;
   cell: (row: T) => ReactNode;
-  kind?: "main" | "act" | "pin" | "wide" | "foot";
+  kind?: "main" | "act" | "pin" | "wide" | "foot" | "lead";
   numeric?: boolean;
   inset?: boolean;
   nowrap?: boolean;
@@ -25,7 +25,10 @@ type DataTableProps<T> = {
   empty: ReactNode;
   compact?: boolean;
   rowClassName?: (row: T) => string | undefined;
+  detail?: (row: T) => ReactNode;
 };
+
+const HIDDEN_HEADERS = ["act", "foot", "lead"];
 
 export function DataTable<T>({
   columns,
@@ -36,6 +39,7 @@ export function DataTable<T>({
   empty,
   compact,
   rowClassName,
+  detail,
 }: DataTableProps<T>) {
   return (
     <>
@@ -63,7 +67,7 @@ export function DataTable<T>({
                     column.hideMd && "md:max-xl:hidden",
                   )}
                 >
-                  {column.kind === "act" || column.kind === "foot" ? (
+                  {column.kind && HIDDEN_HEADERS.includes(column.kind) ? (
                     <span className="sr-only">{column.header}</span>
                   ) : (
                     column.header
@@ -74,28 +78,43 @@ export function DataTable<T>({
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr
-                key={rowKey(row)}
-                className={cn("border-b last:border-b-0", rowClassName?.(row))}
-              >
-                {columns.map((column) => (
-                  <td
-                    key={column.key}
-                    className={cn(
-                      "px-4 py-3 align-middle",
-                      column.numeric && "text-right font-numbers tabular-nums",
-                      column.inset && "pr-10",
-                      column.nowrap && "whitespace-nowrap",
-                      column.hideMd && "md:max-xl:hidden",
-                      column.kind === "act" &&
-                        "relative whitespace-nowrap text-right",
-                      column.kind === "foot" && "whitespace-nowrap text-right",
-                    )}
-                  >
-                    {column.cell(row)}
-                  </td>
-                ))}
-              </tr>
+              <Fragment key={rowKey(row)}>
+                <tr
+                  className={cn(
+                    "border-b last:border-b-0",
+                    rowClassName?.(row),
+                  )}
+                >
+                  {columns.map((column) => (
+                    <td
+                      key={column.key}
+                      className={cn(
+                        "px-4 py-3 align-middle",
+                        column.numeric &&
+                          "text-right font-numbers tabular-nums",
+                        column.inset && "pr-10",
+                        column.nowrap && "whitespace-nowrap",
+                        column.hideMd && "md:max-xl:hidden",
+                        column.kind === "act" &&
+                          "relative whitespace-nowrap text-right",
+                        column.kind === "foot" &&
+                          "whitespace-nowrap text-right",
+                        column.kind === "lead" && "pr-0",
+                      )}
+                    >
+                      {column.cell(row)}
+                    </td>
+                  ))}
+                </tr>
+                {detail?.(row) && (
+                  <tr className="border-b bg-row last:border-b-0">
+                    <td />
+                    <td colSpan={columns.length - 1} className="px-4 py-3.5">
+                      {detail(row)}
+                    </td>
+                  </tr>
+                )}
+              </Fragment>
             ))}
             {rows.length === 0 && (
               <EmptyRow colSpan={columns.length} compact={compact}>
@@ -112,6 +131,7 @@ export function DataTable<T>({
         empty={empty}
         compact={compact}
         rowClassName={rowClassName}
+        detail={detail}
         className="md:hidden"
       />
     </>

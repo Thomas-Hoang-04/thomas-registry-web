@@ -38,6 +38,7 @@ function strings(locale: "en" | "vi", messages: typeof en) {
     added: ["2026-10-26T01:00:00", "2026-10-12T09:00:00"].map((time) =>
       format.added(at(time)),
     ),
+    date: format.date(at("2026-10-26T01:00:00")),
     finished: [
       "2026-10-26T14:30:00",
       "2026-10-26T04:12:00",
@@ -71,6 +72,7 @@ test("English, in the forms the screens draw", () => {
     until: ["in 3 days", "in 1 month", "in 2 months"],
     daysAgo: ["today", "yesterday", "2 days ago"],
     added: ["today", "12 Oct 2026"],
+    date: "26 Oct 2026",
     finished: [
       "2 hours ago",
       "04:12 today",
@@ -100,6 +102,7 @@ test("Vietnamese, with the same options", () => {
     until: ["sau 3 ngày nữa", "sau 1 tháng nữa", "sau 2 tháng nữa"],
     daysAgo: ["hôm nay", "hôm qua", "hôm kia"],
     added: ["hôm nay", "12 thg 10, 2026"],
+    date: "26 thg 10, 2026",
     finished: [
       "2 giờ trước",
       "04:12 hôm nay",

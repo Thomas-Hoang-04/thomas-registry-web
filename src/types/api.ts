@@ -127,6 +127,44 @@ export type Vulns = {
   high: number;
 };
 
+export type Counts = {
+  critical: number;
+  high: number;
+  medium: number;
+  low: number;
+};
+
+export type ScanError =
+  | "timeout"
+  | "scanner_down"
+  | "pull_failed"
+  | "scan_error";
+
+export type Finding = {
+  id: string;
+  severity: keyof Counts;
+  pkg: string;
+  installed: string;
+  fixed: string | null;
+  title: string | null;
+  url: string | null;
+  paths: string[];
+  description: string | null;
+  cvssScore: number | null;
+  cvssVector: string | null;
+  publishedAt: string | null;
+  fixStatus: string | null;
+};
+
+export type Scan = {
+  status: "none" | "queued" | "running" | "done" | "failed";
+  scannedAt: string | null;
+  dbUpdatedAt: string | null;
+  counts: Counts | null;
+  error: ScanError | null;
+  findings: Finding[];
+};
+
 export type RepoPlatform = Platform & {
   digest: string;
   sizeBytes: number;

@@ -69,8 +69,12 @@ export function createFormat(locale: Locale, t: TimeWords, now: Date) {
       : dateTime(date);
   }
 
-  function added(date: Date) {
-    return daysBefore(date) === 0 ? daysAgo(date) : format.dateTime(date, DATE);
+  function date(value: Date) {
+    return format.dateTime(value, DATE);
+  }
+
+  function added(value: Date) {
+    return daysBefore(value) === 0 ? daysAgo(value) : date(value);
   }
 
   function finished(date: Date) {
@@ -109,6 +113,7 @@ export function createFormat(locale: Locale, t: TimeWords, now: Date) {
     until,
     day,
     daysAgo,
+    date,
     added,
     finished,
     dateTime,

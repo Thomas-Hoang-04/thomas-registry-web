@@ -334,7 +334,7 @@
     },
     "checkedWithData": "Checked {time} · security data from {date}",
     "failedReason": "Checks failed · {reason}",
-    "hasFix": "Has a fix",
+    "hasFix": "Patch available",
     "filterPackage": "Filter by package",
     "detail": {
       "score": "Score",
@@ -350,7 +350,8 @@
     },
     "noIssuesAtLevels": "No issues at these levels",
     "layers": "Layers",
-    "vulnerabilities": "Vulnerabilities"
+    "vulnerabilities": "Vulnerabilities",
+    "showIssue": "Show details for {id}"
   },
   "severity": {
     "critical": "Critical",

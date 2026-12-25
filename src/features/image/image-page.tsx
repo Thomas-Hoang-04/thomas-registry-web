@@ -6,6 +6,8 @@ import { useState } from "react";
 import { Breadcrumb } from "@/components/layout/breadcrumb";
 import { StaleAlert } from "@/components/layout/stale-alert";
 import { TagActivity } from "@/features/activity/tag-activity";
+import { useMe } from "@/features/auth/queries";
+import { SecurityCard } from "@/features/scan/security-card";
 import { isNotFound } from "@/lib/not-found";
 import { BuildSteps } from "./build-steps";
 import { DetailsCard } from "./details-card";
@@ -17,6 +19,7 @@ import { useImage } from "./queries";
 export function ImagePage({ name, tag }: { name: string; tag: string }) {
   const t = useTranslations("nav");
   const { data, error } = useImage(name, tag);
+  const { data: me } = useMe();
   const [picked, setPicked] = useState<string>();
 
   if (isNotFound(error)) notFound();
@@ -50,6 +53,13 @@ export function ImagePage({ name, tag }: { name: string; tag: string }) {
           </div>
           <TagActivity name={name} tag={tag} />
           <BuildSteps layers={platform.layers} />
+          {me && (
+            <SecurityCard
+              name={name}
+              digest={platform.digest}
+              canCheck={me.admin || data.pushedBy === me.username}
+            />
+          )}
         </>
       )}
     </div>

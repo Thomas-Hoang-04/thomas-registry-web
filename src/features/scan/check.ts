@@ -1,0 +1,35 @@
+import type { Counts, Finding, Scan, ScanError } from "@/types/api";
+
+export type FindingFilters = {
+  levels: (keyof Counts)[];
+  fixable: boolean;
+  pkg: string;
+};
+
+export const REASON_KEYS = {
+  timeout: "tooLong",
+  scanner_down: "scannerDown",
+  pull_failed: "pullFailed",
+  scan_error: "checkFailed",
+} as const satisfies Record<ScanError, string>;
+
+export function isOpen(scan: Scan | undefined) {
+  return scan?.status === "queued" || scan?.status === "running";
+}
+
+export function findingKey({ id, pkg, installed }: Finding) {
+  return `${id} ${pkg} ${installed}`;
+}
+
+export function visibleFindings(
+  findings: Finding[],
+  { levels, fixable, pkg }: FindingFilters,
+) {
+  const wanted = pkg.trim().toLowerCase();
+  return findings.filter(
+    (finding) =>
+      levels.includes(finding.severity) &&
+      (!fixable || finding.fixed !== null) &&
+      finding.pkg.toLowerCase().includes(wanted),
+  );
+}

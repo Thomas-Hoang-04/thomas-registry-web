@@ -55,6 +55,7 @@ import {
   totpSetup,
 } from "./fixtures";
 import { removals } from "./removals";
+import { ask, scanOf } from "./scans";
 
 const SESSION_COOKIE = "__Host-session";
 const OFFLINE_USER = "offline";
@@ -105,6 +106,7 @@ const TOKEN_NAME_MAX = 64;
 const RETENTION_PATH = "/api/retention";
 const PREVIEW_PATH = "/api/retention-preview/";
 const LIVE_USER = "live";
+const SCAN_PATH = "/api/scans/";
 
 const CUSTOM_RULES_BY_USER: Record<string, RepoRule[]> = {
   [EMPTY_USER]: [],
@@ -569,6 +571,27 @@ export const handlers = [
         pushedAt: fromNow(row.pushedAt),
       })),
     );
+  }),
+  http.get(`${SCAN_PATH}*`, ({ request, cookies }) => {
+    const url = new URL(request.url);
+    const user = cookies[SESSION_COOKIE];
+    if (user === BROKEN_USER)
+      return refused(500, "internal", "Something went wrong");
+    if (url.pathname.slice(SCAN_PATH.length) !== repo.name) return notFound();
+    const found = scanOf(url.searchParams.get("digest"), user);
+    if (!found) return notFound();
+    return HttpResponse.json({
+      ...found,
+      scannedAt: found.scannedAt && fromNow(found.scannedAt),
+      dbUpdatedAt: found.dbUpdatedAt && fromNow(found.dbUpdatedAt),
+    });
+  }),
+  http.post(`${SCAN_PATH}*`, ({ request }) => {
+    const { digest, tag } = Object.fromEntries(
+      new URL(request.url).searchParams,
+    );
+    ask(digest, tag);
+    return new HttpResponse(null, { status: 202 });
   }),
   http.post("/api/auth/password", async ({ request }) => {
     const { currentPassword } = (await request.json()) as {

@@ -15,6 +15,7 @@ import {
   repo,
   repos,
   retention,
+  scan,
   tagsChanged,
   tokens,
 } from "./fixtures";
@@ -36,6 +37,7 @@ const FIXTURES = {
   "readme-image": readmeImage,
   retention,
   "retention-preview": removals("_default", retention.default, retention.repos),
+  scan,
   "tags-changed": tagsChanged,
   tokens,
 };

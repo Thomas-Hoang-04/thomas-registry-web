@@ -19,9 +19,9 @@ export function OverviewPage({ name }: { name: string }) {
     <div className="flex flex-col gap-5 max-md:gap-4">
       <StaleAlert stale={repo?.stale} />
       <RepoHeader name={name} summary={repo} />
-      <div className="flex flex-wrap items-start gap-5">
-        {readme && <ReadmeCard name={name} readme={readme} />}
+      <div className="flex flex-row-reverse flex-wrap items-start gap-5">
         {repo && <SummaryCard name={name} repo={repo} />}
+        {readme && <ReadmeCard name={name} readme={readme} />}
       </div>
     </div>
   );

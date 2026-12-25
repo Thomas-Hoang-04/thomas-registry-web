@@ -68,6 +68,12 @@ export function tagRows(
   ]);
 }
 
+export function checkDigests({ tag, platform }: TagRowItem) {
+  return platform
+    ? [platform.digest]
+    : tag.platforms.map(({ digest }) => digest);
+}
+
 export function platformOptions(tags: RepoTag[]) {
   return [
     ...new Set(tags.flatMap(({ platforms }) => platforms.map(platformLabel))),

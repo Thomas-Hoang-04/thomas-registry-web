@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { useState } from "react";
 import { StaleAlert } from "@/components/layout/stale-alert";
 import { useMe } from "@/features/auth/queries";
+import { useOpenChecks, useRequestCheck } from "@/features/scan/queries";
 import { isNotFound } from "@/lib/not-found";
 import { DeleteImageDialog } from "./delete-image-dialog";
 import { PullBox } from "./pull-box";
@@ -12,8 +13,10 @@ import { RemoveTagDialog } from "./remove-tag-dialog";
 import { RepoHeader } from "./repo-header";
 import {
   ALL,
+  checkDigests,
   imageTags,
   type TagFilters,
+  type TagRowItem,
   type TagSort,
   tagRows,
   visibleTags,
@@ -37,6 +40,11 @@ export function RepoPage({ name }: { name: string }) {
   const [opened, setOpened] = useState(new Set<string>());
   const [open, setOpen] = useState<Open | null>(null);
   const close = () => setOpen(null);
+  const check = useRequestCheck(name);
+  const checking = useOpenChecks(
+    name,
+    data?.tags.flatMap((tag) => checkDigests({ tag })) ?? [],
+  );
 
   if (isNotFound(error)) notFound();
 
@@ -46,6 +54,15 @@ export function RepoPage({ name }: { name: string }) {
         ? new Set([...prev].filter((other) => other !== tag))
         : new Set([...prev, tag]),
     );
+  }
+
+  function askCheck(row: TagRowItem) {
+    check.mutate({
+      target: row.platform
+        ? { digest: row.platform.digest }
+        : { tag: row.tag.tag },
+      digests: checkDigests(row),
+    });
   }
 
   return (
@@ -81,6 +98,8 @@ export function RepoPage({ name }: { name: string }) {
             )}
             opened={opened}
             onToggle={toggle}
+            checking={checking}
+            onCheck={askCheck}
             onRemoveTag={({ tag }) => setOpen({ kind: "remove", tag })}
             onDeleteImage={({ digest }) =>
               setOpen({

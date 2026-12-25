@@ -317,12 +317,12 @@
     "col": {
       "issue": "Lỗ hổng",
       "level": "Mức độ",
-      "package": "Gói",
+      "package": "Thư viện",
       "yourVersion": "Bản đang dùng",
       "fixedIn": "Bản đã sửa",
       "description": "Mô tả"
     },
-    "noFix": "Chưa có bản sửa",
+    "noFix": "Chưa có bản vá",
     "pickLevel": "Chọn mức độ để xem lỗ hổng",
     "envValue": {
       "show": "Hiện giá trị",
@@ -334,15 +334,15 @@
     },
     "checkedWithData": "Kiểm tra {time} · dữ liệu bảo mật ngày {date}",
     "failedReason": "Kiểm tra thất bại · {reason}",
-    "hasFix": "Đã có bản sửa",
-    "filterPackage": "Lọc theo gói",
+    "hasFix": "Đã có bản vá",
+    "filterPackage": "Lọc theo thư viện",
     "detail": {
       "score": "Điểm",
       "published": "Ngày công bố",
-      "fixStatus": "Tình trạng bản sửa",
+      "fixStatus": "Tình trạng bản vá",
       "foundIn": "Tìm thấy ở"
     },
-    "osPackage": "Gói hệ điều hành",
+    "osPackage": "Thư viện hệ điều hành",
     "fixStatus": {
       "fixed": "Đã sửa ở bản {version}",
       "affected": "Bị ảnh hưởng",
@@ -350,7 +350,8 @@
     },
     "noIssuesAtLevels": "Không có lỗ hổng ở các mức này",
     "layers": "Lớp",
-    "vulnerabilities": "Lỗ hổng bảo mật"
+    "vulnerabilities": "Lỗ hổng bảo mật",
+    "showIssue": "Hiện chi tiết của {id}"
   },
   "severity": {
     "critical": "Nghiêm trọng",

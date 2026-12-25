@@ -11,9 +11,10 @@ import { platformLabel } from "@/features/image/config";
 import { useFormat } from "@/hooks/use-format";
 import { cn } from "@/lib/utils";
 import type { RepoTag } from "@/types/api";
+import { CheckAgain } from "./check-again";
 import { PlatformToggle } from "./platform-toggle";
 import { SecurityBadges, TagName } from "./tag-cells";
-import type { TagRowItem } from "./tags";
+import { checkDigests, type TagRowItem } from "./tags";
 
 const APPROXIMATE = "~";
 const NONE = "—";
@@ -24,6 +25,8 @@ type TagsTableProps = {
   rows: TagRowItem[];
   opened: Set<string>;
   onToggle: (tag: string) => void;
+  checking: string[];
+  onCheck: (row: TagRowItem) => void;
   onRemoveTag: (row: RepoTag) => void;
   onDeleteImage: (row: RepoTag) => void;
 };
@@ -34,6 +37,8 @@ export function TagsTable({
   rows,
   opened,
   onToggle,
+  checking,
+  onCheck,
   onRemoveTag,
   onDeleteImage,
 }: TagsTableProps) {
@@ -119,10 +124,22 @@ export function TagsTable({
     {
       key: "security",
       header: t("repo.col.security"),
-      cell: ({ tag, platform }) => {
-        const vulns = (platform ?? tag).vulns;
+      cell: (row) => {
+        const { tag, platform } = row;
+        const { vulns, canCheck } = platform ?? tag;
         return vulns ? (
-          <SecurityBadges vulns={vulns} href={imageHref(tag.tag)} />
+          <span className="inline-flex flex-wrap items-center gap-1">
+            <SecurityBadges vulns={vulns} href={imageHref(tag.tag)} />
+            {canCheck && (
+              <CheckAgain
+                target={platform ? platformLabel(platform) : tag.tag}
+                checking={checkDigests(row).some((digest) =>
+                  checking.includes(digest),
+                )}
+                onCheck={() => onCheck(row)}
+              />
+            )}
+          </span>
         ) : (
           <span className="text-muted-foreground">{NONE}</span>
         );
