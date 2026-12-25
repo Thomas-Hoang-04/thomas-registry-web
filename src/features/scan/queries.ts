@@ -9,8 +9,9 @@ import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 import { toast } from "sonner";
 import { editErrorKey } from "@/lib/errors";
-import { type CheckTarget, readScan, requestCheck } from "./api";
-import { isOpen } from "./check";
+import type { RecentCheck } from "@/types/api";
+import { type CheckTarget, readScan, readScans, requestCheck } from "./api";
+import { isOpen, splitRef } from "./check";
 
 const SCAN_POLL_MS = 5_000;
 
@@ -33,6 +34,28 @@ function openScanQuery(name: string, digest: string) {
 
 export function useScan(name: string, digest: string) {
   return useQuery(scanQuery(name, digest));
+}
+
+export function useScans() {
+  return useQuery({
+    queryKey: ["scans"],
+    queryFn: readScans,
+    refetchInterval: SCAN_POLL_MS,
+  });
+}
+
+export function useRetryCheck() {
+  const t = useTranslations();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ ref, digest }: RecentCheck) =>
+      requestCheck(splitRef(ref).name, { digest }),
+    onSuccess: () => {
+      toast.success(t("security.queued"));
+      return queryClient.invalidateQueries({ queryKey: ["scans"] });
+    },
+    onError: (error) => toast.error(t(`error.${editErrorKey(error)}`)),
+  });
 }
 
 export function useRequestCheck(name: string) {

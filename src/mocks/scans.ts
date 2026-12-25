@@ -1,5 +1,20 @@
-import type { Scan, ScanError } from "@/types/api";
-import { FIXTURE_NOW, image, repo, scan, secretScan } from "./fixtures";
+import type {
+  QueuedCheck,
+  RecentCheck,
+  Scan,
+  ScanError,
+  Scans,
+} from "@/types/api";
+import {
+  FIXTURE_NOW,
+  image,
+  me,
+  repo,
+  scan,
+  scans,
+  scansDown,
+  secretScan,
+} from "./fixtures";
 
 const QUEUED_MS = 3_000;
 const CHECK_MS = 12_000;
@@ -33,20 +48,33 @@ const BY_USER: Record<string, Scan> = {
   scanerror: failed("scan_error"),
 };
 
+const SCANS_BY_USER: Record<string, Scans> = {
+  empty: { ...scans, queue: [] },
+  scannerdown: scansDown,
+};
+
 const BY_STATUS = { none: never, failed: failed("timeout"), done: clean };
 
 const PLATFORMS = repo.tags.flatMap(({ platforms }) => platforms);
 const askedAt = new Map<string, number>();
 
 export function ask(digest?: string, tag?: string) {
-  repo.tags
-    .flatMap((row) =>
-      row.platforms.filter((p) => row.tag === tag || p.digest === digest),
-    )
-    .filter((p) => Date.now() - (askedAt.get(p.digest) ?? 0) >= CHECK_MS)
-    .forEach((p) => {
-      askedAt.set(p.digest, Date.now());
-    });
+  const tagged = repo.tags
+    .filter((row) => row.tag === tag)
+    .flatMap(({ platforms }) => platforms.map((p) => p.digest));
+  for (const asked of digest ? [digest] : tagged)
+    if (!openStatus(asked)) askedAt.set(asked, Date.now());
+}
+
+function openStatus(
+  digest: string,
+  scanner: Scans["scanner"] = "up",
+): QueuedCheck["status"] | undefined {
+  const asked = askedAt.get(digest);
+  if (!asked) return undefined;
+  const waited = Date.now() - asked;
+  if (scanner === "down" || waited < QUEUED_MS) return "queued";
+  return waited < CHECK_MS ? "running" : undefined;
 }
 
 export function scanOf(digest: string | null, user: string): Scan | undefined {
@@ -55,10 +83,38 @@ export function scanOf(digest: string | null, user: string): Scan | undefined {
   const last = image.platforms.some((p) => p.digest === digest)
     ? (BY_USER[user] ?? scan)
     : BY_STATUS[platform.vulns.status];
-  const asked = askedAt.get(platform.digest);
-  if (!asked) return last;
-  const waited = Date.now() - asked;
-  if (waited < QUEUED_MS) return { ...last, status: "queued" };
-  if (waited < CHECK_MS) return { ...last, status: "running" };
+  if (!askedAt.has(platform.digest)) return last;
+  const status = openStatus(platform.digest, SCANS_BY_USER[user]?.scanner);
+  if (status) return { ...last, status };
   return { ...scan, scannedAt: FIXTURE_NOW.toISOString() };
+}
+
+export function scansOf(user: string): Scans {
+  const base = SCANS_BY_USER[user] ?? scans;
+  const queue = [...base.queue];
+  const again: RecentCheck[] = [];
+  const recent: RecentCheck[] = [];
+  for (const check of base.recent) {
+    const { ref, digest, platform } = check;
+    const status = openStatus(digest, base.scanner);
+    if (status)
+      queue.push({
+        ref,
+        digest,
+        platform,
+        reason: "manual",
+        requestedBy: me.username,
+        status,
+      });
+    else if (askedAt.has(digest))
+      again.push({
+        ...check,
+        counts: scan.counts,
+        error: null,
+        tookMs: CHECK_MS - QUEUED_MS,
+        finishedAt: FIXTURE_NOW.toISOString(),
+      });
+    else recent.push(check);
+  }
+  return { ...base, queue, recent: [...again, ...recent] };
 }

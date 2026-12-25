@@ -27,6 +27,7 @@ import type {
   RepoTag,
   Rules,
   Scan,
+  Scans,
   TagsChanged,
   TotpSetup,
   Vulns,
@@ -1130,6 +1131,94 @@ export const secretScan: Scan = {
       cvssVector: null,
       publishedAt: null,
       fixStatus: null,
+    },
+  ],
+};
+
+export const scans: Scans = {
+  scanner: "up",
+  dbUpdatedAt: scan.dbUpdatedAt,
+  images: { checked: 17, total: 19 },
+  queue: [
+    {
+      ref: "notiguide/backend:dev-7f3c2a1",
+      digest: DEV[0].digest,
+      platform: ARM64,
+      reason: "push",
+      requestedBy: null,
+      status: "running",
+    },
+    {
+      ref: "hub/api:1.0.0",
+      digest: sha256("c41d", "2e90"),
+      platform: ARM64,
+      reason: "manual",
+      requestedBy: "thomas",
+      status: "queued",
+    },
+  ],
+  recent: [
+    {
+      ref: "notiguide/backend:2.3.0",
+      digest: CURRENT[1].digest,
+      platform: ARM64,
+      counts: scan.counts,
+      tookMs: 48_000,
+      finishedAt: ago(2 * HOUR),
+      error: null,
+    },
+    {
+      ref: "notiguide/backend:2.3.0",
+      digest: CURRENT[0].digest,
+      platform: AMD64,
+      counts: scan.counts,
+      tookMs: 51_000,
+      finishedAt: ago(2 * HOUR + MINUTE),
+      error: null,
+    },
+    {
+      ref: "jetson/edge-agent:0.6.0",
+      digest: sha256("b7e2", "19f0"),
+      platform: ARM64,
+      counts: null,
+      tookMs: 600_000,
+      finishedAt: ago(12 * HOUR + 18 * MINUTE),
+      error: "timeout",
+    },
+    {
+      ref: "infra/caddy:2.10.2",
+      digest: sha256("7d1e", "4a20"),
+      platform: ARM64,
+      counts: { critical: 0, high: 2, medium: 1, low: 4 },
+      tookMs: 19_000,
+      finishedAt: ago(12 * HOUR + 24 * MINUTE),
+      error: null,
+    },
+    {
+      ref: "notiguide/admin-web:1.8.1",
+      digest: sha256("91c0", "77ab"),
+      platform: ARM64,
+      counts: { critical: 0, high: 0, medium: 0, low: 0 },
+      tookMs: 12_000,
+      finishedAt: ago(12 * HOUR + 27 * MINUTE),
+      error: null,
+    },
+  ],
+};
+
+export const scansDown: Scans = {
+  ...scans,
+  scanner: "down",
+  dbUpdatedAt: null,
+  queue: [
+    ...scans.queue.map((check) => ({ ...check, status: "queued" as const })),
+    {
+      ref: "infra/caddy:2.10.2",
+      digest: sha256("e05a", "8c13"),
+      platform: AMD64,
+      reason: "nightly",
+      requestedBy: null,
+      status: "queued",
     },
   ],
 };

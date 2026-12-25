@@ -17,6 +17,11 @@ export function isOpen(scan: Scan | undefined) {
   return scan?.status === "queued" || scan?.status === "running";
 }
 
+export function splitRef(ref: string) {
+  const colon = ref.lastIndexOf(":");
+  return { name: ref.slice(0, colon), tag: ref.slice(colon + 1) };
+}
+
 export function findingKey({ id, pkg, installed }: Finding) {
   return `${id} ${pkg} ${installed}`;
 }

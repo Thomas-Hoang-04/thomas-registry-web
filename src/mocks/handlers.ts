@@ -55,7 +55,7 @@ import {
   totpSetup,
 } from "./fixtures";
 import { removals } from "./removals";
-import { ask, scanOf } from "./scans";
+import { ask, scanOf, scansOf } from "./scans";
 
 const SESSION_COOKIE = "__Host-session";
 const OFFLINE_USER = "offline";
@@ -106,7 +106,8 @@ const TOKEN_NAME_MAX = 64;
 const RETENTION_PATH = "/api/retention";
 const PREVIEW_PATH = "/api/retention-preview/";
 const LIVE_USER = "live";
-const SCAN_PATH = "/api/scans/";
+const SCANS_PATH = "/api/scans";
+const SCAN_PATH = `${SCANS_PATH}/`;
 
 const CUSTOM_RULES_BY_USER: Record<string, RepoRule[]> = {
   [EMPTY_USER]: [],
@@ -571,6 +572,20 @@ export const handlers = [
         pushedAt: fromNow(row.pushedAt),
       })),
     );
+  }),
+  http.get(SCANS_PATH, ({ cookies }) => {
+    const user = cookies[SESSION_COOKIE];
+    if (user === BROKEN_USER)
+      return refused(500, "internal", "Something went wrong");
+    const found = scansOf(user);
+    return HttpResponse.json({
+      ...found,
+      dbUpdatedAt: found.dbUpdatedAt && fromNow(found.dbUpdatedAt),
+      recent: found.recent.map((check) => ({
+        ...check,
+        finishedAt: fromNow(check.finishedAt),
+      })),
+    });
   }),
   http.get(`${SCAN_PATH}*`, ({ request, cookies }) => {
     const url = new URL(request.url);

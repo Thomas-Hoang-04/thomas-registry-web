@@ -165,6 +165,33 @@ export type Scan = {
   findings: Finding[];
 };
 
+export type CheckRow = {
+  ref: string;
+  digest: string;
+  platform: Platform;
+};
+
+export type QueuedCheck = CheckRow & {
+  reason: "push" | "nightly" | "manual";
+  requestedBy: string | null;
+  status: "queued" | "running";
+};
+
+export type RecentCheck = CheckRow & {
+  counts: Counts | null;
+  tookMs: number;
+  finishedAt: string;
+  error: ScanError | null;
+};
+
+export type Scans = {
+  scanner: "up" | "down";
+  dbUpdatedAt: string | null;
+  images: { checked: number; total: number };
+  queue: QueuedCheck[];
+  recent: RecentCheck[];
+};
+
 export type RepoPlatform = Platform & {
   digest: string;
   sizeBytes: number;

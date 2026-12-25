@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { scan } from "@/mocks/fixtures";
 import type { Scan } from "@/types/api";
-import { findingKey, isOpen, visibleFindings } from "./check";
+import { findingKey, isOpen, splitRef, visibleFindings } from "./check";
 
 const ALL = { levels: ["critical", "high", "medium", "low"], pkg: "" } as const;
 
@@ -42,4 +42,11 @@ test("a check is open while it waits or runs", () => {
   expect(open("queued") && open("running")).toBe(true);
   expect(open("none") || open("done") || open("failed")).toBe(false);
   expect(isOpen(undefined)).toBe(false);
+});
+
+test("a check's ref is the repository, then the tag", () => {
+  expect(splitRef("notiguide/backend:2.3.0")).toEqual({
+    name: "notiguide/backend",
+    tag: "2.3.0",
+  });
 });

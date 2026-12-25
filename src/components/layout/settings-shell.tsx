@@ -6,7 +6,7 @@ import { SettingsHeader } from "@/components/layout/settings-header";
 import { useMe } from "@/features/auth/queries";
 import { usePathname } from "@/i18n/navigation";
 
-const ADMIN_PATHS = ["/settings/retention"];
+const ADMIN_PATHS = ["/settings/retention", "/settings/scanner"];
 
 export function SettingsShell({ children }: { children: ReactNode }) {
   const { data: me } = useMe();
