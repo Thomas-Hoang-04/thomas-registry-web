@@ -3,7 +3,7 @@ import { violations } from "./axe";
 import { open, SCREENS, signIn } from "./hub";
 
 const OUTSIDE_LANDMARKS = "region:";
-const FORMATS = { "HTML page": "html", PDF: "pdf", CSV: "csv", JSON: "json" };
+const FORMATS = { HTML: "html", PDF: "pdf", CSV: "csv", JSON: "json" };
 
 for (const colorScheme of ["light", "dark"] as const)
   test.describe(colorScheme, () => {

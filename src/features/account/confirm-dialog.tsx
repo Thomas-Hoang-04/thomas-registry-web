@@ -83,7 +83,7 @@ export function ConfirmDialog({
       }
     >
       <p className="m-0 text-muted-foreground text-sm">{body}</p>
-      <form id={`${id}-form`} onSubmit={submit}>
+      <form id={`${id}-form`} onSubmit={submit} className="empty:hidden">
         {!usePasskey && (
           <Field
             label={t("auth.password")}

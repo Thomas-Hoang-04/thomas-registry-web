@@ -82,6 +82,11 @@
   --color-platform-row: var(--platform-row);
   --color-tooltip: var(--tooltip);
   --color-tooltip-foreground: var(--tooltip-foreground);
+  --text-xs--line-height: 1.5;
+  --text-sm--line-height: 1.5;
+  --text-lg--line-height: 1.5;
+  --text-xl--line-height: 1.5;
+  --text-2xl--line-height: 1.5;
   --shadow-card: var(--card-shadow);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -339,7 +344,6 @@
 
 @utility frost {
   backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
 }
 
 @utility link {

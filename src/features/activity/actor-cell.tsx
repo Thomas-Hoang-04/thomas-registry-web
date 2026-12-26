@@ -33,7 +33,7 @@ export function ActorCell({ action, actor, unexpected }: ActivityRow) {
           <button
             type="button"
             aria-description={t(`unexpected.${unexpected}`)}
-            className="cursor-default rounded-full"
+            className="flex cursor-default rounded-full"
           >
             <Badge variant="warning">
               <TriangleAlert aria-hidden className="size-3" />

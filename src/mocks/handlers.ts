@@ -106,6 +106,7 @@ const TOKEN_NAME_MAX = 64;
 const RETENTION_PATH = "/api/retention";
 const PREVIEW_PATH = "/api/retention-preview/";
 const LIVE_USER = "live";
+const CLEAN_USER = "clean";
 const SCANS_PATH = "/api/scans";
 const SCAN_PATH = `${SCANS_PATH}/`;
 
@@ -380,6 +381,8 @@ export const handlers = [
     HttpResponse.json({
       ...overview,
       gc: GC_BY_USER[cookies[SESSION_COOKIE]] ?? overview.gc,
+      needsAttention:
+        cookies[SESSION_COOKIE] === CLEAN_USER ? [] : overview.needsAttention,
       stale: cookies[SESSION_COOKIE] === OFFLINE_USER,
     }),
   ),

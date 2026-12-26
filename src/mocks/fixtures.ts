@@ -47,7 +47,7 @@ function ago(ms: number) {
 const KB = 1_000;
 
 function sha256(head: string, tail: string) {
-  return `sha256:${head}${"0".repeat(56)}${tail}`;
+  return `sha256:${head}${tail}${"0".repeat(56)}`;
 }
 
 const SYSTEM_ACCOUNTS = ["hub-bot", "ci-bot"];
@@ -551,9 +551,9 @@ const BUILD_STEPS = [
   "COPY build/libs/app.jar /app/app.jar",
 ];
 
-function layers(arch: string, sizes: number[]) {
+function layers(tail: string, sizes: number[]) {
   return sizes.map((sizeBytes, i) => ({
-    digest: sha256(arch.slice(0, 4), String(i).padStart(4, "0")),
+    digest: sha256(`1a7${i}`, tail),
     sizeBytes,
     compression: "zstd",
     command: BUILD_STEPS[i],
@@ -576,7 +576,7 @@ export const image: ImageDetail = {
       digest: sha256("a91e", "44c0"),
       sizeBytes: 168 * MB,
       config: IMAGE_CONFIG,
-      layers: layers(AMD64.arch, [
+      layers: layers("44c0", [
         29.1 * MB,
         18.6 * MB,
         55.1 * MB,
@@ -589,7 +589,7 @@ export const image: ImageDetail = {
       digest: sha256("7d02", "be31"),
       sizeBytes: 166.9 * MB,
       config: IMAGE_CONFIG,
-      layers: layers(ARM64.arch, [
+      layers: layers("be31", [
         28.9 * MB,
         18.2 * MB,
         54.6 * MB,
@@ -771,16 +771,18 @@ export const gcFailed: Overview["gc"] = {
   nextRun: ago(-(5 * DAY + 10 * HOUR + 30 * MINUTE)),
 };
 
+const MEMBER_DIGEST = sha256("8d17", "a4c3");
+
 export const memberRepo: RepoDetail = {
   ...repo,
   tags: repo.tags.map((row) => ({
     ...row,
     canRemoveTag: row.pushedBy === member.username,
     canDeleteImage: false,
-    canCheck: false,
+    canCheck: row.digest === MEMBER_DIGEST,
     platforms: row.platforms.map((platform) => ({
       ...platform,
-      canCheck: false,
+      canCheck: row.digest === MEMBER_DIGEST,
     })),
   })),
 };

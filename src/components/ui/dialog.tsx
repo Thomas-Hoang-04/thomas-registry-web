@@ -28,7 +28,10 @@ type LayoutProps = Omit<DialogProps, "open" | "onOpenChange">;
 function Layout({ width, title, children, footer, className }: LayoutProps) {
   return (
     <BaseDialog.Portal>
-      <BaseDialog.Backdrop className="fixed inset-0 z-50 bg-scrim" />
+      <BaseDialog.Backdrop
+        forceRender
+        className="fixed inset-0 z-50 bg-scrim"
+      />
       <BaseDialog.Viewport className="fixed inset-0 z-50 flex items-center justify-center p-4">
         <BaseDialog.Popup
           className={cn(
