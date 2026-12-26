@@ -4,15 +4,29 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { LoadFailed } from "@/features/cleanup/load-failed";
+import type { ImageDetail } from "@/types/api";
 import { type FindingFilters, isOpen, visibleFindings } from "./check";
 import { FindingsTable } from "./findings-table";
 import { FindingsToolbar } from "./findings-toolbar";
 import { useRequestCheck, useScan } from "./queries";
+import { ReportMenu } from "./report/report-menu";
 import { ScanLine } from "./scan-line";
 
-type SecurityCardProps = { name: string; digest: string; canCheck: boolean };
+type SecurityCardProps = {
+  name: string;
+  tag: string;
+  image: ImageDetail;
+  digest: string;
+  canCheck: boolean;
+};
 
-export function SecurityCard({ name, digest, canCheck }: SecurityCardProps) {
+export function SecurityCard({
+  name,
+  tag,
+  image,
+  digest,
+  canCheck,
+}: SecurityCardProps) {
   const t = useTranslations();
   const { data: scan, isError, refetch } = useScan(name, digest);
   const check = useRequestCheck(name);
@@ -39,17 +53,20 @@ export function SecurityCard({ name, digest, canCheck }: SecurityCardProps) {
             <h2 className="font-semibold text-sm">{t("image.security")}</h2>
             <ScanLine scan={scan} />
           </div>
-          {canCheck && (
-            <Button
-              disabled={waiting}
-              onClick={() =>
-                check.mutate({ target: { digest }, digests: [digest] })
-              }
-            >
-              <ScanSearch />
-              {label()}
-            </Button>
-          )}
+          <div className="flex flex-wrap gap-2">
+            {scan.counts && <ReportMenu name={name} tag={tag} image={image} />}
+            {canCheck && (
+              <Button
+                disabled={waiting}
+                onClick={() =>
+                  check.mutate({ target: { digest }, digests: [digest] })
+                }
+              >
+                <ScanSearch />
+                {label()}
+              </Button>
+            )}
+          </div>
         </div>
         {scan.counts && scan.findings.length === 0 && (
           <p className="flex items-center justify-center gap-2 border-t px-4 py-10 text-muted-foreground">

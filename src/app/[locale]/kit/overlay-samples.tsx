@@ -97,7 +97,7 @@ export function OverlaySamples() {
             id={passwordId}
             type="password"
             autoComplete="current-password"
-            className="h-9 rounded-lg border border-input bg-surface px-3 text-foreground text-sm outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-1"
+            className="h-9 rounded-lg border border-input bg-surface px-3 text-foreground text-sm"
           />
         </div>
       </Dialog>

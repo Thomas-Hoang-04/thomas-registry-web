@@ -38,7 +38,7 @@ export function ResponsiveOptions<T extends string>({
       >
         <Select.Trigger
           aria-label={label}
-          className="flex h-9 w-full cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg border border-input bg-surface pr-2 pl-3 text-foreground text-sm outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-1 md:hidden"
+          className="flex h-9 w-full cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg border border-input bg-surface pr-2 pl-3 text-foreground text-sm md:hidden"
         >
           <span className="text-[13px] text-muted-foreground">{label}</span>
           <Select.Value className="truncate font-semibold" />

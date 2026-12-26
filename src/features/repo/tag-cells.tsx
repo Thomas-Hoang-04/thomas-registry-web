@@ -45,15 +45,14 @@ export function SecurityBadges({ vulns, href }: SecurityBadgesProps) {
   }));
 
   return (
-    <Link
-      href={href}
-      aria-label={t("repo.securityLabel", {
-        badges: badges.map(({ text }) => text).join(", "),
-      })}
-      className="inline-flex flex-wrap gap-1.5"
-    >
+    <Link href={href} className="relative inline-flex flex-wrap gap-1.5">
+      <span className="sr-only">
+        {t("repo.securityLabel", {
+          badges: badges.map(({ text }) => text).join(", "),
+        })}
+      </span>
       {badges.map(({ variant, text }) => (
-        <Badge key={text} variant={variant}>
+        <Badge key={text} variant={variant} aria-hidden>
           {text}
         </Badge>
       ))}

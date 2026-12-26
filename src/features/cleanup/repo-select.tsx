@@ -25,7 +25,7 @@ export function RepoSelect({ names, value, onChange }: RepoSelectProps) {
         <Select.Label className="font-medium text-sm">
           {t("col.repo")}
         </Select.Label>
-        <Select.Trigger className="flex h-9 w-full cursor-pointer items-center justify-between rounded-lg border border-border bg-surface pr-1.5 pl-2.5 font-medium text-foreground text-sm outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-1">
+        <Select.Trigger className="flex h-9 w-full cursor-pointer items-center justify-between rounded-lg border border-border bg-surface pr-1.5 pl-2.5 font-medium text-foreground text-sm">
           <Select.Value className="truncate" />
           <ChevronDown
             aria-hidden

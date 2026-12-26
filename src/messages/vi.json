@@ -313,13 +313,13 @@
     "security": "Lỗ hổng bảo mật",
     "checked": "Kiểm tra {time}",
     "checkNow": "Kiểm tra ngay",
-    "checkingSoon": "Sắp kiểm tra",
+    "checkingSoon": "Chờ kiểm tra",
     "col": {
       "issue": "Lỗ hổng",
       "level": "Mức độ",
       "package": "Thư viện",
-      "yourVersion": "Bản đang dùng",
-      "fixedIn": "Bản đã sửa",
+      "yourVersion": "Bản hiện tại",
+      "fixedIn": "Bản vá",
       "description": "Mô tả"
     },
     "noFix": "Chưa có bản vá",
@@ -344,11 +344,32 @@
     },
     "osPackage": "Thư viện hệ điều hành",
     "fixStatus": {
-      "fixed": "Đã sửa ở bản {version}",
+      "fixed": "Đã vá ở bản {version}",
       "affected": "Bị ảnh hưởng",
-      "willNotFix": "Sẽ không được sửa"
+      "willNotFix": "Sẽ không có bản vá"
     },
     "noIssuesAtLevels": "Không có lỗ hổng ở các mức này",
+    "report": {
+      "button": "Báo cáo",
+      "html": {
+        "label": "HTML",
+        "hint": "Trình chiếu"
+      },
+      "pdf": {
+        "label": "PDF",
+        "hint": "Chia sẻ/Lưu trữ"
+      },
+      "csv": {
+        "label": "CSV",
+        "hint": "Bảng tính"
+      },
+      "json": {
+        "label": "JSON",
+        "hint": "Công cụ phân tích"
+      },
+      "title": "Báo cáo bảo mật",
+      "made": "tạo lúc {time}"
+    },
     "layers": "Lớp",
     "vulnerabilities": "Lỗ hổng bảo mật",
     "showIssue": "Hiện chi tiết của {id}"

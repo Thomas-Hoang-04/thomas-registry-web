@@ -318,11 +318,11 @@
       "issue": "Issue",
       "level": "Level",
       "package": "Package",
-      "yourVersion": "Your version",
-      "fixedIn": "Fixed in",
+      "yourVersion": "Current version",
+      "fixedIn": "Patched version",
       "description": "Description"
     },
-    "noFix": "No fix yet",
+    "noFix": "No patch yet",
     "pickLevel": "Pick a level to see issues",
     "envValue": {
       "show": "Show value",
@@ -339,16 +339,37 @@
     "detail": {
       "score": "Score",
       "published": "Published",
-      "fixStatus": "Fix status",
+      "fixStatus": "Patch status",
       "foundIn": "Found in"
     },
     "osPackage": "OS package",
     "fixStatus": {
-      "fixed": "Fixed in {version}",
+      "fixed": "Patched in {version}",
       "affected": "Affected",
-      "willNotFix": "Won't be fixed"
+      "willNotFix": "Won't be patched"
     },
     "noIssuesAtLevels": "No issues at these levels",
+    "report": {
+      "button": "Report",
+      "html": {
+        "label": "HTML",
+        "hint": "Display"
+      },
+      "pdf": {
+        "label": "PDF",
+        "hint": "Share/Archive"
+      },
+      "csv": {
+        "label": "CSV",
+        "hint": "Spreadsheet"
+      },
+      "json": {
+        "label": "JSON",
+        "hint": "Programmatic tools"
+      },
+      "title": "Security report",
+      "made": "made {time}"
+    },
     "layers": "Layers",
     "vulnerabilities": "Vulnerabilities",
     "showIssue": "Show details for {id}"

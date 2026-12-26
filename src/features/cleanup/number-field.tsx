@@ -37,7 +37,7 @@ export function NumberField({
             onChange(target.value === "" ? null : Number(target.value))
           }
           aria-invalid={!valid}
-          className="h-9 w-24 rounded-lg border border-input bg-surface px-3 font-numbers text-foreground text-sm tabular-nums outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-1 aria-invalid:border-destructive-text"
+          className="h-9 w-24 rounded-lg border border-input bg-surface px-3 font-numbers text-foreground text-sm tabular-nums aria-invalid:border-destructive-text"
         />
         <span className="text-muted-foreground">{unit}</span>
       </div>

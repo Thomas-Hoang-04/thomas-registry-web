@@ -7,7 +7,7 @@ export const SEVERITIES = ["critical", "high", "medium", "low"] as const;
 export type Severity = (typeof SEVERITIES)[number];
 
 export const pillVariants = cva(
-  "inline-flex h-7.5 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full border px-2.5 font-semibold text-[13px] focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-1",
+  "inline-flex h-7.5 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full border px-2.5 font-semibold text-[13px]",
   {
     variants: {
       tone: {

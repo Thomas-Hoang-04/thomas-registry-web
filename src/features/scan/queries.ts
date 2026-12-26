@@ -17,7 +17,7 @@ const SCAN_POLL_MS = 5_000;
 
 type Ask = { target: CheckTarget; digests: string[] };
 
-function scanQuery(name: string, digest: string) {
+export function scanQuery(name: string, digest: string) {
   return queryOptions({
     queryKey: ["scan", name, digest],
     queryFn: () => readScan(name, digest),

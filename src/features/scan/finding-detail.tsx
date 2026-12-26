@@ -2,13 +2,10 @@ import { useTranslations } from "next-intl";
 import { KeyValue } from "@/components/ui/key-value";
 import { useFormat } from "@/hooks/use-format";
 import type { Finding } from "@/types/api";
+import { FIX_STATUS } from "./check";
 
 const NONE = "—";
 const MONO = "font-code text-xs";
-const FIX_STATUS: Record<string, "affected" | "willNotFix"> = {
-  affected: "affected",
-  will_not_fix: "willNotFix",
-};
 
 export function FindingDetail({ finding }: { finding: Finding }) {
   const t = useTranslations("image");

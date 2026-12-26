@@ -14,7 +14,7 @@ export function AppCard({ mfa }: { mfa: Mfa }) {
   const t = useTranslations();
   const format = useFormat();
   const refresh = useRefreshTwoStep();
-  const { withApp, isPending, dialogs } = useTurnOn();
+  const { withApp, dialogs } = useTurnOn();
   const [removing, setRemoving] = useState(false);
 
   return (
@@ -40,12 +40,7 @@ export function AppCard({ mfa }: { mfa: Mfa }) {
           {t("mfa.app.remove.label")}
         </Button>
       ) : (
-        <Button
-          variant="primary"
-          size="sm"
-          disabled={isPending}
-          onClick={withApp}
-        >
+        <Button variant="primary" size="sm" onClick={withApp}>
           {t("mfa.app.setUp")}
         </Button>
       )}

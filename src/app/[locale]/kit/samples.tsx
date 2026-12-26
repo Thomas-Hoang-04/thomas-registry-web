@@ -67,6 +67,7 @@ export function Samples() {
         <Badge variant="success">{t("security.ok")}</Badge>
         <Badge variant="muted">{t("repo.artifact")}</Badge>
         <Badge variant="primary">amd64</Badge>
+        <Badge variant="arm">arm64</Badge>
         <Badge variant="action" className="font-code font-semibold">
           latest
         </Badge>

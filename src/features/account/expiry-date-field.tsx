@@ -43,7 +43,7 @@ export function ExpiryDateField({
         <PopoverTrigger
           id={`${id}-date`}
           aria-labelledby={`${id} ${id}-date`}
-          className="flex h-9 w-full cursor-pointer items-center justify-between rounded-lg border border-border bg-surface px-2.5 text-foreground text-sm outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-1"
+          className="flex h-9 w-full cursor-pointer items-center justify-between rounded-lg border border-border bg-surface px-2.5 text-foreground text-sm"
         >
           {format.day(value)}
           <CalendarDays aria-hidden className="size-4 text-muted-foreground" />

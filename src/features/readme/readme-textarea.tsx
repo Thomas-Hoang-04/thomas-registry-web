@@ -50,7 +50,7 @@ export function ReadmeTextarea({
         onChange={(event) => onChange(event.target.value)}
         onPaste={paste}
         {...dropArea}
-        className="field-sizing-content block min-h-90 w-full resize-y rounded-lg border bg-surface px-3.5 py-3 font-code text-[13px] leading-[1.6] focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-1"
+        className="field-sizing-content block min-h-90 w-full resize-y rounded-lg border bg-surface px-3.5 py-3 font-code text-[13px] leading-[1.6]"
       />
       {dropping && <DropBox label={t("drop")} />}
     </div>

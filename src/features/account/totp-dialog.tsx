@@ -17,7 +17,7 @@ const QR_MARGIN = 2;
 const KEY_GROUP = /.{1,4}/g;
 
 const codeField =
-  "h-9 w-full max-w-50 rounded-lg border border-input bg-surface px-3 font-code text-[18px] text-foreground tracking-[0.2em] outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-1 aria-invalid:border-destructive-text";
+  "h-9 w-full max-w-50 rounded-lg border border-input bg-surface px-3 font-code text-[18px] text-foreground tracking-[0.2em] aria-invalid:border-destructive-text";
 
 type TotpDialogProps = {
   setup: TotpSetup;

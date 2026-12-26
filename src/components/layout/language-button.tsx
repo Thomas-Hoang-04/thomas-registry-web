@@ -19,7 +19,6 @@ export function LanguageButton({ className }: { className?: string }) {
     <Button
       variant="ghost"
       size="sm"
-      aria-label={t("language")}
       data-leaves
       className={className}
       onClick={() => router.replace(pathname, { locale: OTHER[locale] })}
@@ -30,6 +29,7 @@ export function LanguageButton({ className }: { className?: string }) {
         width={FLAG_WIDTH}
         height={FLAG_HEIGHT}
       />
+      <span className="sr-only">{t("language")}</span>
       {locale.toUpperCase()}
     </Button>
   );

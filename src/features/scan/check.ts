@@ -13,6 +13,11 @@ export const REASON_KEYS = {
   scan_error: "checkFailed",
 } as const satisfies Record<ScanError, string>;
 
+export const FIX_STATUS: Record<string, "affected" | "willNotFix"> = {
+  affected: "affected",
+  will_not_fix: "willNotFix",
+};
+
 export function isOpen(scan: Scan | undefined) {
   return scan?.status === "queued" || scan?.status === "running";
 }

@@ -45,6 +45,20 @@
   },
   "overrides": [
     {
+      "includes": [
+        "src/components/ui/markdown.tsx",
+        "src/features/repos/push-card.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "noLabelWithoutControl": "off",
+            "noNoninteractiveTabindex": "off"
+          }
+        }
+      }
+    },
+    {
       "includes": ["src/components/ui/markdown.tsx"],
       "linter": {
         "rules": {

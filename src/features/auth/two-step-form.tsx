@@ -48,7 +48,7 @@ const FIELDS = {
 } as const;
 
 const field =
-  "w-full min-w-0 rounded-lg border border-input bg-surface px-3 text-center font-code text-foreground outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-1";
+  "w-full min-w-0 rounded-lg border border-input bg-surface px-3 text-center font-code text-foreground";
 
 type TwoStepFormProps = {
   methods: MfaMethod[];

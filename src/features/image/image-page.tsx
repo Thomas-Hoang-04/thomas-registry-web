@@ -56,6 +56,8 @@ export function ImagePage({ name, tag }: { name: string; tag: string }) {
           {me && (
             <SecurityCard
               name={name}
+              tag={tag}
+              image={data}
               digest={platform.digest}
               canCheck={me.admin || data.pushedBy === me.username}
             />

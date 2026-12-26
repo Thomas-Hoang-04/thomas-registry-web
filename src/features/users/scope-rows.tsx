@@ -38,7 +38,7 @@ export function ScopeRows({ rows, onChange, error }: ScopeRowsProps) {
             autoComplete="off"
             spellCheck={false}
             aria-invalid={row.pattern !== "" && !validPattern(row.pattern)}
-            className="h-9 min-w-0 flex-[1_1_200px] rounded-lg border border-input bg-surface px-3 font-code text-foreground text-sm outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-1 aria-invalid:border-destructive-text"
+            className="h-9 min-w-0 flex-[1_1_200px] rounded-lg border border-input bg-surface px-3 font-code text-foreground text-sm aria-invalid:border-destructive-text"
           />
           <ToggleGroup
             label={t("tokens.col.access")}

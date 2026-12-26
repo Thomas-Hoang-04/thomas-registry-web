@@ -21,7 +21,7 @@ type LoginFormProps = {
 };
 
 const field =
-  "h-10 w-full min-w-0 rounded-lg border border-input bg-surface px-3 text-foreground text-sm outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-1";
+  "h-10 w-full min-w-0 rounded-lg border border-input bg-surface px-3 text-foreground text-sm";
 
 export function LoginForm({ notice, onTwoStep }: LoginFormProps) {
   const t = useTranslations();
@@ -92,7 +92,7 @@ export function LoginForm({ notice, onTwoStep }: LoginFormProps) {
               name="password"
               type={showPassword ? "text" : "password"}
               autoComplete="current-password"
-              className="h-9.5 min-w-0 flex-1 bg-transparent px-3 text-foreground text-sm outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-2"
+              className="h-9.5 min-w-0 flex-1 bg-transparent px-3 text-foreground text-sm focus-visible:outline-offset-2"
             />
             <Button
               variant="ghost"

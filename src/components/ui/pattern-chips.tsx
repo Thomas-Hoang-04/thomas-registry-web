@@ -39,7 +39,7 @@ export function PatternChips({ patterns, onChange }: PatternChipsProps) {
               type="button"
               aria-label={t("cleanup.protect.remove", { pattern })}
               onClick={() => onChange(patterns.filter((p) => p !== pattern))}
-              className="inline-flex size-4.5 cursor-pointer items-center justify-center rounded-full focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-1"
+              className="inline-flex size-4.5 cursor-pointer items-center justify-center rounded-full"
             >
               <X aria-hidden className="size-3" />
             </button>
@@ -52,7 +52,7 @@ export function PatternChips({ patterns, onChange }: PatternChipsProps) {
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           placeholder={t("cleanup.protect.add")}
-          className="h-9 min-w-0 flex-1 rounded-lg border border-input bg-surface px-3 font-code text-[13px] text-foreground outline-none placeholder:text-muted-foreground focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-1"
+          className="h-9 min-w-0 flex-1 rounded-lg border border-input bg-surface px-3 font-code text-[13px] text-foreground placeholder:text-muted-foreground"
         />
         <Button onClick={add}>{t("users.add.submit")}</Button>
       </div>

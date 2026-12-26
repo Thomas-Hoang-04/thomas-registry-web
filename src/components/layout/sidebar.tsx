@@ -11,7 +11,7 @@ import { useSheet } from "@/store/sheet";
 import { isCurrent, NAV } from "./nav";
 
 const link =
-  "flex w-full cursor-pointer items-center gap-3 rounded-xl border border-transparent px-4 py-2.5 text-left font-medium text-sm opacity-85 hover:bg-sidebar-hover hover:opacity-100 focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-1 aria-[current=page]:border-sidebar-accent-line aria-[current=page]:bg-sidebar-accent aria-[current=page]:font-semibold aria-[current=page]:text-foreground aria-[current=page]:opacity-100 aria-[current=page]:[&_svg]:text-primary-text [&_svg]:size-5 [&_svg]:shrink-0";
+  "flex w-full cursor-pointer items-center gap-3 rounded-xl border border-transparent px-4 py-2.5 text-left font-medium text-sm opacity-85 hover:bg-sidebar-hover hover:opacity-100 aria-[current=page]:border-sidebar-accent-line aria-[current=page]:bg-sidebar-accent aria-[current=page]:font-semibold aria-[current=page]:text-foreground aria-[current=page]:opacity-100 aria-[current=page]:[&_svg]:text-primary-text [&_svg]:size-5 [&_svg]:shrink-0";
 
 export function Sidebar() {
   const t = useTranslations();

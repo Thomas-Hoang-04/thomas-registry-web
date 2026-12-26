@@ -19,7 +19,7 @@ export function SpaceChart({ repos }: { repos: Overview["repoSizes"] }) {
           <li key={name}>
             <Link
               href={`/r/${name}`}
-              className="group grid h-8.5 grid-cols-[minmax(0,1fr)_64px] items-center gap-3 rounded-md pr-2.5 text-[13px] hover:bg-sidebar-hover focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-1"
+              className="group grid h-8.5 grid-cols-[minmax(0,1fr)_64px] items-center gap-3 rounded-md pr-2.5 text-[13px] hover:bg-sidebar-hover"
             >
               <span className="relative flex h-full min-w-0 items-center">
                 <span

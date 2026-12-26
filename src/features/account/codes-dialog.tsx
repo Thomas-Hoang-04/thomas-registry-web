@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
+import { download } from "@/lib/download";
 
 const CODES_FILE = "thomas-hub-recovery-codes.txt";
 const COPIED_MS = 2000;
@@ -14,15 +15,8 @@ function codesText(codes: string[]) {
   return `${codes.join("\n")}\n`;
 }
 
-function download(codes: string[]) {
-  const url = URL.createObjectURL(
-    new Blob([codesText(codes)], { type: "text/plain" }),
-  );
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = CODES_FILE;
-  link.click();
-  URL.revokeObjectURL(url);
+function codesFile(codes: string[]) {
+  return new Blob([codesText(codes)], { type: "text/plain" });
 }
 
 type CodesDialogProps = {
@@ -67,7 +61,10 @@ export function CodesDialog({ codes, onDone }: CodesDialogProps) {
           {copied ? <Check className="text-success" /> : <Copy />}
           {t("common.copy")}
         </Button>
-        <Button size="sm" onClick={() => download(codes)}>
+        <Button
+          size="sm"
+          onClick={() => download(codesFile(codes), CODES_FILE)}
+        >
           <Download />
           {t("mfa.codes.save.download")}
         </Button>

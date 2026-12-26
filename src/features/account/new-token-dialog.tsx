@@ -146,7 +146,7 @@ export function NewTokenDialog({ onClose, onCreated }: NewTokenDialogProps) {
             <Select.Label className="font-medium text-[13px]">
               {t("tokens.expires.label")}
             </Select.Label>
-            <Select.Trigger className="flex h-9 w-full cursor-pointer items-center justify-between rounded-lg border border-border bg-surface pr-1.5 pl-2.5 text-foreground text-sm outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-1">
+            <Select.Trigger className="flex h-9 w-full cursor-pointer items-center justify-between rounded-lg border border-border bg-surface pr-1.5 pl-2.5 text-foreground text-sm">
               <Select.Value />
               <ChevronDown
                 aria-hidden

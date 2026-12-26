@@ -25,7 +25,7 @@ export function FilterSelect({
         onValueChange={(next) => onValueChange(next as string)}
       >
         <Select.Label>{label}</Select.Label>
-        <Select.Trigger className="inline-flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-border bg-surface pr-1.5 pl-2.5 text-foreground text-sm outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-1">
+        <Select.Trigger className="inline-flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-border bg-surface pr-1.5 pl-2.5 text-foreground text-sm">
           <Select.Value />
           <ChevronDown aria-hidden className="size-4 text-muted-foreground" />
         </Select.Trigger>

@@ -70,12 +70,12 @@ const COMPONENTS: Components = {
     <ol className="mt-0 mb-2.5 list-decimal pl-5">{children}</ol>
   ),
   li: ({ className, children }) => (
-    <li
-      className={cn(
-        className?.includes(TASK_ITEM) && "flex items-center gap-2",
+    <li>
+      {className?.includes(TASK_ITEM) ? (
+        <label className="flex items-center gap-2">{children}</label>
+      ) : (
+        children
       )}
-    >
-      {children}
     </li>
   ),
   code: ({ children }) => (
@@ -84,7 +84,10 @@ const COMPONENTS: Components = {
     </code>
   ),
   pre: ({ children }) => (
-    <pre className="mt-0 mb-2.5 overflow-x-auto rounded-lg bg-code-bg px-3.5 py-3 [&>code]:bg-transparent [&>code]:p-0 [&>code]:text-[12.5px]">
+    <pre
+      tabIndex={0}
+      className="mt-0 mb-2.5 overflow-x-auto rounded-lg bg-code-bg px-3.5 py-3 [&>code]:bg-transparent [&>code]:p-0 [&>code]:text-[12.5px]"
+    >
       {children}
     </pre>
   ),
@@ -94,7 +97,7 @@ const COMPONENTS: Components = {
     </blockquote>
   ),
   table: ({ children }) => (
-    <div className="mb-3 max-w-full overflow-x-auto">
+    <div tabIndex={0} className="mb-3 max-w-full overflow-x-auto">
       <table className="border-collapse text-[13px]">{children}</table>
     </div>
   ),

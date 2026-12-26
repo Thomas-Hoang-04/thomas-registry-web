@@ -91,7 +91,7 @@ export function AddUserDialog({ onClose, onAdded }: AddUserDialogProps) {
           spellCheck={false}
           aria-invalid={error !== undefined}
           aria-describedby={`${id}-hint`}
-          className="h-9 w-full min-w-0 rounded-lg border border-input bg-surface px-3 font-code text-foreground text-sm outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-1 aria-invalid:border-destructive-text"
+          className="h-9 w-full min-w-0 rounded-lg border border-input bg-surface px-3 font-code text-foreground text-sm aria-invalid:border-destructive-text"
         />
         <p id={`${id}-hint`} className="m-0 text-muted-foreground text-xs">
           {t("users.add.nameHint")}

@@ -153,10 +153,10 @@
   --dialog-footer: rgba(225, 237, 241, 0.55);
   --scrim: rgba(6, 40, 52, 0.35);
   --sheet-scrim: rgba(2, 8, 23, 0.45);
-  --success: #047857;
+  --success: #065f46;
   --success-soft: rgba(16, 185, 129, 0.12);
   --success-line: rgba(16, 185, 129, 0.35);
-  --warning: #b45309;
+  --warning: #92400e;
   --warning-soft: rgba(217, 119, 6, 0.12);
   --warning-line: rgba(217, 119, 6, 0.38);
   --warning-strong: #92400e;
@@ -168,7 +168,7 @@
   --info: #4338ca;
   --info-soft: rgba(79, 70, 229, 0.09);
   --info-line: rgba(79, 70, 229, 0.28);
-  --action: #c2410c;
+  --action: #9a3412;
   --action-soft: rgba(249, 115, 22, 0.1);
   --action-line: rgba(249, 115, 22, 0.35);
   --chart-accent: #4f46e5;
@@ -295,7 +295,11 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 1px;
   }
   ::-webkit-scrollbar {
     width: 10px;
