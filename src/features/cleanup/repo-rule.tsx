@@ -40,8 +40,8 @@ export function RepoRule({ name, rules }: RepoRuleProps) {
   }
 
   return (
-    <div className="flex flex-wrap items-start gap-5">
-      <Card className="min-w-0 flex-[1_1_420px] p-0">
+    <div className="flex flex-wrap gap-5">
+      <Card className="flex min-w-0 flex-[1_1_420px] flex-col p-0">
         <div className="flex flex-col gap-4.5 p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-semibold text-base">{t("repo.title")}</h2>

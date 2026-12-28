@@ -38,7 +38,6 @@
     "done": "Done",
     "retry": "Try again",
     "refresh": "Refresh",
-    "showMore": "Show more",
     "previous": "Previous",
     "next": "Next",
     "page": "Page {page}",
@@ -788,6 +787,7 @@
     "mainNav": "Main",
     "breadcrumb": "Breadcrumb",
     "pages": "Pages",
+    "pagesOf": "Pages: {title}",
     "actions": "Actions"
   },
   "error": {

@@ -3,18 +3,25 @@ import { violations } from "./axe";
 import { open, SCREENS, signIn } from "./hub";
 
 const STATES: Record<string, string[]> = {
-  [SCREENS.overview]: ["offline", "empty", "dryrun", "gcfailed", "minh"],
+  [SCREENS.overview]: [
+    "offline",
+    "empty",
+    "dryrun",
+    "gcfailed",
+    "minh",
+    "more",
+  ],
   [SCREENS.repositories]: ["empty", "more"],
   [SCREENS["repository overview"]]: ["noreadme", "minh"],
-  [SCREENS["repository tags"]]: ["signed", "minh"],
-  [SCREENS.image]: ["minh", "empty", "scannerdown"],
+  [SCREENS["repository tags"]]: ["signed", "minh", "more"],
+  [SCREENS.image]: ["minh", "empty", "scannerdown", "more"],
   [SCREENS["repository cleanup"]]: ["live"],
   [SCREENS.activity]: ["empty"],
-  [SCREENS.users]: ["minh"],
+  [SCREENS.users]: ["minh", "more"],
   [SCREENS["sign-in settings"]]: ["setup", "low", "app", "nopasskey", "lan"],
-  [SCREENS.tokens]: ["empty", "expired"],
-  [SCREENS["tag cleanup"]]: ["live", "empty"],
-  [SCREENS["security checks"]]: ["empty", "scannerdown"],
+  [SCREENS.tokens]: ["empty", "expired", "more"],
+  [SCREENS["tag cleanup"]]: ["live", "empty", "more"],
+  [SCREENS["security checks"]]: ["empty", "scannerdown", "more"],
   "/nothing": ["thomas"],
 };
 

@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { type Column, DataTable } from "@/components/ui/data-table";
+import { usePages } from "@/hooks/use-pages";
 import type { RepoRule } from "@/types/api";
 import { ModeBadge } from "./mode";
 import { ProtectPills } from "./protect-pills";
@@ -25,6 +26,8 @@ export function CustomRulesCard({
   onReset,
 }: CustomRulesCardProps) {
   const t = useTranslations();
+  const title = t("cleanup.custom.label");
+  const { rows, pager } = usePages(rules, { title });
 
   const columns: Column<RepoRule>[] = [
     {
@@ -86,7 +89,7 @@ export function CustomRulesCard({
   return (
     <Card className="p-0">
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-1">
-        <h2 className="font-semibold text-base">{t("cleanup.custom.label")}</h2>
+        <h2 className="font-semibold text-base">{title}</h2>
         <Button disabled={!canAdd} onClick={onAdd}>
           <Plus aria-hidden />
           {t("cleanup.custom.add")}
@@ -94,12 +97,13 @@ export function CustomRulesCard({
       </div>
       <DataTable
         columns={columns}
-        rows={rules}
+        rows={rows}
         rowKey={({ name }) => name}
         minWidth={720}
         compact
         empty={t("cleanup.custom.empty")}
       />
+      {pager}
     </Card>
   );
 }

@@ -15,6 +15,7 @@ import {
   scansDown,
   secretScan,
 } from "./fixtures";
+import { moreScan, moreScans } from "./more";
 
 const QUEUED_MS = 3_000;
 const CHECK_MS = 12_000;
@@ -41,6 +42,7 @@ function failed(error: ScanError): Scan {
 const BY_USER: Record<string, Scan> = {
   unchecked: never,
   clean,
+  more: moreScan,
   secret: secretScan,
   timeout: failed("timeout"),
   scannerdown: failed("scanner_down"),
@@ -50,6 +52,7 @@ const BY_USER: Record<string, Scan> = {
 
 const SCANS_BY_USER: Record<string, Scans> = {
   empty: { ...scans, queue: [] },
+  more: moreScans,
   scannerdown: scansDown,
 };
 

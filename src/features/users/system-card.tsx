@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/card";
 import { type Column, DataTable } from "@/components/ui/data-table";
 import { Tooltip } from "@/components/ui/tooltip";
 import { useFormat } from "@/hooks/use-format";
+import { usePages } from "@/hooks/use-pages";
 import type { Account } from "@/types/api";
 
 const SKELETON = [1, 2, 3];
@@ -52,6 +53,8 @@ export function SystemCard({
 }: SystemCardProps) {
   const t = useTranslations();
   const format = useFormat();
+  const title = t("system.title");
+  const { rows, pager } = usePages<Row>(accounts ?? SKELETON, { title });
 
   function lastUsed(account: Account) {
     if (builtIn(account)) return NONE;
@@ -167,7 +170,7 @@ export function SystemCard({
     <Card className="p-0">
       <div className="flex flex-wrap items-start justify-between gap-3 px-4 pt-4 pb-2">
         <div className="min-w-0 flex-[1_1_320px]">
-          <h2 className="font-semibold text-[15px]">{t("system.title")}</h2>
+          <h2 className="font-semibold text-[15px]">{title}</h2>
           <p className="mt-0.5 mb-0 text-[13px] text-muted-foreground">
             {t("system.intro")}
           </p>
@@ -179,13 +182,14 @@ export function SystemCard({
       </div>
       <DataTable
         columns={columns}
-        rows={accounts ?? SKELETON}
+        rows={rows}
         rowKey={(row) =>
           typeof row === "number" ? `skeleton-${row}` : row.username
         }
         minWidth={760}
         empty=""
       />
+      {pager}
     </Card>
   );
 }

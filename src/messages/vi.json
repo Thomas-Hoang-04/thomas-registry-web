@@ -38,7 +38,6 @@
     "done": "Xong",
     "retry": "Thử lại",
     "refresh": "Làm mới",
-    "showMore": "Xem thêm",
     "previous": "Trước",
     "next": "Sau",
     "page": "Trang {page}",
@@ -788,6 +787,7 @@
     "mainNav": "Menu chính",
     "breadcrumb": "Đường dẫn trang",
     "pages": "Phân trang",
+    "pagesOf": "Phân trang: {title}",
     "actions": "Thao tác"
   },
   "error": {

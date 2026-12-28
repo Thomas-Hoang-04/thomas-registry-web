@@ -2,6 +2,7 @@ import { ShieldAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { usePages } from "@/hooks/use-pages";
 import { Link } from "@/i18n/navigation";
 import type { Overview } from "@/types/api";
 
@@ -9,12 +10,14 @@ type Images = Overview["needsAttention"];
 
 export function AttentionCard({ images }: { images: Images }) {
   const t = useTranslations();
+  const title = t("overview.attention.label");
+  const { rows, pager } = usePages(images, { title, short: true });
 
   return (
     <Card className="flex flex-1 flex-col">
       <h2 className="flex items-center gap-2 font-semibold text-sm">
         <ShieldAlert aria-hidden className="size-4 text-destructive-text" />
-        {t("overview.attention.label")}
+        {title}
       </h2>
       <p
         className={
@@ -26,7 +29,7 @@ export function AttentionCard({ images }: { images: Images }) {
         {t("overview.attention.text", { count: images.length })}
       </p>
       <ul className="flex flex-col gap-2.5">
-        {images.map(({ repo, tag, critical, high }) => (
+        {rows.map(({ repo, tag, critical, high }) => (
           <li
             key={`${repo}:${tag}`}
             className="flex flex-wrap items-center justify-between gap-2 text-[13px]"
@@ -50,6 +53,7 @@ export function AttentionCard({ images }: { images: Images }) {
           </li>
         ))}
       </ul>
+      {pager && <div className="-mx-5 mt-auto -mb-5 pt-4">{pager}</div>}
     </Card>
   );
 }

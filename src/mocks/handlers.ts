@@ -11,6 +11,7 @@ import type {
   Passkey,
   RepoRule,
   RepoSummary,
+  RepoTag,
   RuleFields,
 } from "@/types/api";
 import {
@@ -54,6 +55,14 @@ import {
   tokens,
   totpSetup,
 } from "./fixtures";
+import {
+  moreAccounts,
+  moreImages,
+  moreRemovals,
+  moreRules,
+  moreTags,
+  moreTokens,
+} from "./more";
 import { removals } from "./removals";
 import { ask, scanOf, scansOf } from "./scans";
 
@@ -112,11 +121,13 @@ const SCAN_PATH = `${SCANS_PATH}/`;
 
 const CUSTOM_RULES_BY_USER: Record<string, RepoRule[]> = {
   [EMPTY_USER]: [],
+  [MORE_USER]: moreRules,
   [LIVE_USER]: [...retention.repos, { ...retention.repos[0], name: repo.name }],
 };
 
 const TOKENS_BY_USER: Record<string, AccessToken[]> = {
   [EMPTY_USER]: [],
+  [MORE_USER]: moreTokens,
   [EXPIRED_USER]: [...tokens, ...oldTokens],
 };
 
@@ -174,6 +185,11 @@ const PASSKEYS_BY_USER: Record<string, Passkey[]> = {
 const GC_BY_USER: Record<string, Overview["gc"]> = {
   [DRY_RUN_USER]: gcDryRun,
   [GC_FAILED_USER]: gcFailed,
+};
+
+const ATTENTION_BY_USER: Record<string, Overview["needsAttention"]> = {
+  [CLEAN_USER]: [],
+  [MORE_USER]: moreImages,
 };
 
 const REPOS_BY_USER: Record<string, RepoSummary[]> = {
@@ -297,6 +313,11 @@ function customRules(cookies: Record<string, string>) {
   return CUSTOM_RULES_BY_USER[cookies[SESSION_COOKIE]] ?? retention.repos;
 }
 
+function tagsOf(user: string, tags: RepoTag[]) {
+  if (user === SIGNED_USER) return [...tags, signature];
+  return user === MORE_USER ? moreTags : tags;
+}
+
 function wrong() {
   return HttpResponse.json(
     { code: "wrong_credentials", message: "Wrong username or password" },
@@ -382,7 +403,7 @@ export const handlers = [
       ...overview,
       gc: GC_BY_USER[cookies[SESSION_COOKIE]] ?? overview.gc,
       needsAttention:
-        cookies[SESSION_COOKIE] === CLEAN_USER ? [] : overview.needsAttention,
+        ATTENTION_BY_USER[cookies[SESSION_COOKIE]] ?? overview.needsAttention,
       stale: cookies[SESSION_COOKIE] === OFFLINE_USER,
     }),
   ),
@@ -407,7 +428,7 @@ export const handlers = [
     const shown = user === member.username ? memberRepo : repo;
     return HttpResponse.json({
       ...shown,
-      tags: user === SIGNED_USER ? [...shown.tags, signature] : shown.tags,
+      tags: tagsOf(user, shown.tags),
       stale: user === OFFLINE_USER,
     });
   }),
@@ -481,7 +502,9 @@ export const handlers = [
         { code: "internal", message: "Something went wrong" },
         { status: 500 },
       );
-    return HttpResponse.json(accounts);
+    return HttpResponse.json(
+      cookies[SESSION_COOKIE] === MORE_USER ? moreAccounts : accounts,
+    );
   }),
   http.post(ACCOUNTS_PATH, async ({ request }) => {
     const { username } = (await request.json()) as Pick<Account, "username">;
@@ -569,11 +592,12 @@ export const handlers = [
   http.post(`${PREVIEW_PATH}*`, async ({ request, cookies }) => {
     const scope = new URL(request.url).pathname.slice(PREVIEW_PATH.length);
     const rule = (await request.json()) as RuleFields;
+    const removed =
+      cookies[SESSION_COOKIE] === MORE_USER
+        ? moreRemovals
+        : removals(scope, rule, customRules(cookies));
     return HttpResponse.json(
-      removals(scope, rule, customRules(cookies)).map((row) => ({
-        ...row,
-        pushedAt: fromNow(row.pushedAt),
-      })),
+      removed.map((row) => ({ ...row, pushedAt: fromNow(row.pushedAt) })),
     );
   }),
   http.get(SCANS_PATH, ({ cookies }) => {

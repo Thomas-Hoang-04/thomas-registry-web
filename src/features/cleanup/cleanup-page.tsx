@@ -37,7 +37,7 @@ export function CleanupPage() {
       {isError && <LoadFailed onRetry={refetch} />}
       {rules && saved && draft && (
         <>
-          <div className="flex flex-wrap items-start gap-5">
+          <div className="flex flex-wrap gap-5">
             <GeneralCard
               saved={saved}
               draft={draft}

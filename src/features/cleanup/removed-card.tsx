@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { type Column, DataTable } from "@/components/ui/data-table";
 import { Tooltip } from "@/components/ui/tooltip";
 import { useFormat } from "@/hooks/use-format";
+import { usePages } from "@/hooks/use-pages";
 import { cn } from "@/lib/utils";
 import type { Removal, RuleKind } from "@/types/api";
 import { CountBadge } from "./count-badge";
@@ -27,6 +28,8 @@ export function RemovedCard({ scope, draft, rule }: RemovedCardProps) {
   const { data, isError } = usePreview(scope, draft);
   const general = scope === GENERAL_SCOPE;
   const none = data ? t("cleanup.preview.none") : "";
+  const title = t("cleanup.preview.label");
+  const { rows, pager } = usePages(data ?? [], { title, short: true });
 
   const columns: Column<Removal>[] = [
     {
@@ -86,24 +89,25 @@ export function RemovedCard({ scope, draft, rule }: RemovedCardProps) {
       aria-labelledby={id}
       aria-live="polite"
       className={cn(
-        "min-w-0 self-stretch p-0",
+        "flex min-w-0 flex-col self-stretch p-0",
         general ? "flex-[1_1_380px]" : "flex-[1_1_340px]",
       )}
     >
       <div className="flex items-center justify-between gap-3 px-5 pt-5 pb-2">
         <h2 id={id} className="font-semibold text-base">
-          {t("cleanup.preview.label")}
+          {title}
         </h2>
         {data && <CountBadge count={data.length} />}
       </div>
       <DataTable
         columns={columns}
-        rows={data ?? []}
+        rows={rows}
         rowKey={({ repo, tag }) => `${repo}:${tag}`}
         minWidth={general ? 420 : 320}
         compact
         empty={isError ? t("error.generic") : none}
       />
+      {pager}
     </Card>
   );
 }

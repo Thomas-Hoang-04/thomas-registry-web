@@ -5,6 +5,7 @@ import { useState } from "react";
 import { StaleAlert } from "@/components/layout/stale-alert";
 import { useMe } from "@/features/auth/queries";
 import { useOpenChecks, useRequestCheck } from "@/features/scan/queries";
+import { usePages } from "@/hooks/use-pages";
 import { isNotFound } from "@/lib/not-found";
 import { DeleteImageDialog } from "./delete-image-dialog";
 import { PullBox } from "./pull-box";
@@ -44,6 +45,11 @@ export function RepoPage({ name }: { name: string }) {
   const checking = useOpenChecks(
     name,
     data?.tags.flatMap((tag) => checkDigests({ tag })) ?? [],
+  );
+
+  const { rows: tags, pager } = usePages(
+    visibleTags(data?.tags ?? [], filters, sort),
+    { resetKey: JSON.stringify([filters, sort]) },
   );
 
   if (isNotFound(error)) notFound();
@@ -91,11 +97,7 @@ export function RepoPage({ name }: { name: string }) {
           <TagsTable
             name={name}
             host={me.registryHost}
-            rows={tagRows(
-              visibleTags(data.tags, filters, sort),
-              opened,
-              filters.platform,
-            )}
+            rows={tagRows(tags, opened, filters.platform)}
             opened={opened}
             onToggle={toggle}
             checking={checking}
@@ -109,6 +111,7 @@ export function RepoPage({ name }: { name: string }) {
               })
             }
           />
+          {pager}
         </>
       )}
       {open?.kind === "remove" && (

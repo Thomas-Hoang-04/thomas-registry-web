@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { LoadFailed } from "@/features/cleanup/load-failed";
+import { usePages } from "@/hooks/use-pages";
 import type { ImageDetail } from "@/types/api";
 import { type FindingFilters, isOpen, visibleFindings } from "./check";
 import { FindingsTable } from "./findings-table";
@@ -36,6 +37,12 @@ export function SecurityCard({
     pkg: "",
   });
 
+  const title = t("image.security");
+  const { rows, pager } = usePages(
+    visibleFindings(scan?.findings ?? [], filters),
+    { title, resetKey: JSON.stringify([digest, filters]) },
+  );
+
   if (!scan) return isError && <LoadFailed onRetry={refetch} />;
 
   const waiting = isOpen(scan) || check.isPending;
@@ -50,7 +57,7 @@ export function SecurityCard({
       <Card className="p-0">
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-3">
           <div>
-            <h2 className="font-semibold text-sm">{t("image.security")}</h2>
+            <h2 className="font-semibold text-sm">{title}</h2>
             <ScanLine scan={scan} />
           </div>
           <div className="flex flex-wrap gap-2">
@@ -83,7 +90,7 @@ export function SecurityCard({
             />
             <div className="border-t">
               <FindingsTable
-                findings={visibleFindings(scan.findings, filters)}
+                findings={rows}
                 empty={
                   filters.levels.length > 0
                     ? t("image.noIssuesAtLevels")
@@ -91,6 +98,7 @@ export function SecurityCard({
                 }
               />
             </div>
+            {pager}
           </>
         )}
       </Card>

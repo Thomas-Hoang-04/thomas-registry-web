@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/card";
 import { type Column, DataTable } from "@/components/ui/data-table";
 import { Tooltip } from "@/components/ui/tooltip";
 import { useFormat } from "@/hooks/use-format";
+import { usePages } from "@/hooks/use-pages";
 import type { AccessToken } from "@/types/api";
 import { expiry } from "./token-expiry";
 
@@ -36,6 +37,7 @@ export function TokensTable({ tokens, onRevoke }: TokensTableProps) {
   const t = useTranslations();
   const format = useFormat();
   const now = useNow();
+  const { rows, pager } = usePages<Row>(tokens ?? SKELETON);
 
   function expires({ expiresAt }: AccessToken) {
     if (!expiresAt) return t("tokens.noExpiry");
@@ -112,19 +114,24 @@ export function TokensTable({ tokens, onRevoke }: TokensTableProps) {
   ];
 
   return (
-    <Card className="p-0">
-      <DataTable
-        columns={columns}
-        rows={tokens ?? SKELETON}
-        rowKey={(row) => (typeof row === "number" ? `skeleton-${row}` : row.id)}
-        minWidth={720}
-        empty=""
-        rowClassName={(row) =>
-          typeof row !== "number" && expiry(row.expiresAt, now) === "expired"
-            ? "opacity-60"
-            : undefined
-        }
-      />
-    </Card>
+    <>
+      <Card className="p-0">
+        <DataTable
+          columns={columns}
+          rows={rows}
+          rowKey={(row) =>
+            typeof row === "number" ? `skeleton-${row}` : row.id
+          }
+          minWidth={720}
+          empty=""
+          rowClassName={(row) =>
+            typeof row !== "number" && expiry(row.expiresAt, now) === "expired"
+              ? "opacity-60"
+              : undefined
+          }
+        />
+      </Card>
+      {pager}
+    </>
   );
 }

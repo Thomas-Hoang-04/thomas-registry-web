@@ -10,6 +10,7 @@ import { ResponsiveOptions } from "@/components/ui/responsive-options";
 import { SearchField } from "@/components/ui/search-field";
 import { useMe } from "@/features/auth/queries";
 import { useDebounced } from "@/hooks/use-debounced";
+import { usePages } from "@/hooks/use-pages";
 import { useRepoFilters } from "@/store/repo-filters";
 import { PushCard } from "./push-card";
 import { useRepos } from "./queries";
@@ -21,7 +22,12 @@ export function ReposPage() {
   const t = useTranslations();
   const { q, sort, setQ, setSort } = useRepoFilters();
   const query = useDebounced(q.trim(), SEARCH_DEBOUNCE_MS);
-  const { data, hasNextPage, fetchNextPage } = useRepos(query, sort);
+  const repos = useRepos(query, sort);
+  const { data } = repos;
+  const { rows, pager } = usePages(
+    data?.pages.flatMap((page) => page.items) ?? [],
+    { resetKey: `${sort} ${query}`, more: repos },
+  );
   const { data: me } = useMe();
   const [pushOpen, setPushOpen] = useState<boolean>();
   const empty = query === "" && data?.pages[0].total === 0;
@@ -66,16 +72,10 @@ export function ReposPage() {
             </Panel>
           )}
           <ReposTable
-            repos={data.pages.flatMap((page) => page.items)}
+            repos={rows}
             empty={t(empty ? "repos.empty" : "repos.noMatch", { query })}
           />
-          {hasNextPage && (
-            <div className="flex justify-center">
-              <Button onClick={() => fetchNextPage()}>
-                {t("common.showMore")}
-              </Button>
-            </div>
-          )}
+          {pager}
         </>
       )}
     </>

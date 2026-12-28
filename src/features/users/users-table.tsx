@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/card";
 import { type Column, DataTable } from "@/components/ui/data-table";
 import { Tooltip } from "@/components/ui/tooltip";
 import { useFormat } from "@/hooks/use-format";
+import { usePages } from "@/hooks/use-pages";
 import type { Account } from "@/types/api";
 import { mfaResetTip, removeTip, resetTip } from "./row-tips";
 
@@ -58,6 +59,8 @@ export function UsersTable({
 }: UsersTableProps) {
   const t = useTranslations();
   const format = useFormat();
+  const title = t("users.people");
+  const { rows, pager } = usePages<Row>(accounts ?? SKELETON, { title });
 
   function actions(account: Account) {
     const reset = resetTip(account);
@@ -187,12 +190,10 @@ export function UsersTable({
 
   return (
     <Card className="p-0">
-      <h2 className="px-4 pt-4 pb-1 font-semibold text-[15px]">
-        {t("users.people")}
-      </h2>
+      <h2 className="px-4 pt-4 pb-1 font-semibold text-[15px]">{title}</h2>
       <DataTable
         columns={columns}
-        rows={accounts ?? SKELETON}
+        rows={rows}
         rowKey={(row) =>
           typeof row === "number" ? `skeleton-${row}` : row.username
         }
@@ -200,6 +201,7 @@ export function UsersTable({
         tabletMinWidth={560}
         empty=""
       />
+      {pager}
     </Card>
   );
 }

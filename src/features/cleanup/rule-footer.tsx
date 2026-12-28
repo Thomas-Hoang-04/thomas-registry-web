@@ -22,7 +22,7 @@ export function RuleFooter({
   const t = useTranslations();
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-t px-5 py-3.5">
+    <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t px-5 py-3.5">
       <span className="text-muted-foreground text-xs">
         {dirty ? t("cleanup.unsaved") : children}
       </span>
