@@ -666,9 +666,16 @@ export const handlers = [
     HttpResponse.json(requestOptions),
   ),
   http.post(`${PASSKEY_PATH}/login`, () => LOGIN[RIGHT_PASSWORD](me.username)),
-  http.get(PASSKEYS_PATH, ({ cookies }) =>
-    HttpResponse.json(PASSKEYS_BY_USER[cookies[SESSION_COOKIE]] ?? passkeys),
-  ),
+  http.get(PASSKEYS_PATH, async ({ cookies }) => {
+    const user = cookies[SESSION_COOKIE];
+    if (user === SLOW_USER) await delay("infinite");
+    if (user === BROKEN_USER)
+      return HttpResponse.json(
+        { code: "internal", message: "Something went wrong" },
+        { status: 500 },
+      );
+    return HttpResponse.json(PASSKEYS_BY_USER[user] ?? passkeys);
+  }),
   http.patch(
     `${PASSKEYS_PATH}/:id`,
     () => new HttpResponse(null, { status: 204 }),

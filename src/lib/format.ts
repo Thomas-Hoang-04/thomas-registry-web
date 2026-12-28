@@ -10,6 +10,7 @@ const DAY = 24 * HOUR;
 const WEEK = 7 * DAY;
 const FINISHED_RELATIVE = 3 * HOUR;
 const SIZE_UNITS = ["kilobyte", "megabyte", "gigabyte", "terabyte"];
+const NO_BREAK = "\u00a0";
 const DATE = { day: "numeric", month: "short", year: "numeric" } as const;
 const TIME = { hour: "2-digit", minute: "2-digit", hourCycle: "h23" } as const;
 const SCHEDULE = { weekday: "short", day: "numeric", month: "short" } as const;
@@ -101,11 +102,13 @@ export function createFormat(locale: Locale, t: TimeWords, now: Date) {
       value /= 1000;
       unit++;
     }
-    return format.number(value, {
-      style: "unit",
-      unit: SIZE_UNITS[unit],
-      maximumFractionDigits: value < 10 ? 1 : 0,
-    });
+    return format
+      .number(value, {
+        style: "unit",
+        unit: SIZE_UNITS[unit],
+        maximumFractionDigits: value < 10 ? 1 : 0,
+      })
+      .replace(" ", NO_BREAK);
   }
 
   return {

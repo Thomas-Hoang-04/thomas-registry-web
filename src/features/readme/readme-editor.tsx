@@ -1,12 +1,12 @@
 import { ImagePlus, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
+import { LeaveGuard } from "@/components/layout/leave-guard";
 import { Button } from "@/components/ui/button";
 import { FileButton } from "@/components/ui/file-button";
 import { Markdown } from "@/components/ui/markdown";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { externalImages } from "./external-images";
-import { LeaveGuard } from "./leave-guard";
 import { ReadmeTextarea } from "./readme-textarea";
 import { UploadButton } from "./upload-button";
 import { useAddImages } from "./use-add-images";
@@ -85,7 +85,7 @@ export function ReadmeEditor({
               {t("readme.unsaved")}
             </span>
           )}
-          <Button data-leaves onClick={onClose}>
+          <Button data-leaves onClick={unsaved ? undefined : onClose}>
             {t("common.cancel")}
           </Button>
           <Button
@@ -97,7 +97,7 @@ export function ReadmeEditor({
           </Button>
         </div>
       </div>
-      {unsaved && <LeaveGuard onLeave={onClose} />}
+      {unsaved && <LeaveGuard losing="readme" onLeave={onClose} />}
     </div>
   );
 }

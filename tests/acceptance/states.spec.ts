@@ -27,6 +27,7 @@ const STATES: Record<string, string[]> = {
 
 const FAILED = [
   SCREENS.users,
+  SCREENS["sign-in settings"],
   SCREENS.tokens,
   SCREENS["tag cleanup"],
   SCREENS["security checks"],

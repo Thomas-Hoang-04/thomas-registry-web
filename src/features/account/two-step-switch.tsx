@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { code } from "@/components/ui/code";
 import { Switch } from "@/components/ui/switch";
 import type { Mfa } from "@/types/api";
 import { ActionDialog } from "./action-dialog";
@@ -26,7 +27,7 @@ export function TwoStepSwitch({ mfa }: { mfa: Mfa }) {
       {turningOff && (
         <ActionDialog
           title={t("mfa.turnOff.title")}
-          body={t("mfa.turnOff.body")}
+          body={t.rich("mfa.turnOff.body", { code })}
           action={t("mfa.turnOff.label")}
           danger
           run={turnOffTwoStep}

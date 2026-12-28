@@ -8,6 +8,8 @@ import { createFormat, shortDigest } from "./format";
 const DIGEST =
   "sha256:3f2a9c1e5b7d4f608192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d69c1e";
 
+const unbroken = (size: string) => size.replace(" ", "\u00a0");
+
 function at(time: string) {
   return new Date(`${time}+07:00`);
 }
@@ -84,7 +86,7 @@ test("English, in the forms the screens draw", () => {
     clock: ["03:00", "25 Oct 2026, 15:12"],
     schedule: "Sun 4 Oct, 03:00",
     took: ["48 s", "10 min"],
-    size: ["0.3 kB", "3.4 MB", "48 MB", "1 GB", "48 GB"],
+    size: ["0.3 kB", "3.4 MB", "48 MB", "1 GB", "48 GB"].map(unbroken),
   });
 });
 
@@ -114,7 +116,7 @@ test("Vietnamese, with the same options", () => {
     clock: ["03:00", "15:12 25 thg 10, 2026"],
     schedule: "03:00 CN, 4 thg 10",
     took: ["48 giây", "10 phút"],
-    size: ["0,3 kB", "3,4 MB", "48 MB", "1 GB", "48 GB"],
+    size: ["0,3 kB", "3,4 MB", "48 MB", "1 GB", "48 GB"].map(unbroken),
   });
 });
 

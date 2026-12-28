@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
+import { LeaveGuard } from "@/components/layout/leave-guard";
 import { Button } from "@/components/ui/button";
 
 type RuleFooterProps = {
@@ -38,6 +39,7 @@ export function RuleFooter({
           {t("common.save")}
         </Button>
       </div>
+      {dirty && <LeaveGuard losing="rule" onLeave={onDiscard} />}
     </div>
   );
 }

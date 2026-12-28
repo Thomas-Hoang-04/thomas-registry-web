@@ -1,11 +1,12 @@
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { AlertDialog, DialogCancel } from "@/components/ui/dialog";
 import { usePasswordFirst } from "./use-password-first";
 
 type ActionDialogProps<T> = {
   title: string;
-  body: string;
+  body: ReactNode;
   action: string;
   danger?: boolean;
   run: () => Promise<T>;

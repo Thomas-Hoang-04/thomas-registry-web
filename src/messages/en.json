@@ -1,6 +1,7 @@
 {
   "app": {
-    "name": "Thomas' Hub"
+    "name": "Thomas' Hub",
+    "description": "Browse, check and clean up the images in your private registry."
   },
   "nav": {
     "overview": "Overview",
@@ -181,7 +182,7 @@
     "copyTip": {
       "single": "Runs on {arch, select, amd64 {Intel/AMD platform} arm64 {ARM platforms (Apple Silicon, Qualcomm Snapdragon X, NVIDIA RTX Spark, etc.)} other {{platform}}} only",
       "multi": "Docker picks the platform for your machine",
-      "copied": "Copied. Run docker login {host} once first"
+      "copied": "Copied. Run <code>docker login {host}</code> once first"
     },
     "artifact": "Artifact",
     "removeTag": {
@@ -278,17 +279,18 @@
     "externalImages": "{count, plural, one {# image links} other {# images link}} to other sites and won't show. Add them with Add image.",
     "unsaved": "Unsaved changes",
     "saved": "README saved",
-    "leave": {
-      "title": "Leave without saving?",
-      "body": "Your changes to the README will be lost.",
-      "stay": "Stay",
-      "confirm": "Leave"
-    },
     "fileTooBig": "That file is too big. A README can be up to 1 MB.",
     "notMarkdown": "Use a .md file.",
     "text": "README text",
     "editor": "README editor",
     "label": "README"
+  },
+  "leave": {
+    "title": "Leave without saving?",
+    "readme": "Your changes to the README will be lost.",
+    "rule": "Your changes to the rule will be lost.",
+    "stay": "Stay",
+    "confirm": "Leave"
   },
   "image": {
     "alsoTagged": "also tagged",
@@ -618,7 +620,7 @@
     "turnOff": {
       "label": "Turn off",
       "title": "Turn off multi-factor authentication?",
-      "body": "Your password alone will open the hub and work with docker login again."
+      "body": "Your password alone will open the hub and work with <code>docker login</code> again."
     },
     "confirmBody": "Confirm it's you before changing multi-factor authentication.",
     "app": {

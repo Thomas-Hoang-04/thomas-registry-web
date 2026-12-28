@@ -1,6 +1,7 @@
 {
   "app": {
-    "name": "Thomas' Hub"
+    "name": "Thomas' Hub",
+    "description": "Xem, kiểm tra và dọn dẹp các image trong registry riêng của bạn."
   },
   "nav": {
     "overview": "Tổng quan",
@@ -181,7 +182,7 @@
     "copyTip": {
       "single": "Chỉ chạy trên {arch, select, amd64 {nền tảng Intel/AMD} arm64 {nền tảng ARM (Apple Silicon, Qualcomm Snapdragon X, NVIDIA RTX Spark, v.v.)} other {{platform}}}",
       "multi": "Docker tự chọn nền tảng phù hợp với máy của bạn",
-      "copied": "Đã sao chép. Nhớ chạy docker login {host} một lần trước"
+      "copied": "Đã sao chép. Nhớ chạy <code>docker login {host}</code> một lần trước"
     },
     "artifact": "Artifact",
     "removeTag": {
@@ -278,17 +279,18 @@
     "externalImages": "{count} ảnh liên kết tới trang khác sẽ không hiển thị. Hãy thêm lại bằng nút Thêm ảnh.",
     "unsaved": "Chưa lưu thay đổi",
     "saved": "Đã lưu README",
-    "leave": {
-      "title": "Rời đi mà không lưu?",
-      "body": "Các thay đổi trong README sẽ bị mất.",
-      "stay": "Ở lại",
-      "confirm": "Rời đi"
-    },
     "fileTooBig": "Tệp quá lớn. README tối đa 1 MB.",
     "notMarkdown": "Hãy dùng tệp .md.",
     "text": "Nội dung README",
     "editor": "Trình soạn README",
     "label": "README"
+  },
+  "leave": {
+    "title": "Rời đi mà không lưu?",
+    "readme": "Các thay đổi trong README sẽ bị mất.",
+    "rule": "Các thay đổi của quy tắc sẽ bị mất.",
+    "stay": "Ở lại",
+    "confirm": "Rời đi"
   },
   "image": {
     "alsoTagged": "còn có tag",
@@ -618,7 +620,7 @@
     "turnOff": {
       "label": "Tắt",
       "title": "Tắt xác thực hai bước?",
-      "body": "Khi đó chỉ cần mật khẩu là vào được hub và dùng được với docker login."
+      "body": "Khi đó chỉ cần mật khẩu là vào được hub và dùng được với <code>docker login</code>."
     },
     "confirmBody": "Xác nhận danh tính trước khi thay đổi xác thực hai bước.",
     "app": {

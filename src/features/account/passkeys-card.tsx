@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { LoadFailed } from "@/features/cleanup/load-failed";
 import { useFormat } from "@/hooks/use-format";
 import { ApiError } from "@/lib/api";
 import { errorKey } from "@/lib/errors";
@@ -14,6 +15,7 @@ import type { Passkey, PasskeyAdded } from "@/types/api";
 import { addPasskey } from "./api";
 import { ConfirmDialog } from "./confirm-dialog";
 import { NameDialog } from "./name-dialog";
+import { PasskeysLoading } from "./passkeys-loading";
 import { usePasskeys, useRefreshPasskeys } from "./queries";
 import { RemovePasskeyDialog } from "./remove-passkey-dialog";
 
@@ -29,7 +31,7 @@ function passwordRequired(error: Error) {
 export function PasskeysCard() {
   const t = useTranslations();
   const format = useFormat();
-  const { data } = usePasskeys();
+  const { data, isPending, isError, refetch } = usePasskeys();
   const refresh = useRefreshPasskeys();
   const [open, setOpen] = useState<Open | null>(null);
   const close = () => setOpen(null);
@@ -68,6 +70,8 @@ export function PasskeysCard() {
           {t("passkeys.add")}
         </Button>
       </div>
+      {isPending && <PasskeysLoading />}
+      {isError && <LoadFailed onRetry={refetch} />}
       {data &&
         (data.length === 0 ? (
           <p className="m-0 p-5 text-center text-[13px] text-muted-foreground">

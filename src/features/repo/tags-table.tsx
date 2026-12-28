@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Card } from "@/components/ui/card";
+import { code } from "@/components/ui/code";
 import { CodePill } from "@/components/ui/code-pill";
 import { CopyButton } from "@/components/ui/copy-button";
 import { type Column, DataTable } from "@/components/ui/data-table";
@@ -182,7 +183,7 @@ export function TagsTable({
             label={t("repo.copyPullFor", { tag: row.tag.tag })}
             tip={{
               idle: t("repo.copyPull"),
-              copied: t("repo.copyTip.copied", { host }),
+              copied: t.rich("repo.copyTip.copied", { host, code }),
             }}
           />
           {!row.platform &&

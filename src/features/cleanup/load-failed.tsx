@@ -9,7 +9,7 @@ export function LoadFailed({ onRetry }: { onRetry: () => void }) {
     <Alert tone="danger" icon={CircleAlert}>
       <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5">
         {t("error.generic")}
-        <Button size="sm" onClick={onRetry}>
+        <Button size="sm" onClick={() => onRetry()}>
           {t("common.retry")}
         </Button>
       </span>
