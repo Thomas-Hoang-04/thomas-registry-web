@@ -2,16 +2,29 @@ import { expect, test } from "vitest";
 import { readme } from "@/mocks/fixtures";
 import { externalImages } from "./external-images";
 
-test("images from other sites and relative links count, badges included", () => {
+test("images from sites that aren't listed and relative links count", () => {
   expect(
     externalImages(
       [
         "![Architecture](https://example.org/diagram.png)",
         "![Shot](./docs/shot.png)",
-        "[![CI](https://img.shields.io/ci.svg)](https://example.org/ci)",
+        "[![CI](https://example.org/ci.svg)](https://example.org/ci)",
+        '<img alt="Logo" src="https://img.shields.io.example.org/logo.svg">',
       ].join("\n"),
     ),
-  ).toBe(3);
+  ).toBe(4);
+});
+
+test("badges and pictures from the three listed sites don't", () => {
+  expect(
+    externalImages(
+      [
+        "[![CI](https://github.com/me/app/actions/workflows/ci.yml/badge.svg)](https://github.com/me/app)",
+        '<img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-7F52FF">',
+        "![Shot](https://raw.githubusercontent.com/me/app/main/shot.png)",
+      ].join("\n"),
+    ),
+  ).toBe(0);
 });
 
 test("the hub's images, data: images, uploads in progress and links don't", () => {

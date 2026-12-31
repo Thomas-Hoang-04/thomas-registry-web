@@ -56,6 +56,14 @@ export function useTheme() {
   return useSyncExternalStore(subscribe, stored, (): Theme => "system");
 }
 
+function painted() {
+  return document.documentElement.classList.contains("dark");
+}
+
+export function useDark() {
+  return useSyncExternalStore(subscribe, painted, () => false);
+}
+
 type ThemeProviderProps = {
   nonce: string | undefined;
   children: ReactNode;

@@ -276,6 +276,14 @@
     "drop": "Thả ảnh hoặc tệp .md vào đây",
     "dropReadme": "Thả tệp .md vào đây",
     "uploading": "Đang tải lên {name}…",
+    "alert": {
+      "note": "Ghi chú",
+      "tip": "Mẹo",
+      "important": "Quan trọng",
+      "warning": "Cảnh báo",
+      "caution": "Thận trọng"
+    },
+    "diagram": "Sơ đồ",
     "externalImages": "{count} ảnh liên kết tới trang khác sẽ không hiển thị. Hãy thêm lại bằng nút Thêm ảnh.",
     "unsaved": "Chưa lưu thay đổi",
     "saved": "Đã lưu README",

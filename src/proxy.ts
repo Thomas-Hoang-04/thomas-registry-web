@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { hasLocale } from "next-intl";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
+import { IMAGE_SITES } from "./lib/image-sites";
 
 const SESSION_COOKIE = "__Host-session";
 const DEV_SCRIPTS =
@@ -12,7 +13,7 @@ const DEV_SCRIPTS =
 const handleLocale = createMiddleware(routing);
 
 function contentSecurityPolicy(nonce: string) {
-  return `default-src 'self'; script-src 'self' 'nonce-${nonce}'${DEV_SCRIPTS}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'`;
+  return `default-src 'self'; script-src 'self' 'nonce-${nonce}'${DEV_SCRIPTS}; style-src 'self' 'unsafe-inline'; img-src 'self' data: ${IMAGE_SITES.join(" ")}; frame-ancestors 'none'`;
 }
 
 function sessionRedirect({ nextUrl, cookies }: NextRequest) {

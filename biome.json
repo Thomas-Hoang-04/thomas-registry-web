@@ -46,6 +46,7 @@
   "overrides": [
     {
       "includes": [
+        "src/components/ui/diagram.tsx",
         "src/components/ui/markdown.tsx",
         "src/features/repos/push-card.tsx"
       ],
@@ -59,7 +60,10 @@
       }
     },
     {
-      "includes": ["src/components/ui/markdown.tsx"],
+      "includes": [
+        "src/components/ui/diagram.tsx",
+        "src/components/ui/markdown.tsx"
+      ],
       "linter": {
         "rules": {
           "performance": {

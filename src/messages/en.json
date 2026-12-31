@@ -276,6 +276,14 @@
     "drop": "Drop an image or a .md file",
     "dropReadme": "Drop a .md file",
     "uploading": "Uploading {name}…",
+    "alert": {
+      "note": "Note",
+      "tip": "Tip",
+      "important": "Important",
+      "warning": "Warning",
+      "caution": "Caution"
+    },
+    "diagram": "Diagram",
     "externalImages": "{count, plural, one {# image links} other {# images link}} to other sites and won't show. Add them with Add image.",
     "unsaved": "Unsaved changes",
     "saved": "README saved",
